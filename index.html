@@ -201,6 +201,51 @@
       <div class="col-xs-12 col-md-12">
         <div class="project-stack">
 
+          <div class="project-card" id="exterior-hybrid-reconstruction">
+            <div class="project-grid">
+              <div>
+                <h2 class="project-title">Hybrid Exterior Reconstruction</h2>
+                <div class="project-meta">
+                  VGGT · COLMAP / PyCOLMAP · Bundle Adjustment · Sim(3) · Dense Depth · Occlusion-Aware Multiview Fusion · ETH3D
+                </div>
+
+                <p class="project-lead">
+                  I built a hybrid outdoor 3D reconstruction pipeline that combines feed-forward
+                  camera and depth prediction with classical geometric refinement and adaptive
+                  multiview fusion. On a 12-view ETH3D Courtyard subset, bundle adjustment reduced
+                  VGGT camera translation RMSE from 3.87 cm to 1.27 cm.
+                </p>
+
+                <p class="project-lead">
+                  The dense fusion stage uses cross-view support, conflict, occlusion, and confidence
+                  to remove unsupported geometry. It reduced median point-to-scan error from
+                  10.26 cm to 6.96 cm and improved precision within 5 cm from 29.1% to 38.7%,
+                  while retaining 99.1% of the raw 20 cm F1 score.
+                </p>
+
+                <div class="btn-row">
+                  <a class="btn btn-primary btn-outline"
+                     href="projects/exterior-hybrid-reconstruction.html">Project Page</a>
+                  <a class="btn btn-primary btn-outline"
+                     href="https://github.com/Ulteraa/research-projects"
+                     target="_blank" rel="noopener noreferrer">Code</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="media-card">
+                  <img src="media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png"
+                       alt="Adaptive multiview exterior reconstruction">
+                  <div class="media-caption">
+                    Final adaptive reconstruction shown from multiple viewpoints after
+                    bundle-adjusted camera refinement and occlusion-aware multiview consistency filtering.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
           <div class="project-card" id="offline-rl">
             <div class="project-grid">
               <div>
