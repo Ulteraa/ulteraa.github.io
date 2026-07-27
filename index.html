@@ -201,6 +201,53 @@
       <div class="col-xs-12 col-md-12">
         <div class="project-stack">
 
+<div class="project-card" id="learning-guided-interior-slam">
+  <div class="project-grid">
+    <div>
+      <h2 class="project-title">Learning-Guided Dense SLAM for Structured Interior Reconstruction</h2>
+      <div class="project-meta">
+        MASt3R-SLAM · RGB-D Metric Scale · TSDF Fusion · Manhattan Structure · Visibility Reasoning · Selective Abstention
+      </div>
+
+      <p class="project-lead">
+        I extended a learned dense-SLAM backend into a metric, uncertainty-aware interior reconstruction system.
+        The pipeline diagnoses scene-dependent scale failure, anchors translation scale from RGB-D motion without
+        ground-truth poses, fuses metric TSDF geometry, and extracts floor, ceiling, perimeter walls, internal planes,
+        and visibility-supported opening hypotheses.
+      </p>
+
+      <p class="project-lead">
+        On TUM Freiburg1 Desk, RGB-D scale anchoring reduced repeated TSDF surface RMSE by <strong>52.2%</strong>,
+        from <strong>4.405 cm</strong> to <strong>2.106 cm</strong>. On Freiburg1 Room, the system recovered a
+        <strong>5.599 × 4.347 × 2.898 m</strong> structured envelope. The same confidence policy accepted Room and
+        abstained on the partial Desk sequence instead of hallucinating unsupported room geometry.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary btn-outline"
+           href="projects/learning-guided-interior-slam.html">Project Page</a>
+        <a class="btn btn-primary btn-outline"
+           href="downloads/interior-slam-v1.tar.gz">Release Bundle</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="media-card">
+        <video controls autoplay muted loop playsinline preload="metadata"
+               poster="media/interior-slam/interior_slam_turntable_poster.png">
+          <source src="media/interior-slam/interior_slam_turntable.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <div class="media-caption">
+          Dense RGB-D reconstruction followed by metric scale correction, structured room recovery,
+          visibility-aware opening validation, and evidence-based acceptance or abstention.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
           <div class="project-card" id="exterior-hybrid-reconstruction">
             <div class="project-grid">
               <div>
