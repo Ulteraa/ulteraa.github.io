@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Fariborz Taherkhani">
+  <meta name="description" content="CalibGraph: robust multi-camera hand-eye calibration, motion observability, drift monitoring, time synchronization, and held-out task-space validation for articulated robots.">
+  <meta name="theme-color" content="#07101a">
+  <title>CalibGraph | Fariborz Taherkhani</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900|Merriweather:400,700|Roboto+Mono:400,500" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #202a33;
+      --muted: #637181;
+      --line: #e3e8ed;
+      --soft: #f5f7f9;
+      --soft-blue: #edf4f8;
+      --primary: #2d6f91;
+      --primary-dark: #1d506b;
+      --green: #2c916d;
+      --orange: #b86b3b;
+      --red: #a94d4d;
+      --shadow: 0 10px 30px rgba(20,35,50,.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: 68px;
+      font-family: Lato, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.72;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); text-decoration: underline; }
+    .site-nav {
+      position: fixed; z-index: 1000; top: 0; left: 0; right: 0;
+      height: 68px; background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 22px;
+    }
+    .brand { color: #2b3a46; font-size: 1.06rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: #50606d; font-size: .95rem; font-weight: 700; }
+    .project-page { max-width: 1180px; margin: 0 auto; padding: 48px 22px 90px; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0,1.04fr) minmax(420px,.96fr);
+      gap: 38px; align-items: center; margin-bottom: 44px;
+    }
+    .kicker {
+      color: var(--primary); font-weight: 900; letter-spacing: .06em;
+      text-transform: uppercase; font-size: .82rem; margin-bottom: 12px;
+    }
+    h1,h2,h3 { line-height: 1.25; color: #24323d; }
+    h1 {
+      font-family: Merriweather, Georgia, serif;
+      font-size: clamp(2.05rem,4vw,3.35rem);
+      margin: 0 0 18px; letter-spacing: -.025em;
+    }
+    h2 {
+      font-family: Merriweather, Georgia, serif;
+      margin-top: 0; font-size: clamp(1.45rem,2.2vw,2rem);
+    }
+    h3 { margin-top: 0; font-size: 1.17rem; }
+    .subtitle {
+      font-size: 1.14rem; color: #465562; line-height: 1.72;
+      margin-bottom: 20px; max-width: 760px;
+    }
+    .thesis {
+      border-left: 4px solid var(--primary); background: var(--soft-blue);
+      padding: 15px 18px; margin: 21px 0; color: #334653;
+      border-radius: 0 9px 9px 0;
+    }
+    .tag-row { margin: 20px 0 12px; }
+    .tag {
+      display: inline-block; padding: 6px 10px; margin: 0 6px 8px 0;
+      border: 1px solid #dce4e9; border-radius: 999px; background: #f7f9fa;
+      color: #52616d; font-size: .86rem; font-weight: 700;
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; padding: 9px 16px; border-radius: 7px;
+      border: 1px solid var(--primary); font-weight: 800; font-size: .92rem;
+    }
+    .button.primary { background: var(--primary); color: #fff; }
+    .button.secondary { background: #fff; color: var(--primary); }
+    .hero-media,.content-card,.figure-card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 15px; box-shadow: var(--shadow);
+    }
+    .hero-media { padding: 12px; background: #07101a; }
+    .hero-media img,.figure-card img {
+      width: 100%; display: block; border-radius: 10px;
+    }
+    .caption {
+      color: var(--muted); font-size: .91rem; line-height: 1.55;
+      margin: 11px 3px 1px;
+    }
+    .hero-media .caption { color: #aebdcc; }
+    .content-card { padding: 31px; margin: 27px 0; }
+    .section-intro { color: #465562; font-size: 1.04rem; max-width: 970px; }
+    .metric-grid {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 14px; margin: 22px 0 3px;
+    }
+    .metric {
+      border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+      background: #fafbfc; min-height: 118px;
+    }
+    .metric-value { font-size: 1.56rem; font-weight: 900; line-height: 1.15; color: #263b49; }
+    .metric-label { margin-top: 9px; color: var(--muted); line-height: 1.42; font-size: .91rem; }
+    .pipeline {
+      display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: 11px; margin-top: 22px;
+    }
+    .pipeline-step {
+      border: 1px solid #dce4e9; background: #f9fbfc;
+      border-radius: 12px; padding: 17px 15px 16px; min-height: 175px;
+    }
+    .pipeline-step .number {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 29px; height: 29px; border-radius: 50%;
+      background: var(--primary); color: white; font-weight: 900; font-size: .86rem;
+      margin-bottom: 11px;
+    }
+    .pipeline-step strong { display: block; margin-bottom: 7px; color: #2d3e4a; }
+    .pipeline-step span { color: #61707d; font-size: .91rem; line-height: 1.48; }
+    .two-col { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+    .figure-card { padding: 13px; background: #fafbfc; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .95rem; }
+    th,td { padding: 12px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #3b4c58; background: #f8fafb; font-weight: 900; }
+    th:not(:first-child),td:not(:first-child) { text-align: right; }
+    tbody tr.highlight { background: #eef8f3; }
+    .code-block {
+      font-family: "Roboto Mono", monospace; background: #202a33; color: #eef4f6;
+      padding: 16px 18px; border-radius: 10px; overflow-x: auto;
+      font-size: .87rem; line-height: 1.65; margin: 18px 0;
+    }
+    .note,.warning,.success {
+      border-left: 4px solid var(--primary); background: var(--soft);
+      padding: 15px 18px; border-radius: 0 9px 9px 0; margin: 20px 0;
+    }
+    .warning { border-left-color: var(--orange); background: #fbf6f1; }
+    .success { border-left-color: var(--green); background: #f0f8f4; }
+    .check-list { padding-left: 21px; }
+    .check-list li { margin-bottom: 9px; }
+    .small { color: var(--muted); font-size: .9rem; }
+    .mono { font-family: "Roboto Mono", monospace; }
+    @media (max-width: 1040px) {
+      .hero { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      body { padding-top: 58px; }
+      .site-nav { height: 58px; }
+      .nav-links a:not(:first-child) { display: none; }
+      .project-page { padding: 32px 15px 70px; }
+      .content-card { padding: 22px; }
+      .two-col { grid-template-columns: 1fr; }
+      .pipeline,.metric-grid { grid-template-columns: 1fr; }
+      table { font-size: .84rem; }
+      th,td { padding: 9px 7px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "CalibGraph",
+    "author": {"@type":"Person","name":"Fariborz Taherkhani"},
+    "codeRepository": "https://github.com/Ulteraa/research-projects/tree/main/calibgraph",
+    "programmingLanguage": "Python",
+    "description": "A synthetic systems prototype for robust multi-camera calibration, observability analysis, drift monitoring, time synchronization, and task-space validation on articulated robots."
+  }
+  </script>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">Fariborz Taherkhani</a>
+      <div class="nav-links">
+        <a href="../index.html#featured-projects">Projects</a>
+        <a href="#results">Results</a>
+        <a href="#math">Math</a>
+        <a href="#limitations">Limitations</a>
+        <a href="../downloads/calibgraph-v0.9.0.zip">Release</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project-page">
+    <section class="hero">
+      <div>
+        <div class="kicker">Robotics · Calibration · Reliability</div>
+        <h1>CalibGraph</h1>
+        <p class="subtitle">
+          A robust multi-camera calibration and health-monitoring system for cameras mounted on
+          different moving links of an articulated robot. The project connects classical hand–eye
+          calibration to observability, robust graph refinement, mechanical-drift isolation,
+          camera–robot time synchronization, and held-out task-space error.
+        </p>
+        <div class="thesis">
+          <strong>System thesis:</strong> calibration quality is not just a solver-selection problem.
+          A deployable calibration stack must verify motion observability, detect violated noise
+          assumptions, distinguish geometric failure from clock mismatch, monitor mount stability,
+          and validate the final result through robot-frame task error.
+        </div>
+        <div class="tag-row">
+          <span class="tag">AX=XB</span>
+          <span class="tag">SE(3)</span>
+          <span class="tag">Multi-Camera</span>
+          <span class="tag">Articulated Robots</span>
+          <span class="tag">Robust Least Squares</span>
+          <span class="tag">Observability</span>
+          <span class="tag">Time Synchronization</span>
+          <span class="tag">Health Monitoring</span>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href="https://github.com/Ulteraa/research-projects/tree/main/calibgraph" target="_blank" rel="noopener noreferrer">Browse code on GitHub</a>
+          <a class="button primary" href="../downloads/calibgraph-v0.9.0.zip">Download reproducible release</a>
+          <a class="button secondary" href="#reproduction">Run experiments</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <picture>
+          <source srcset="../media/calibgraph/calibgraph_dashboard.webp" type="image/webp">
+          <img src="../media/calibgraph/calibgraph_dashboard.png" alt="CalibGraph calibration dashboard">
+        </picture>
+        <div class="caption">
+          Actual benchmark summaries from the final synthetic prototype: articulated sensing geometry,
+          held-out task error, motion observability, drift monitoring, and time synchronization.
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="results">
+      <h2>Headline results</h2>
+      <p class="section-intro">
+        The final evaluation uses separate calibration and validation trajectories. Results therefore
+        measure downstream robot-frame task error rather than only fit residuals on calibration observations.
+      </p>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-value">59.7%</div><div class="metric-label">Reduction in held-out grasp error using Joint Huber under 8% gross outliers</div></div>
+        <div class="metric"><div class="metric-value">85.8%</div><div class="metric-label">Reduction in held-out grasp error using time-aware calibration under timestamp mismatch</div></div>
+        <div class="metric"><div class="metric-value">100%</div><div class="metric-label">Detection for medium and large mechanical mount drift across 20 trials</div></div>
+        <div class="metric"><div class="metric-value">34 passed</div><div class="metric-label">Automated geometry, solver, monitoring, time-sync, and task-space tests</div></div>
+      </div>
+      <div class="success">
+        <strong>Conditional policy:</strong> PARK remains the preferred clean-data baseline; robust joint
+        optimization is activated for outlier contamination, and time-aware refinement is activated for
+        camera–robot clock mismatch.
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>System architecture</h2>
+      <div class="pipeline">
+        <div class="pipeline-step"><div class="number">1</div><strong>Collect and qualify motion</strong><span>Generate or record link poses and target observations, then reject rank-deficient or weak rotational trajectories.</span></div>
+        <div class="pipeline-step"><div class="number">2</div><strong>Independent initialization</strong><span>Calibrate every camera against its carrying link using classical OpenCV hand–eye solvers.</span></div>
+        <div class="pipeline-step"><div class="number">3</div><strong>Robust joint refinement</strong><span>Optimize all camera mounts and one shared target pose with linear or Huber residuals.</span></div>
+        <div class="pipeline-step"><div class="number">4</div><strong>Diagnose time and drift</strong><span>Estimate per-camera clock offsets and monitor persistent geometric inconsistency after deployment.</span></div>
+        <div class="pipeline-step"><div class="number">5</div><strong>Validate robot tasks</strong><span>Measure held-out grasp-point, surface-point, approach-normal, and action-acceptance errors.</span></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="math">
+      <h2>Frame model and optimization</h2>
+      <p>
+        The transform convention is <span class="mono">T_A_B</span>: coordinates in frame B mapped into frame A.
+        For camera <span class="mono">C_i</span> on link <span class="mono">L_i</span>:
+      </p>
+      <pre class="code-block">p_A   = T_A_B @ p_B
+T_A_C = T_A_B @ T_B_C
+
+T_B_T = T_B_L_i(q_t) @ T_L_i_C_i @ T_C_i_T(t)</pre>
+      <p>
+        Relative motions recover the classical equation <span class="mono">A_k X = X B_k</span>.
+        The joint graph minimizes a normalized six-dimensional SE(3) consistency residual:
+      </p>
+      <pre class="code-block">E_i,t = inverse(T_B_T) @ T_B_L_i(t) @ T_L_i_C_i @ T_C_i_T(t)
+
+r_i,t = [
+  translation(E_i,t) / sigma_translation,
+  LogSO3(rotation(E_i,t)) / sigma_rotation
+]</pre>
+      <p>
+        When the camera and robot clocks differ, the carrying-link pose must be evaluated at
+        <span class="mono">t + delta_i</span> rather than at the camera timestamp alone.
+      </p>
+      <pre class="code-block">T_B_T =
+  T_B_L_i(t + delta_i)
+  @ T_L_i_C_i
+  @ T_C_i_T(t)</pre>
+    </section>
+
+    <section class="content-card">
+      <h2>Motion observability before solver selection</h2>
+      <p class="section-intro">
+        The same solver can be accurate or catastrophic depending on the calibration trajectory.
+        CalibGraph measures angular excitation, axis diversity, translation baseline, and design rank
+        before trusting the result.
+      </p>
+      <table>
+        <thead><tr><th>Motion regime</th><th>Rotation rank</th><th>Quality</th><th>Engineering interpretation</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>Diverse multi-axis motion</td><td>8</td><td>GOOD</td><td>Well observed</td></tr>
+          <tr><td>Single-axis motion</td><td>6</td><td>POOR</td><td>Rotation not uniquely constrained</td></tr>
+          <tr><td>Small rotations</td><td>8</td><td>POOR</td><td>Full rank but practically ill-conditioned</td></tr>
+          <tr><td>Translation only</td><td>0</td><td>POOR</td><td>No rotational observability</td></tr>
+        </tbody>
+      </table>
+      <div class="figure-card" style="margin-top:23px;">
+        <img src="../media/calibgraph/phase4_translation_error_by_motion.png" alt="Translation error under robot motion degeneracy">
+        <div class="caption">Median calibration error grows catastrophically when the robot trajectory violates rotational observability assumptions.</div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>Robust joint refinement is condition-dependent</h2>
+      <p>
+        Joint optimization was not automatically better. Under clean Gaussian observations, PARK was
+        both faster and more accurate. Under 8% gross target-pose outliers, Huber refinement prevented
+        corrupted factors from pulling all camera estimates away from the shared target.
+      </p>
+      <table>
+        <thead><tr><th>Calibration condition</th><th>Method</th><th>Mean grasp error</th><th>Precision acceptance</th><th>Mean calibration runtime</th></tr></thead>
+        <tbody>
+          <tr><td>Gaussian</td><td>PARK</td><td>0.727 mm</td><td>98.9%</td><td>14.1 ms</td></tr>
+          <tr><td>Gaussian</td><td>Joint Huber</td><td>0.765 mm</td><td>98.9%</td><td>427.5 ms</td></tr>
+          <tr><td>8% outliers</td><td>PARK</td><td>2.186 mm</td><td>45.6%</td><td>14.0 ms</td></tr>
+          <tr class="highlight"><td>8% outliers</td><td>Joint Huber</td><td>0.882 mm</td><td>96.1%</td><td>472.9 ms</td></tr>
+        </tbody>
+      </table>
+      <div class="two-col" style="margin-top:23px;">
+        <div class="figure-card">
+          <img src="../media/calibgraph/phase6_translation_outliers.png" alt="Independent and joint calibration under outliers">
+          <div class="caption">Ordinary joint least squares propagated corrupted measurements; robust Huber refinement remained stable.</div>
+        </div>
+        <div class="figure-card">
+          <img src="../media/calibgraph/phase9_grasp_error_outliers.png" alt="Held-out grasp error under calibration outliers">
+          <div class="caption">The robust improvement transfers to a separate robot trajectory and a downstream grasp-point metric.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>Mechanical drift monitoring and camera isolation</h2>
+      <p>
+        The monitor learns robust healthy residual distributions from an initial calibration window.
+        Persistent critical scores request recalibration. Raw cross-camera disagreement detects that the
+        system is unhealthy; leave-one-camera-out consistency identifies the mount most likely to have moved.
+      </p>
+      <pre class="code-block">z = max(0, (error - median(error)) / max(1.4826 * MAD, minimum_scale))
+
+health = sqrt(z_translation² + z_rotation² + z_cross_camera²)
+
+isolation(i)
+  = mean distance(camera i, peers)
+    - mean distance among the peers</pre>
+      <table>
+        <thead><tr><th>Injected drift</th><th>Detection</th><th>Correct camera isolation</th><th>False alarms</th></tr></thead>
+        <tbody>
+          <tr><td>1 mm / 0.2°</td><td>55%</td><td>55%</td><td>0%</td></tr>
+          <tr class="highlight"><td>3 mm / 0.5°</td><td>100%</td><td>95%</td><td>0%</td></tr>
+          <tr class="highlight"><td>8 mm / 1.5°</td><td>100%</td><td>100%</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <div class="figure-card" style="margin-top:23px;">
+        <img src="../media/calibgraph/phase7_health_score_trace.png" alt="Calibration health score after mechanical drift">
+        <div class="caption">A persistent health-state transition separates ordinary observation noise from meaningful mount movement.</div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>Camera–robot time synchronization</h2>
+      <p>
+        On moving links, pairing an image with the wrong encoder timestamp creates an apparent extrinsic error.
+        CalibGraph alternates between PARK calibration and bounded per-camera time-offset estimation.
+      </p>
+      <table>
+        <thead><tr><th>100 ms offset-level metric</th><th>Zero-offset PARK</th><th>Time-aware PARK</th><th>Reduction</th></tr></thead>
+        <tbody>
+          <tr><td>Extrinsic translation error</td><td>18.03 mm</td><td>2.39 mm</td><td>86.7%</td></tr>
+          <tr><td>Target localization error</td><td>66.35 mm</td><td>8.81 mm</td><td>86.7%</td></tr>
+          <tr><td>Cross-camera disagreement</td><td>70.97 mm</td><td>9.38 mm</td><td>86.8%</td></tr>
+          <tr><td>Mean time-offset error</td><td>70.0 ms assumption error</td><td>8.80 ms</td><td>87.4%</td></tr>
+        </tbody>
+      </table>
+      <div class="two-col" style="margin-top:23px;">
+        <div class="figure-card">
+          <img src="../media/calibgraph/phase8_time_offset_estimation_error.png" alt="Estimated camera time offsets">
+          <div class="caption">Per-camera offsets are estimated jointly with repeated extrinsic recalibration.</div>
+        </div>
+        <div class="figure-card">
+          <img src="../media/calibgraph/phase9_grasp_error_time_offset.png" alt="Held-out grasp error with time synchronization">
+          <div class="caption">Time correction reduces held-out fused grasp error from 19.78 mm to 2.80 mm.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="reproduction">
+      <h2>Reproduction</h2>
+      <pre class="code-block">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e .
+python -m pytest -q
+
+python scripts/benchmark_target_pose_noise.py
+python scripts/benchmark_motion_observability.py
+python scripts/benchmark_multicamera_independent.py
+python scripts/benchmark_joint_multicamera.py
+python scripts/benchmark_drift_monitoring.py
+python scripts/benchmark_time_synchronization.py
+python scripts/benchmark_task_space_validation.py</pre>
+      <p>
+        The release contains source code, 34 tests, phase-by-phase technical notes, CSV summaries,
+        raw trial tables, environment information, and generated figures.
+      </p>
+    </section>
+
+    <section class="content-card" id="limitations">
+      <h2>Limitations and next validation step</h2>
+      <ul class="check-list">
+        <li>The current evidence is synthetic; no physical robot or real-camera experiment is claimed.</li>
+        <li>Target observations are simulated as noisy SE(3) poses rather than estimated from raw corner detections.</li>
+        <li>The nominal kinematic chain is exact unless a corruption experiment explicitly changes it.</li>
+        <li>The time-aware method is an offline diagnostic and is much slower than closed-form PARK.</li>
+        <li>Task-acceptance thresholds are explicit simulated geometric criteria, not a safety or production guarantee.</li>
+      </ul>
+      <div class="warning">
+        <strong>Next step:</strong> connect the same interfaces to real image detections, encoder timestamps,
+        measured kinematic uncertainty, and a physical robot task while preserving the observability, health,
+        and held-out validation gates.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
