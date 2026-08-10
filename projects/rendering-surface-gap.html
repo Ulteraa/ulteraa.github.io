@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Fariborz Taherkhani">
+  <meta name="description" content="An audited DTU Scan 24 study of the gap between Gaussian-splatting render quality and extracted-surface accuracy.">
+  <title>The Rendering–Surface Gap in Gaussian Splatting | Fariborz Taherkhani</title>
+
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/font-awesome.min.css">
+  <link rel="stylesheet" href="../css/academicons.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700|Merriweather|Roboto+Mono">
+  <link rel="stylesheet" href="../css/hugo-academic.css">
+
+  <style>
+    body { padding-top: 72px; color: #24313d; }
+    .project-page { max-width: 1160px; margin: 0 auto; padding: 38px 20px 80px; }
+    .project-kicker { color: #2d7180; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; }
+    .project-subtitle { max-width: 940px; font-size: 1.17em; line-height: 1.75; color: #45525e; }
+    .tag-row { margin: 22px 0 30px; }
+    .tag { display: inline-block; padding: 6px 10px; margin: 0 6px 8px 0; background: #edf5f6; border-radius: 999px; font-size: .9em; }
+    .hero-media, .content-card { background: #fff; border: 1px solid #e2e8ec; border-radius: 14px; box-shadow: 0 8px 26px rgba(18,38,48,.07); }
+    .hero-media { padding: 16px; margin: 28px 0 42px; }
+    .hero-media img, .figure-card img { width: 100%; display: block; border-radius: 10px; }
+    .caption { margin: 12px 4px 0; color: #66727c; line-height: 1.55; font-size: .94em; }
+    .content-card { padding: 30px; margin: 26px 0; }
+    .content-card h2 { margin-top: 0; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 20px 0; }
+    .metric { border: 1px solid #dfe7eb; border-radius: 12px; padding: 18px; background: #f8fbfc; }
+    .metric-value { font-size: 1.65em; font-weight: 700; line-height: 1.1; color: #205f6d; }
+    .metric-label { margin-top: 8px; color: #66727c; line-height: 1.4; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 22px; }
+    .figure-card { border: 1px solid #dfe7eb; border-radius: 12px; padding: 13px; background: #f8fafb; }
+    .equation { font-family: "Roboto Mono", monospace; background: #f3f7f8; border-left: 4px solid #2d7180; padding: 15px 18px; margin: 16px 0; overflow-x: auto; }
+    table { width: 100%; margin-top: 18px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid #e2e8ec; text-align: left; }
+    th:not(:first-child), td:not(:first-child) { text-align: right; }
+    .table-wrap { overflow-x: auto; }
+    .note { border-left: 4px solid #b67b22; background: #fff9ef; padding: 15px 18px; margin: 22px 0; line-height: 1.65; }
+    .success-note { border-left-color: #2d7180; background: #f2f8f9; }
+    .footer-links { margin-top: 30px; }
+    .footer-links a { margin-right: 10px; margin-bottom: 10px; }
+    .status { font-weight: 700; white-space: nowrap; }
+    @media (max-width: 900px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .two-col, .gallery { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .metric-grid { grid-template-columns: 1fr; }
+      .content-card { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="../index.html">Fariborz Taherkhani</a>
+      </div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="../index.html#featured-projects">Projects</a></li>
+        <li><a href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="project-page">
+    <div class="project-kicker">3D Vision · Gaussian Splatting · Audited Negative Results</div>
+    <h1>The Rendering–Surface Gap in Gaussian Splatting</h1>
+    <p class="project-subtitle">
+      A controlled DTU Scan 24 study showing that high-fidelity novel-view rendering and accurate
+      extracted geometry are related but distinct objectives. The artifact compares published
+      PGSR, MILo, and TSGS baselines with project diagnostics that were accepted only when both
+      image and surface criteria improved.
+    </p>
+
+    <div class="tag-row">
+      <span class="tag">Gaussian Splatting</span>
+      <span class="tag">Surface Reconstruction</span>
+      <span class="tag">DTU Scan 24</span>
+      <span class="tag">Chamfer Distance</span>
+      <span class="tag">Novel-View Synthesis</span>
+      <span class="tag">Acceptance Gates</span>
+      <span class="tag">Reproducible Audit</span>
+    </div>
+
+    <div class="hero-media">
+      <img src="../media/rendering-surface-gap/gaugesplat_comparison_000024.png"
+           alt="Ground truth, PGSR baseline, and GaugeSplat candidate renders for held-out DTU view 24">
+      <div class="caption">
+        Held-out view 24: ground truth, PGSR, and the GaugeSplat diagnostic. The candidate is
+        visually almost indistinguishable from its parent, yet the extracted-surface change is only 0.17%.
+      </div>
+    </div>
+
+    <section class="content-card">
+      <h2>What this project established</h2>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-value">23.480 dB</div><div class="metric-label">Best PSNR: local TSGS reproduction</div></div>
+        <div class="metric"><div class="metric-value">0.0987</div><div class="metric-label">Best LPIPS: local TSGS reproduction</div></div>
+        <div class="metric"><div class="metric-value">2.431 mm</div><div class="metric-label">Best third-party control Chamfer: MILo</div></div>
+        <div class="metric"><div class="metric-value">3.86%</div><div class="metric-label">TSGS post-hoc extraction Chamfer reduction</div></div>
+      </div>
+
+      <div class="note success-note">
+        <strong>Ownership boundary.</strong> PGSR, MILo, and TSGS are published third-party methods.
+        The project contribution is the cross-method audit, mathematical framing, controlled probes,
+        paired acceptance gates, and reproducible result artifact—not a new state-of-the-art renderer.
+      </div>
+      <div class="note">
+        <strong>Reproduction boundary.</strong> The local TSGS run achieved the strongest image metrics,
+        but its archived official-geometry gate failed: 2.752 mm measured Chamfer versus 0.391 mm
+        reported by the authors. It is presented as a measured local reproduction, not a successful
+        reproduction of the published geometry number.
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>Analytical framing</h2>
+      <p>
+        Let <em>θ</em> denote the parameters of a Gaussian scene, <em>R(θ, c)</em> its rendered image
+        from camera <em>c</em>, and <em>E(θ)</em> the surface produced by a chosen extraction operator.
+        Training primarily minimizes an image-space objective, while evaluation of geometry acts on
+        a different object produced after extraction.
+      </p>
+      <div class="equation">L<sub>img</sub>(θ) = Σ<sub>c∈Ctrain</sub> ℓ(R(θ,c), I<sub>c</sub>)</div>
+      <div class="equation">L<sub>geo</sub>(θ; E) = ½[d(E(θ) → S*) + d(S* → E(θ))]</div>
+      <p>
+        Low image loss therefore does not imply low surface error: the renderer integrates color,
+        opacity, covariance, and visibility, while extraction applies a non-equivalent depth or
+        density rule. A candidate perturbation is retained only when it crosses a geometry threshold
+        without violating held-out image tolerances.
+      </p>
+      <div class="equation">accept(θ′) ⇔ ΔL<sub>geo</sub> ≤ −τ<sub>geo</sub> and ΔM<sub>img</sub> within ε<sub>img</sub></div>
+      <p>
+        Reporting both directional distances matters. The TSGS first-surface diagnostic lowers
+        surface-to-data distance but raises data-to-surface distance; its average improves even though
+        the reconstruction becomes less complete in one direction.
+      </p>
+    </section>
+
+    <section class="content-card">
+      <h2>Third-party method control runs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>FG PSNR ↑</th><th>Chamfer ↓</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PGSR</td><td>20.258</td><td>0.7210</td><td>0.2372</td><td>21.620</td><td>3.287 mm</td></tr>
+            <tr><td>MILo</td><td>20.565</td><td>0.7383</td><td>0.2158</td><td>20.787</td><td><strong>2.431 mm</strong></td></tr>
+            <tr><td>TSGS</td><td><strong>23.480</strong></td><td><strong>0.9149</strong></td><td><strong>0.0987</strong></td><td><strong>27.574</strong></td><td>2.752 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">All image metrics use the same seven held-out views. Results are limited to DTU Scan 24.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>Controlled project diagnostics</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Diagnostic</th><th>Parent</th><th>PSNR Δ</th><th>Chamfer</th><th>Relative change</th><th>Decision</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>RayOT</td><td>PGSR</td><td>−0.186 dB</td><td>3.111 mm</td><td>+5.36%</td><td class="status">Reject: image</td></tr>
+            <tr><td>GaugeSplat</td><td>PGSR</td><td>−0.001 dB</td><td>3.281 mm</td><td>+0.17%</td><td class="status">Reject: geometry</td></tr>
+            <tr><td>TraceSplat</td><td>MILo</td><td>−0.019 dB</td><td>2.426 mm</td><td>+0.19%</td><td class="status">Reject: geometry</td></tr>
+            <tr><td>TSGS first surface</td><td>TSGS</td><td>unchanged</td><td>2.646 mm</td><td>+3.86%</td><td class="status">Post-hoc diagnostic</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        RayOT shows the central tradeoff most clearly: geometry improved, but PSNR, SSIM, LPIPS,
+        and foreground PSNR all worsened. GaugeSplat and TraceSplat preserved rendering but did not
+        move geometry enough to pass the geometry gate. VP0 also failed its scale-up criterion.
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>Representative held-out renders</h2>
+      <div class="gallery">
+        <div class="figure-card">
+          <img src="../media/rendering-surface-gap/gt_000000.png" alt="Ground-truth held-out DTU view 0" loading="lazy">
+          <div class="caption">Ground truth · held-out view 0</div>
+        </div>
+        <div class="figure-card">
+          <img src="../media/rendering-surface-gap/tsgs_000000.png" alt="TSGS render of held-out DTU view 0" loading="lazy">
+          <div class="caption">Local TSGS reproduction · strongest image metrics in this study; official geometry target not reproduced</div>
+        </div>
+        <div class="figure-card">
+          <img src="../media/rendering-surface-gap/milo_000000.png" alt="MILo render of held-out DTU view 0" loading="lazy">
+          <div class="caption">MILo control · strongest measured third-party geometry score</div>
+        </div>
+        <div class="figure-card">
+          <img src="../media/rendering-surface-gap/tracesplat_000000.png" alt="TraceSplat diagnostic render of held-out DTU view 0" loading="lazy">
+          <div class="caption">TraceSplat diagnostic · rendering preserved, geometry gate not passed</div>
+        </div>
+        <div class="figure-card">
+          <img src="../media/rendering-surface-gap/tsgs_depth_000024.png" alt="TSGS depth rendering for held-out view 24" loading="lazy">
+          <div class="caption">TSGS depth at view 24 · input to the post-hoc first-surface analysis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>Reproducibility and limitations</h2>
+      <div class="two-col">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li>Exact JSON metric snapshot used by the report</li>
+            <li>Deterministic CSV and Markdown table generator</li>
+            <li>Numerical validation and unit tests</li>
+            <li>Seven-page PDF and LaTeX source archive</li>
+            <li>Representative renders and comparisons</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not claimed</h3>
+          <ul>
+            <li>No DTU-wide or state-of-the-art superiority</li>
+            <li>No ownership of PGSR, MILo, or TSGS</li>
+            <li>No unified redistribution of third-party training code or weights</li>
+            <li>No conclusion beyond the single audited scan</li>
+            <li>No positive method claim for rejected diagnostics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a class="btn btn-primary btn-outline"
+           href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap"
+           target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
+        <a class="btn btn-primary btn-outline"
+           href="../media/rendering-surface-gap/rendering_surface_gap_dtu_scan24.pdf"
+           target="_blank" rel="noopener noreferrer">Technical Report</a>
+        <a class="btn btn-primary btn-outline" href="../index.html#featured-projects">Back to Projects</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
