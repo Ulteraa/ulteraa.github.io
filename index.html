@@ -201,6 +201,55 @@
       <div class="col-xs-12 col-md-12">
         <div class="project-stack">
 
+<div class="project-card" id="rendering-surface-gap">
+  <div class="project-grid">
+    <div>
+      <h2 class="project-title">The Rendering–Surface Gap in Gaussian Splatting</h2>
+      <div class="project-meta">
+        Gaussian Splatting · Surface Reconstruction · DTU · Novel-View Synthesis · Chamfer Distance · Controlled Negative Results
+      </div>
+
+      <p class="project-lead">
+        I audited a recurring failure mode in geometry-aware Gaussian splatting: strong held-out
+        renders do not necessarily imply accurate extracted surfaces. The study evaluates published
+        PGSR, MILo, and TSGS baselines together with controlled RayOT, GaugeSplat, TraceSplat, VP0,
+        and first-surface diagnostics under separate image and geometry acceptance gates.
+      </p>
+
+      <p class="project-lead">
+        On DTU Scan 24, a local TSGS reproduction produced the strongest rendering metrics
+        (<strong>23.480 dB PSNR</strong>, <strong>0.0987 LPIPS</strong>), while published MILo had the
+        best measured control geometry (<strong>2.431 mm Chamfer</strong>). The TSGS run did not
+        reproduce its authors' reported geometry target, and none of the trained project interventions
+        passed both gates; these negative results are preserved as an auditable artifact.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary btn-outline"
+           href="projects/rendering-surface-gap.html">Project Page</a>
+        <a class="btn btn-primary btn-outline"
+           href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap"
+           target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
+        <a class="btn btn-primary btn-outline"
+           href="media/rendering-surface-gap/rendering_surface_gap_dtu_scan24.pdf"
+           target="_blank" rel="noopener noreferrer">Technical Report</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="media-card">
+        <img src="media/rendering-surface-gap/gaugesplat_comparison_000024.png"
+             alt="Ground truth, PGSR, and GaugeSplat held-out render comparison"
+             loading="lazy">
+        <div class="media-caption">
+          Held-out DTU view 24. GaugeSplat preserves the parent render almost exactly,
+          but its 0.17% Chamfer change is too small to pass the geometry gate.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="project-card" id="calibgraph">
   <div class="project-grid">
     <div>
