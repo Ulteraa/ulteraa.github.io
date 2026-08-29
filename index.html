@@ -201,6 +201,62 @@
       <div class="col-xs-12 col-md-12">
         <div class="project-stack">
 
+<!--
+  Insert this block immediately after:
+    <div class="project-stack">
+  in the root index.html.
+-->
+<div class="project-card" id="claimlens">
+  <div class="project-grid">
+    <div>
+      <h2 class="project-title">ClaimLens — Pair-Blinded VLM Verification for Scientific Figures</h2>
+      <div class="project-meta">
+        Qwen3-VL · Counterfactual Probes · Tool-Augmented VLM · Deterministic Decisions · MuSciClaims · Auditable Evaluation
+      </div>
+      <p class="project-lead">
+        I built an auditable vision-language system for deciding whether a scientific figure
+        <strong>supports</strong>, <strong>contradicts</strong>, or does not address a claim.
+        ClaimLens masks the words that differ between paired counterfactual claims, asks one
+        symmetric visual question, reuses the same VLM measurement for both claims, and computes
+        the final verdict in deterministic host code.
+      </p>
+      <p class="project-lead">
+        On <strong>300 frozen held-out claims</strong>, ClaimLens was statistically tied with a
+        direct Qwen3-VL-8B baseline on accuracy (<strong>59% vs 57%</strong>; paired 95% CI for the
+        difference: <strong>−6.3 to +10.0 points</strong>). It improved NEUTRAL recall from
+        <strong>46% to 71%</strong> and exact-triplet accuracy from <strong>17% to 29%</strong>,
+        while SUPPORT recall fell from 69% to 48%. The complete traces also exposed and quantified
+        a comparator-scoping bug instead of hiding it.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-outline"
+           href="projects/claimlens.html">Project Page</a>
+        <a class="btn btn-primary btn-outline"
+           href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
+           target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
+        <a class="btn btn-primary btn-outline"
+           href="downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">Release Bundle</a>
+      </div>
+    </div>
+    <div>
+      <div class="media-card">
+        <picture>
+          <source srcset="media/claimlens/claimlens_homepage_demo.webp" type="image/webp">
+          <img src="media/claimlens/claimlens_homepage_demo.png"
+               alt="ClaimLens pair-blinded scientific figure verification demo"
+               loading="lazy">
+        </picture>
+        <div class="media-caption">
+          One masked visual measurement maps to opposite deterministic verdicts for a
+          counterfactual claim pair. The microscopy frame is illustrative; the probe behavior
+          and frozen held-out metrics are from the executed v0.4.3 experiment.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 <div class="project-card" id="rendering-surface-gap">
   <div class="project-grid">
     <div>

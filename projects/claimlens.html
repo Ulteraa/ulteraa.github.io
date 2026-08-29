@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Fariborz Taherkhani">
+  <meta name="description" content="ClaimLens: pair-blinded, auditable VLM verification for scientific figures, evaluated on 300 frozen held-out MuSciClaims examples.">
+  <meta name="theme-color" content="#07111b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClaimLens — Auditable Scientific-Figure Verification">
+  <meta property="og:description" content="Pair-blinded visual probes, deterministic verdicts, and a frozen 300-example held-out VLM evaluation.">
+  <meta property="og:url" content="https://ulteraa.github.io/projects/claimlens.html">
+  <meta property="og:image" content="https://ulteraa.github.io/media/claimlens/claimlens_homepage_demo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ClaimLens | Fariborz Taherkhani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900|Merriweather:400,700|Roboto+Mono:400,500" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #202a33;
+      --muted: #637181;
+      --line: #e3e8ed;
+      --soft: #f5f7f9;
+      --soft-blue: #edf4f8;
+      --navy: #07111b;
+      --navy-2: #0d1a27;
+      --primary: #277c88;
+      --primary-dark: #185861;
+      --cyan: #4fd1c5;
+      --blue: #5b8cff;
+      --green: #2c916d;
+      --orange: #b86b3b;
+      --red: #a94d5a;
+      --shadow: 0 10px 30px rgba(20,35,50,.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: 68px;
+      font-family: Lato, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.72;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); text-decoration: underline; }
+    .site-nav {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand { color: #2b3a46; font-size: 1.06rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: #50606d; font-size: .95rem; font-weight: 700; }
+    .project-page { max-width: 1180px; margin: 0 auto; padding: 50px 22px 92px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0,.82fr) minmax(520px,1.18fr);
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 46px;
+    }
+    .kicker {
+      color: var(--primary);
+      font-weight: 900;
+      letter-spacing: .065em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      margin-bottom: 12px;
+    }
+    h1,h2,h3 { line-height: 1.25; color: #24323d; }
+    h1 {
+      font-family: Merriweather, Georgia, serif;
+      font-size: clamp(2.1rem,4vw,3.45rem);
+      margin: 0 0 18px;
+      letter-spacing: -.026em;
+    }
+    h2 {
+      font-family: Merriweather, Georgia, serif;
+      margin-top: 0;
+      font-size: clamp(1.45rem,2.2vw,2rem);
+    }
+    h3 { margin-top: 0; font-size: 1.17rem; }
+    .subtitle {
+      font-size: 1.14rem;
+      color: #465562;
+      line-height: 1.72;
+      margin-bottom: 20px;
+    }
+    .thesis {
+      border-left: 4px solid var(--primary);
+      background: var(--soft-blue);
+      padding: 15px 18px;
+      margin: 21px 0;
+      color: #334653;
+      border-radius: 0 9px 9px 0;
+    }
+    .tag-row { margin: 20px 0 12px; }
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      margin: 0 6px 8px 0;
+      border-radius: 999px;
+      background: #eef3f6;
+      color: #48606f;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .button {
+      display: inline-block;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .button.primary { background: var(--primary); color: #fff; }
+    .button:hover { text-decoration: none; transform: translateY(-1px); }
+    .hero-media {
+      background: var(--navy);
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 20px 48px rgba(10,24,38,.18);
+    }
+    .hero-media img { width: 100%; display: block; border-radius: 10px; }
+    .media-note {
+      color: #7b8994;
+      font-size: .85rem;
+      line-height: 1.55;
+      margin: 10px 3px 0;
+    }
+    .section {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 4px;
+      margin-top: 42px;
+    }
+    .lead { font-size: 1.08rem; color: #41515e; }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 14px;
+      margin: 26px 0 10px;
+    }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .metric strong {
+      display: block;
+      color: #20313d;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+    .metric span { color: var(--muted); font-size: .9rem; }
+    .metric small { display: block; color: var(--primary); margin-top: 5px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 22px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .card.good { border-top: 4px solid var(--green); }
+    .card.limit { border-top: 4px solid var(--orange); }
+    .card.audit { border-top: 4px solid var(--blue); }
+    .card ul { padding-left: 20px; margin-bottom: 0; }
+    .card li { margin-bottom: 8px; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: 10px;
+      margin: 27px 0 12px;
+    }
+    .step {
+      position: relative;
+      background: var(--navy-2);
+      color: #eaf2f7;
+      border-radius: 11px;
+      padding: 18px 14px;
+      min-height: 145px;
+    }
+    .step b { display: block; color: var(--cyan); margin-bottom: 8px; }
+    .step span { color: #a8bac8; font-size: .9rem; line-height: 1.48; }
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -17px;
+      top: 55px;
+      z-index: 2;
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: .95rem;
+    }
+    th,td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: var(--soft); color: #425361; }
+    td:not(:first-child), th:not(:first-child) { text-align: right; }
+    .result-callout {
+      background: #f8fafb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 24px 0;
+    }
+    .result-callout strong { color: var(--primary-dark); }
+    .scorecard {
+      width: 100%;
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: block;
+    }
+    code,.mono { font-family: "Roboto Mono", monospace; }
+    .fine-print { color: #75828d; font-size: .88rem; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 55px;
+      padding-top: 24px;
+      color: #7b8790;
+      font-size: .9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .flow { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .step:not(:last-child)::after { display: none; }
+    }
+    @media (max-width: 650px) {
+      .nav-links a:not(:first-child) { display: none; }
+      .grid-2,.metric-grid { grid-template-columns: 1fr; }
+      .project-page { padding-top: 34px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">Fariborz Taherkhani</a>
+      <div class="nav-links">
+        <a href="../index.html#featured-projects">Projects</a>
+        <a href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project-page">
+    <section class="hero">
+      <div>
+        <div class="kicker">Tool-Augmented Vision-Language Systems</div>
+        <h1>ClaimLens</h1>
+        <p class="subtitle">
+          Pair-blinded visual probes and deterministic host decisions for auditable
+          scientific-figure claim verification.
+        </p>
+        <div class="thesis">
+          A VLM should not describe the same pixels differently because a claim swaps
+          “higher” for “lower.” ClaimLens turns the pair into one symmetric measurement
+          and makes that invariance machine-checkable.
+        </div>
+        <div class="tag-row">
+          <span class="tag">Qwen3-VL-8B</span>
+          <span class="tag">Counterfactual Probes</span>
+          <span class="tag">OCR-Ranked Crops</span>
+          <span class="tag">Strict JSON</span>
+          <span class="tag">Paired Bootstrap</span>
+          <span class="tag">Zero-Shot</span>
+        </div>
+        <div class="button-row">
+          <a class="button primary"
+             href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
+             target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
+          <a class="button" href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">
+            Frozen Release
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-media">
+          <picture>
+            <source srcset="../media/claimlens/claimlens_homepage_demo.webp" type="image/webp">
+            <img src="../media/claimlens/claimlens_homepage_demo.png"
+                 alt="ClaimLens pair-blinded scientific figure verification interface">
+          </picture>
+        </div>
+        <p class="media-note">
+          The microscopy frame is a copyright-safe illustration. The masked-probe behavior,
+          deterministic verdict mapping, and aggregate metrics come from the executed frozen
+          v0.4.3 experiment.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="result">
+      <h2>The held-out result</h2>
+      <p class="lead">
+        ClaimLens and the direct baseline were statistically tied on overall accuracy. The
+        interesting result is the changed failure profile—not a fabricated benchmark win.
+      </p>
+      <div class="metric-grid">
+        <div class="metric">
+          <strong>300</strong>
+          <span>held-out claims</span>
+          <small>100 complete triplets</small>
+        </div>
+        <div class="metric">
+          <strong>59% vs 57%</strong>
+          <span>overall accuracy</span>
+          <small>paired CI −6.3 to +10.0 pp</small>
+        </div>
+        <div class="metric">
+          <strong>71% vs 46%</strong>
+          <span>NEUTRAL recall</span>
+          <small>ClaimLens vs baseline</small>
+        </div>
+        <div class="metric">
+          <strong>29% vs 17%</strong>
+          <span>exact triplets</span>
+          <small>ClaimLens vs baseline</small>
+        </div>
+      </div>
+      <div class="result-callout">
+        <strong>Primary endpoint:</strong> agent-minus-baseline accuracy was +2.0 percentage
+        points with a paired base-claim cluster-bootstrap 95% interval from −6.3 to +10.0
+        points. Because the interval crosses zero, the experiment does not establish an
+        overall accuracy improvement.
+      </div>
+    </section>
+
+    <section class="section" id="design">
+      <h2>Separate visual measurement from judgment</h2>
+      <p class="lead">
+        The direct baseline sees one claim and writes a verdict. ClaimLens instead measures the
+        changed concept once, validates the transaction, and lets deterministic code map that
+        evidence to both counterfactual claims.
+      </p>
+      <div class="flow">
+        <div class="step">
+          <b>1 · Audit</b>
+          <span>Remove complete clusters containing impossible cross-label duplicate inputs.</span>
+        </div>
+        <div class="step">
+          <b>2 · Mask</b>
+          <span>Diff paired claims without labels and replace changed values with symmetric options.</span>
+        </div>
+        <div class="step">
+          <b>3 · Inspect</b>
+          <span>Send the full figure and OCR-ranked crops to one bounded visual probe.</span>
+        </div>
+        <div class="step">
+          <b>4 · Validate</b>
+          <span>Enforce schema, retain every attempt, and cache the shared pair transaction.</span>
+        </div>
+        <div class="step">
+          <b>5 · Decide</b>
+          <span>Map the observed option to SUPPORT or CONTRADICT in deterministic host code.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metrics">
+      <h2>Capability tradeoffs</h2>
+      <table aria-label="ClaimLens frozen held-out results">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>ClaimLens</th>
+            <th>Direct baseline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Accuracy</td><td><strong>59.0%</strong></td><td>57.0%</td></tr>
+          <tr><td>Macro-F1</td><td><strong>58.6%</strong></td><td>58.4%</td></tr>
+          <tr><td>SUPPORT recall</td><td>48.0%</td><td><strong>69.0%</strong></td></tr>
+          <tr><td>CONTRADICT recall</td><td><strong>58.0%</strong></td><td>56.0%</td></tr>
+          <tr><td>NEUTRAL recall</td><td><strong>71.0%</strong></td><td>46.0%</td></tr>
+          <tr><td>S/C pair separation</td><td><strong>65.0%</strong></td><td>60.0%</td></tr>
+          <tr><td>Exact triplets</td><td><strong>29.0%</strong></td><td>17.0%</td></tr>
+          <tr><td>Schema validity</td><td><strong>100.0%</strong></td><td>99.3%</td></tr>
+        </tbody>
+      </table>
+      <picture>
+        <source srcset="../media/claimlens/claimlens_scorecard.webp" type="image/webp">
+        <img class="scorecard"
+             src="../media/claimlens/claimlens_scorecard.png"
+             alt="Grouped bar chart of ClaimLens and baseline held-out metrics"
+             loading="lazy">
+      </picture>
+      <p class="fine-print">
+        Accuracy was prespecified as the primary endpoint. Recall, pair separation, and exact
+        triplets are secondary diagnostics.
+      </p>
+    </section>
+
+    <section class="section" id="audit">
+      <h2>The audit is part of the result</h2>
+      <div class="grid-2">
+        <div class="card audit">
+          <h3>What the system verified</h3>
+          <ul>
+            <li>100/100 SUPPORT–CONTRADICT pairs used identical prompt bytes and source order.</li>
+            <li>300/300 agent outputs had complete traces and valid schemas.</li>
+            <li>Metrics and the generated report reproduced byte-for-byte from raw predictions.</li>
+            <li>The held-out set contained zero development clusters and zero exact label conflicts.</li>
+            <li>110 benchmark base claims touching impossible cross-label duplicates were excluded before sampling.</li>
+          </ul>
+        </div>
+        <div class="card limit">
+          <h3>What the audit found</h3>
+          <ul>
+            <li>SUPPORT recall fell by 21 points because the agent over-predicted NEUTRAL.</li>
+            <li>All agent certainty values were HIGH, so confidence was not calibrated.</li>
+            <li>Only 26/300 decisions cited a crop; no crop-benefit claim is justified.</li>
+            <li>A lexical normalization ignored comparator scope in one paired transaction.</li>
+            <li>Removing that normalization changed one answer and left the statistical conclusion unchanged.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="engineering">
+      <h2>Engineering contributions</h2>
+      <div class="grid-2">
+        <div class="card good">
+          <h3>VLM orchestration</h3>
+          <p>
+            Label-free counterfactual differencing, masked option construction, OCR-ranked
+            multiscale sources, strict structured outputs, one logged repair attempt, and
+            persisted pair-level cache reuse.
+          </p>
+        </div>
+        <div class="card good">
+          <h3>Evaluation infrastructure</h3>
+          <p>
+            Cluster-preserving selection, split and plan fingerprints, conflict auditing,
+            resumable inference, complete raw traces, deterministic rescoring, per-label
+            failure analysis, and paired cluster-bootstrap uncertainty.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limitations">
+      <h2>Scope and limitations</h2>
+      <ul>
+        <li>ClaimLens is explicitly pair-aware and is not presented as a general single-claim classifier.</li>
+        <li>MuSciClaims contradictions are controlled perturbations rather than natural scientific disputes.</li>
+        <li>Deterministic host logic prevents label inconsistency; it cannot prevent visual perception errors.</li>
+        <li>Exact-triplet accuracy is 29%, so substantial headroom remains.</li>
+        <li>The frozen primary result is inconclusive and should not be described as “beating” the baseline.</li>
+      </ul>
+      <div class="button-row">
+        <a class="button primary"
+           href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
+           target="_blank" rel="noopener noreferrer">Inspect Code &amp; Traces</a>
+        <a class="button" href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">
+          Download Reproducible Bundle
+        </a>
+        <a class="button" href="../index.html#featured-projects">Back to Projects</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>ClaimLens v0.4.3 · Zero-shot frozen evaluation · No model weights updated</span>
+      <span>Fariborz Taherkhani</span>
+    </footer>
+  </main>
+</body>
+</html>
