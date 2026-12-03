@@ -1,910 +1,339 @@
 <!DOCTYPE html>
-<html lang="en-us">
+
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="author" content="Fariborz Taherkhani">
-  <meta name="description" content="Fariborz Taherkhani — Senior AI Engineer working on multimodal AI systems, LLM/VLM pipelines, generative models, robotics perception, and reinforcement learning.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://ulteraa.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Fariborz Taherkhani | AI, Computer Vision & Robotics">
-  <meta property="og:description" content="Selected projects, publications, and technical work in robotics perception, 3D vision, multimodal AI, and machine learning.">
-  <meta property="og:url" content="https://ulteraa.github.io/">
-  <meta property="og:image" content="https://ulteraa.github.io/media/claimlens/claimlens_homepage_demo.png">
-  <meta property="og:image:width" content="1800">
-  <meta property="og:image:height" content="1125">
-  <meta property="og:image:alt" content="Fariborz Taherkhani AI, computer vision, and robotics portfolio">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fariborz Taherkhani | AI, Computer Vision & Robotics">
-  <meta name="twitter:description" content="Selected projects, publications, and technical work in robotics perception, 3D vision, multimodal AI, and machine learning.">
-  <meta name="twitter:image" content="https://ulteraa.github.io/media/claimlens/claimlens_homepage_demo.png">
-
-  <title>Fariborz Taherkhani</title>
-
-  <link rel="stylesheet" href="css/highlight.min.css">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/academicons.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700|Merriweather|Roboto+Mono">
-  <link rel="stylesheet" href="css/hugo-academic.css">
-
-  <style>
-    .hero-summary { margin-top: 18px; font-size: 1.03em; line-height: 1.75; }
-    .focus-list { margin-top: 14px; padding-left: 20px; }
-    .focus-list li { margin-bottom: 8px; }
-    .section-title-left { text-align: left; }
-
-    #bio.home-section { padding-bottom: 20px !important; }
-    #featured-projects.home-section { padding-top: 20px !important; }
-    #research-case-studies.home-section { padding-top: 20px !important; }
-
-    .project-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .project-card {
-      background: #fff;
-      border: 1px solid #e9ecef;
-      border-radius: 14px;
-      padding: 32px;
-      box-shadow: 0 8px 26px rgba(0,0,0,0.06);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .project-title {
-      margin-top: 0;
-      margin-bottom: 10px;
-      line-height: 1.18;
-    }
-
-    .project-meta {
-      color: #666;
-      font-size: 0.97em;
-      margin: 0 0 20px 0;
-    }
-
-    .project-lead {
-      font-size: 1.04em;
-      line-height: 1.78;
-      margin-bottom: 16px;
-    }
-
-    .btn-row {
-      margin-top: 24px;
-      margin-bottom: 18px;
-    }
-
-    .btn-row a { margin-right: 10px; margin-bottom: 10px; }
-
-    .media-card {
-      background: #fafafa;
-      border: 1px solid #ececec;
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .media-card video,
-    .media-card img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
-      background: #111;
-    }
-
-    .media-caption {
-      margin-top: 12px;
-      color: #666;
-      font-size: 0.94em;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 991px) {
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Fariborz Taherkhani" name="author"/>
+<meta content="Fariborz Taherkhani, PhD — Senior AI and Computer Vision Engineer. Robotics perception, 3D reconstruction, and auditable multimodal systems, from research to deployment." name="description"/>
+<meta content="#0c1b25" name="theme-color"/>
+<title>Fariborz Taherkhani | AI, Computer Vision &amp; Robotics</title>
+<link href="https://ulteraa.github.io/" rel="canonical"/>
+<link href="img/portfolio-mark.svg" rel="icon" type="image/svg+xml"/>
+<meta content="website" property="og:type"/>
+<meta content="Fariborz Taherkhani | AI, Computer Vision &amp; Robotics" property="og:title"/>
+<meta content="Engineering visual intelligence for the real world. Explore robotics perception, 3D vision, and auditable AI systems." property="og:description"/>
+<meta content="https://ulteraa.github.io/" property="og:url"/>
+<meta content="https://ulteraa.github.io/media/calibgraph/calibgraph_dashboard.png" property="og:image"/>
+<meta content="CalibGraph: multi-camera robot calibration with held-out evaluation" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Fariborz Taherkhani | AI, Computer Vision &amp; Robotics" name="twitter:title"/>
+<meta content="Robotics perception, 3D reconstruction, and auditable multimodal systems, from research to deployment." name="twitter:description"/>
+<meta content="https://ulteraa.github.io/media/calibgraph/calibgraph_dashboard.png" name="twitter:image"/>
+<link href="css/portfolio.css?v=20261203" rel="stylesheet"/>
+<script defer="" src="js/portfolio.js?v=20261203"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Fariborz Taherkhani", "url": "https://ulteraa.github.io/", "jobTitle": "Senior AI / Computer Vision Engineer", "image": "https://ulteraa.github.io/img/profile.png", "sameAs": ["https://github.com/Ulteraa", "https://www.linkedin.com/in/fariborz-taherkhani-89515370/", "https://scholar.google.com/citations?user=Lk8MgHIAAAAJ&hl=en"], "knowsAbout": ["Robotics perception", "3D computer vision", "Multimodal AI", "Machine learning"]}</script>
 </head>
 <body id="top">
-
-<nav class="navbar navbar-default navbar-fixed-top" id="navbar-main">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <a class="navbar-brand" href="#top">Fariborz Taherkhani</a>
-    </div>
-
-    <div class="collapse navbar-collapse" id="navbar-collapse-1">
-      <ul class="nav navbar-nav navbar-right">
-        <li class="nav-item"><a href="#top">Home</a></li>
-        <li class="nav-item"><a href="#featured-projects">Projects</a></li>
-        <li class="nav-item"><a href="#research-case-studies">Research</a></li>
-        <li class="nav-item"><a href="https://www.linkedin.com/in/fariborz-taherkhani-89515370/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li class="nav-item"><a href="https://github.com/Ulteraa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li class="nav-item"><a href="https://scholar.google.com/citations?user=Lk8MgHIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
-      </ul>
-    </div>
-  </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="shell header-inner">
+<a class="brand" href="#top"><span aria-hidden="true" class="brand-mark">ft.</span><span>Fariborz Taherkhani<span class="brand-sub">AI · Computer Vision · Robotics</span></span></a>
+<button aria-controls="site-navigation" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menu <span aria-hidden="true">+</span></button>
+<nav aria-label="Main navigation" id="site-navigation">
+<a href="#featured-projects">Selected work</a><a href="#bio">About</a><a href="#research-case-studies">Research</a><a class="nav-contact" href="#contact">Get in touch</a>
 </nav>
-
-<section class="home-section" id="bio">
-  <div class="container">
-    <div class="row" itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <div class="col-xs-12 col-md-4">
-        <div id="profile">
-          <div class="portrait" itemprop="image" style="background-image: url('img/profile.png');"></div>
-          <div class="portrait-title">
-            <h2 itemprop="name">Fariborz Taherkhani</h2>
-            <h3 itemprop="jobTitle">Senior AI / Computer Vision Engineer</h3>
-            <h3>Robotics Perception · 3D Vision · Multimodal Systems</h3>
-          </div>
-          <ul class="social-icon">
-            <li><a href="mailto:fariborztaherkhani@gmail.com"><i class="fa fa-envelope big-icon" aria-hidden="true"></i></a></li>
-            <li><a href="https://scholar.google.com/citations?user=Lk8MgHIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar big-icon" aria-hidden="true"></i></a></li>
-            <li><a href="https://github.com/Ulteraa" target="_blank" rel="noopener noreferrer"><i class="fa fa-github big-icon" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/fariborz-taherkhani-89515370/" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin big-icon" aria-hidden="true"></i></a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="visible-sm visible-xs"></div>
-
-      <div class="col-xs-12 col-md-8" itemprop="description">
-        <h1>About</h1>
-
-        <p class="hero-summary">
-          I am a Senior AI and Computer Vision Engineer with a PhD and more than
-          eight years of research and production machine-learning experience. I have
-          led end-to-end perception development for robotic pick-and-place systems
-          deployed in UPS and Australia Post operations, covering dataset strategy,
-          synthetic RGB-D generation, model architecture, 3D geometric verification,
-          distributed training, evaluation, and TensorRT-optimized inference.
-        </p>
-
-        <p class="hero-summary">
-          My work sits at the intersection of robotics perception, 3D vision, and
-          multimodal AI. I build systems for detection, segmentation, 6-DoF pose
-          estimation, point-cloud and camera-LiDAR fusion, neural rendering,
-          generative modeling, and safe offline reinforcement learning. I also
-          develop RAG and tool-calling systems for grounded engineering support.
-          My research has been published at CVPR, ECCV, ICCV, NeurIPS, AAAI,
-          WACV, and ACCV.
-        </p>
-
-        <ul class="focus-list">
-          <li>Production robotics perception and real-time deployment</li>
-          <li>3D vision, geometric reasoning, and multimodal sensor fusion</li>
-          <li>Generative modeling, neural rendering, and synthetic data</li>
-          <li>Distributed training, inference optimization, and reliable evaluation</li>
-        </ul>
-
-        <p style="margin-top: 18px; color: #60758a; font-size: 0.9em;">
-          <em>
-            Note: I update this website periodically, so some recent work may not
-            yet be included.
-          </em>
-        </p>
-      </div>
-    </div>
-  </div>
+</div>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="hero-section">
+<div class="shell">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Senior AI &amp; Computer Vision Engineer</p>
+<h1 id="hero-title">Visual intelligence.<br/><span>Real-world systems.</span></h1>
+<p class="hero-intro">I’m Fariborz Taherkhani, PhD. I build perception and AI systems that connect research with the demands of deployment.</p>
+<p class="hero-description">From robot calibration and 3D reconstruction to multimodal reasoning: own the pipeline, measure what matters, and make failure modes visible.</p>
+<div class="hero-actions"><a class="button button-light" href="#featured-projects">Explore selected work</a><a class="quiet-link" href="#bio">My engineering approach</a></div>
+</div>
+<div class="work-preview">
+<div class="preview-topline"><span>Inside the work</span><span>Research in practice</span></div>
+<figure class="preview-panel" id="preview-reconstruction">
+<div class="preview-image"><img alt="Dense 3D reconstruction of an interior scene from RGB-D observations" fetchpriority="high" height="540" src="media/interior-slam/interior_slam_turntable_poster.png" width="960"/><span aria-hidden="true" class="preview-corner">RGB-D / 3D</span></div>
+<figcaption><span class="preview-domain">Geometry &amp; reliable inference</span><a href="projects/learning-guided-interior-slam.html">From images to metric spaces.</a><p>Reconstruct the scene. Know when to abstain.</p></figcaption>
+</figure>
+<figure class="preview-panel" hidden="" id="preview-calibration">
+<div class="preview-image"><img alt="CalibGraph dashboard showing multi-camera geometry and synthetic calibration evaluation" height="1200" loading="lazy" src="media/calibgraph/calibgraph_dashboard.webp" width="1920"/></div>
+<figcaption><span class="preview-domain">Robotics &amp; system reliability</span><a href="projects/calibgraph.html">Calibration beyond the solver.</a><p>Outliers, observability, timing, and drift.</p></figcaption>
+</figure>
+<figure class="preview-panel" hidden="" id="preview-reasoning">
+<div class="preview-image"><img alt="ClaimLens pair-blinded verification diagram; microscopy frame is illustrative" height="1125" loading="lazy" src="media/claimlens/claimlens_homepage_demo.webp" width="1800"/></div>
+<figcaption><span class="preview-domain">Multimodal AI &amp; evaluation</span><a href="projects/claimlens.html">An answer you can inspect.</a><p>Shared visual measurements. Deterministic verdicts.</p></figcaption>
+</figure>
+<div aria-label="Choose a project preview" class="preview-controls" hidden="" role="group">
+<button aria-controls="preview-reconstruction" aria-pressed="true" data-preview="reconstruction" type="button">3D vision</button><button aria-controls="preview-calibration" aria-pressed="false" data-preview="calibration" type="button">Robotics</button><button aria-controls="preview-reasoning" aria-pressed="false" data-preview="reasoning" type="button">Multimodal AI</button>
+</div>
+</div>
+</div>
+<div class="experience-strip">
+<div><strong>8+ years</strong><span>Research &amp; production ML</span></div>
+<div><strong>End-to-end ownership</strong><span>Data, models, geometry &amp; runtime</span></div>
+<div><strong>Research into practice</strong><span>Robotics · 3D vision · Multimodal AI</span></div>
+</div>
+</div>
 </section>
-
-<section class="home-section" id="featured-projects">
-  <div class="container">
-    <div class="row">
-      <div class="col-xs-12 col-md-12 section-heading">
-        <h1 style="text-align: left;">Featured Projects</h1>
-      </div>
-
-      <div class="col-xs-12 col-md-12">
-        <div class="project-stack">
-
-<!--
-  Insert this block immediately after:
-    <div class="project-stack">
-  in the root index.html.
--->
-<div class="project-card" id="claimlens">
-  <div class="project-grid">
-    <div>
-      <h2 class="project-title">ClaimLens — Pair-Blinded VLM Verification for Scientific Figures</h2>
-      <div class="project-meta">
-        Qwen3-VL · Counterfactual Probes · Tool-Augmented VLM · Deterministic Decisions · MuSciClaims · Auditable Evaluation
-      </div>
-      <p class="project-lead">
-        I built an auditable vision-language system for deciding whether a scientific figure
-        <strong>supports</strong>, <strong>contradicts</strong>, or does not address a claim.
-        ClaimLens masks the words that differ between paired counterfactual claims, asks one
-        symmetric visual question, reuses the same VLM measurement for both claims, and computes
-        the final verdict in deterministic host code.
-      </p>
-      <p class="project-lead">
-        On <strong>300 frozen held-out claims</strong>, ClaimLens was statistically tied with a
-        direct Qwen3-VL-8B baseline on accuracy (<strong>59% vs 57%</strong>; paired 95% CI for the
-        difference: <strong>−6.3 to +10.0 points</strong>). It improved NEUTRAL recall from
-        <strong>46% to 71%</strong> and exact-triplet accuracy from <strong>17% to 29%</strong>,
-        while SUPPORT recall fell from 69% to 48%. The complete traces also exposed and quantified
-        a comparator-scoping bug instead of hiding it.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-outline"
-           href="projects/claimlens.html">Project Page</a>
-        <a class="btn btn-primary btn-outline"
-           href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
-           target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
-        <a class="btn btn-primary btn-outline"
-           href="downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">Release Bundle</a>
-      </div>
-    </div>
-    <div>
-      <div class="media-card">
-        <picture>
-          <source srcset="media/claimlens/claimlens_homepage_demo.webp" type="image/webp">
-          <img src="media/claimlens/claimlens_homepage_demo.png"
-               alt="ClaimLens pair-blinded scientific figure verification demo"
-               loading="lazy">
-        </picture>
-        <div class="media-caption">
-          One masked visual measurement maps to opposite deterministic verdicts for a
-          counterfactual claim pair. The microscopy frame is illustrative; the probe behavior
-          and frozen held-out metrics are from the executed v0.4.3 experiment.
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<div class="project-card" id="rendering-surface-gap">
-  <div class="project-grid">
-    <div>
-      <h2 class="project-title">The Rendering–Surface Gap in Gaussian Splatting</h2>
-      <div class="project-meta">
-        Gaussian Splatting · Surface Reconstruction · DTU · Novel-View Synthesis · Chamfer Distance · Controlled Negative Results
-      </div>
-
-      <p class="project-lead">
-        I audited a recurring failure mode in geometry-aware Gaussian splatting: strong held-out
-        renders do not necessarily imply accurate extracted surfaces. The study evaluates published
-        PGSR, MILo, and TSGS baselines together with controlled RayOT, GaugeSplat, TraceSplat, VP0,
-        and first-surface diagnostics under separate image and geometry acceptance gates.
-      </p>
-
-      <p class="project-lead">
-        On DTU Scan 24, a local TSGS reproduction produced the strongest rendering metrics
-        (<strong>23.480 dB PSNR</strong>, <strong>0.0987 LPIPS</strong>), while published MILo had the
-        best measured control geometry (<strong>2.431 mm Chamfer</strong>). The TSGS run did not
-        reproduce its authors' reported geometry target, and none of the trained project interventions
-        passed both gates; these negative results are preserved as an auditable artifact.
-      </p>
-
-      <div class="btn-row">
-        <a class="btn btn-primary btn-outline"
-           href="projects/rendering-surface-gap.html">Project Page</a>
-        <a class="btn btn-primary btn-outline"
-           href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap"
-           target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
-        <a class="btn btn-primary btn-outline"
-           href="media/rendering-surface-gap/rendering_surface_gap_dtu_scan24.pdf"
-           target="_blank" rel="noopener noreferrer">Technical Report</a>
-      </div>
-    </div>
-
-    <div>
-      <div class="media-card">
-        <img src="media/rendering-surface-gap/gaugesplat_comparison_000024.png"
-             alt="Ground truth, PGSR, and GaugeSplat held-out render comparison"
-             loading="lazy">
-        <div class="media-caption">
-          Held-out DTU view 24. GaugeSplat preserves the parent render almost exactly,
-          but its 0.17% Chamfer change is too small to pass the geometry gate.
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="project-card" id="calibgraph">
-  <div class="project-grid">
-    <div>
-      <h2 class="project-title">CalibGraph — Robust Multi-Camera Calibration for Articulated Robots</h2>
-      <div class="project-meta">
-        Hand–Eye Calibration · Articulated Multi-Camera Systems · Robust Optimization · Observability · Drift Monitoring · Time Synchronization
-      </div>
-
-      <p class="project-lead">
-        I built a CPU-only synthetic calibration systems prototype for cameras mounted on upper-arm,
-        forearm, and wrist links. The system compares five classical <span class="mono">AX=XB</span>
-        solvers, rejects unobservable robot motion, jointly refines multiple camera extrinsics with
-        robust losses, estimates camera–robot timestamp offsets, and monitors mechanical mount drift.
-      </p>
-
-      <p class="project-lead">
-        On held-out robot trajectories, robust joint calibration reduced fused grasp-point error from
-        <strong>2.19 mm to 0.88 mm</strong> under 8% gross observation outliers.
-        Time-aware calibration reduced grasp error from <strong>19.78 mm to 2.80 mm</strong>
-        under camera–robot timestamp mismatch. Medium and large mount drift were detected in
-        <strong>100%</strong> of trials with <strong>0%</strong> false alarms.
-      </p>
-
-      <div class="btn-row">
-        <a class="btn btn-primary btn-outline"
-           href="projects/calibgraph.html">Project Page</a>
-        <a class="btn btn-primary btn-outline"
-           href="https://github.com/Ulteraa/research-projects/tree/main/calibgraph"
-           target="_blank" rel="noopener noreferrer">Code &amp; Details</a>
-        <a class="btn btn-primary btn-outline"
-           href="downloads/calibgraph-v0.9.0.zip">Release Bundle</a>
-      </div>
-    </div>
-
-    <div>
-      <div class="media-card">
-        <picture>
-          <source srcset="media/calibgraph/calibgraph_dashboard.webp" type="image/webp">
-          <img src="media/calibgraph/calibgraph_dashboard.png"
-               alt="CalibGraph articulated multi-camera calibration dashboard"
-               loading="lazy">
-        </picture>
-        <div class="media-caption">
-          End-to-end calibration evidence: articulated sensing geometry, held-out task error,
-          motion observability, drift isolation, and camera–robot time synchronization.
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-<div class="project-card" id="learning-guided-interior-slam">
-  <div class="project-grid">
-    <div>
-      <h2 class="project-title">Learning-Guided Dense SLAM for Structured Interior Reconstruction</h2>
-      <div class="project-meta">
-        MASt3R-SLAM · RGB-D Metric Scale · TSDF Fusion · Manhattan Structure · Visibility Reasoning · Selective Abstention
-      </div>
-
-      <p class="project-lead">
-        I extended a learned dense-SLAM backend into a metric, uncertainty-aware interior reconstruction system.
-        The pipeline diagnoses scene-dependent scale failure, anchors translation scale from RGB-D motion without
-        ground-truth poses, fuses metric TSDF geometry, and extracts floor, ceiling, perimeter walls, internal planes,
-        and visibility-supported opening hypotheses.
-      </p>
-
-      <p class="project-lead">
-        On TUM Freiburg1 Desk, RGB-D scale anchoring reduced repeated TSDF surface RMSE by <strong>52.2%</strong>,
-        from <strong>4.405 cm</strong> to <strong>2.106 cm</strong>. On Freiburg1 Room, the system recovered a
-        <strong>5.599 × 4.347 × 2.898 m</strong> structured envelope. The same confidence policy accepted Room and
-        abstained on the partial Desk sequence instead of hallucinating unsupported room geometry.
-      </p>
-
-      <div class="btn-row">
-        <a class="btn btn-primary btn-outline"
-           href="projects/learning-guided-interior-slam.html">Project Page</a>
-        <a class="btn btn-primary btn-outline"
-           href="https://github.com/Ulteraa/research-projects/tree/main/learning-guided-interior-slam"
-           target="_blank" rel="noopener noreferrer">Code &amp; Details</a>
-        <a class="btn btn-primary btn-outline"
-           href="downloads/interior-slam-v1.tar.gz">Release Bundle</a>
-      </div>
-    </div>
-
-    <div>
-      <div class="media-card">
-        <video controls autoplay muted loop playsinline preload="metadata"
-               poster="media/interior-slam/interior_slam_turntable_poster.png">
-          <source src="media/interior-slam/interior_slam_turntable.mp4" type="video/mp4">
+<section aria-labelledby="work-title" class="section selected-section shell" id="featured-projects">
+<div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">The engineering behind the result.</h2></div><p>Three case studies in building complete systems, testing assumptions, and understanding their limits.</p></div>
+<article class="featured-case" id="calibgraph">
+<div class="case-visual"><figure><picture>
+<source srcset="media/calibgraph/calibgraph_dashboard.webp" type="image/webp"/>
+<img alt="CalibGraph articulated multi-camera calibration dashboard" decoding="async" height="1200" loading="lazy" src="media/calibgraph/calibgraph_dashboard.png" width="1920"/>
+</picture><figcaption>Articulated sensing, motion quality, drift monitoring, and task-space evaluation in one system.</figcaption></figure><div class="case-technologies">Hand–eye calibration · Robust optimization · Time synchronization</div></div>
+<div class="case-copy"><div class="case-kicker"><span>Robotics perception</span><span>Synthetic systems prototype</span></div>
+<p class="case-name">CalibGraph</p><h3>Reliable calibration for moving cameras.</h3><p>A multi-camera calibration system for articulated robots, built around what can go wrong: weak motion, outliers, timestamp offsets, and mechanical drift.</p>
+<p class="decision"><strong>Engineering decision</strong>Check motion observability before solving, then validate calibration in held-out grasp space—not only parameter error.</p>
+<div class="case-result"><div class="result-value">2.19 <span>to</span> 0.88 <small>mm</small></div><p class="result-label">Held-out grasp-point error under 8% observation outliers</p><p class="result-scope">Controlled synthetic trajectories. The simpler baseline remains competitive under clean observations.</p></div>
+<div class="link-row"><a class="text-link" href="projects/calibgraph.html">Case study</a>
+<a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/calibgraph" rel="noopener noreferrer" target="_blank">Code &amp; details</a>
+<a class="text-link" href="downloads/calibgraph-v0.9.0.zip">Download release</a></div>
+</div></article>
+<article class="featured-case case-reversed" id="learning-guided-interior-slam">
+<div class="case-visual"><figure><video aria-label="Learning-Guided Dense SLAM for Structured Interior Reconstruction demonstration" controls="" height="540" muted="" playsinline="" poster="media/interior-slam/interior_slam_turntable_poster.png" preload="none" width="960">
+<source src="media/interior-slam/interior_slam_turntable.mp4" type="video/mp4"/>
           Your browser does not support embedded video.
-        </video>
-        <div class="media-caption">
-          Dense RGB-D reconstruction followed by metric scale correction, structured room recovery,
-          visibility-aware opening validation, and evidence-based acceptance or abstention.
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-          <div class="project-card" id="exterior-hybrid-reconstruction">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">Hybrid Exterior Reconstruction</h2>
-                <div class="project-meta">
-                  VGGT · COLMAP / PyCOLMAP · Bundle Adjustment · Sim(3) · Dense Depth · Occlusion-Aware Multiview Fusion · ETH3D
-                </div>
-
-                <p class="project-lead">
-                  I built a hybrid outdoor 3D reconstruction pipeline that combines feed-forward
-                  camera and depth prediction with classical geometric refinement and adaptive
-                  multiview fusion. On a 12-view ETH3D Courtyard subset, bundle adjustment reduced
-                  VGGT camera translation RMSE from 3.87 cm to 1.27 cm.
-                </p>
-
-                <p class="project-lead">
-                  The dense fusion stage uses cross-view support, conflict, occlusion, and confidence
-                  to remove unsupported geometry. It reduced median point-to-scan error from
-                  10.26 cm to 6.96 cm and improved precision within 5 cm from 29.1% to 38.7%,
-                  while retaining 99.1% of the raw 20 cm F1 score.
-                </p>
-
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline"
-                     href="projects/exterior-hybrid-reconstruction.html">Project Page</a>
-                  <a class="btn btn-primary btn-outline"
-                     href="https://github.com/Ulteraa/research-projects/tree/main/exterior-hybrid-reconstruction"
-                     target="_blank" rel="noopener noreferrer">Code</a>
-                </div>
-              </div>
-
-              <div>
-                <div class="media-card">
-                  <img src="media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png"
-                       alt="Adaptive multiview exterior reconstruction">
-                  <div class="media-caption">
-                    Final adaptive reconstruction shown from multiple viewpoints after
-                    bundle-adjusted camera refinement and occlusion-aware multiview consistency filtering.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="project-card" id="offline-rl">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">Stable Training Losses Do Not Guarantee Good Closed-Loop Control in Offline RL</h2>
-                <div class="project-meta">
-                  BC · IQL · CQL · MuJoCo Walker2d / Hopper / Kitchen · Minari · d3rlpy · PyTorch
-                </div>
-
-                <p class="project-lead">
-                  I built an offline reinforcement learning benchmark to study a practical failure mode in
-                  sequential decision systems: stable or smooth offline training does not necessarily translate
-                  to strong closed-loop behavior at rollout time. The project compares Behavior Cloning (BC),
-                  Implicit Q-Learning (IQL), and Conservative Q-Learning (CQL) on MuJoCo locomotion and
-                  manipulation tasks.
-                </p>
-
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/offline-rl-cql" target="_blank" rel="noopener noreferrer">Code</a>
-                </div>
-              </div>
-
-              <div>
-                <div class="media-card">
-                  <video controls autoplay muted loop playsinline poster="img/image2.jpg">
-                    <source src="media/walker_video.mp4" type="video/mp4">
-                    Your browser does not support HTML5 video.
-                  </video>
-                  <div class="media-caption">
-                    Walker2d rollout from the best CQL checkpoint, selected through periodic evaluation—showing that stable training loss alone does not guarantee strong closed-loop offline RL performance.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" id="yolov8-plus">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">YOLOv8+: Unified Detection, Segmentation, and Pose Estimation</h2>
-                <div class="project-meta">
-                  Ultralytics · PoseSegment · Detection / Instance Segmentation / Pose · ONNX / TorchScript / TensorRT
-                </div>
-
-                <p class="project-lead">
+        </video><figcaption>A real reconstruction artifact from the project. Play the turntable to inspect the recovered geometry.</figcaption></figure><div class="case-technologies">MASt3R-SLAM · RGB-D · TSDF · Selective inference</div></div>
+<div class="case-copy"><div class="case-kicker"><span>3D reconstruction</span><span>Two-sequence benchmark</span></div>
+<p class="case-name">Learning-guided interior SLAM</p><h3>Reconstruct the space. Know when to abstain.</h3><p>A learned dense-SLAM backend extended with metric scale recovery, TSDF fusion, and evidence-based room structure.</p>
+<p class="decision"><strong>Engineering decision</strong>Anchor scale from RGB-D motion without ground-truth poses. Accept room structure only when observation coverage supports it.</p>
+<div class="case-result"><div class="result-value">52.2<small>%</small></div><p class="result-label">Lower repeated TSDF surface RMSE on TUM Freiburg1 Desk</p><p class="result-scope">4.405 to 2.106 cm using the same RGB-D observations; not independent scan accuracy. The policy accepts Room and abstains on partial Desk.</p></div>
+<div class="link-row"><a class="text-link" href="projects/learning-guided-interior-slam.html">Case study</a>
+<a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/learning-guided-interior-slam" rel="noopener noreferrer" target="_blank">Code &amp; details</a>
+<a class="text-link" href="downloads/interior-slam-v1.tar.gz">Download release</a></div>
+</div></article>
+<article class="featured-case" id="claimlens">
+<div class="case-visual"><figure><picture>
+<source srcset="media/claimlens/claimlens_homepage_demo.webp" type="image/webp"/>
+<img alt="ClaimLens pair-blinded scientific figure verification demo" decoding="async" height="1125" loading="lazy" src="media/claimlens/claimlens_homepage_demo.png" width="1800"/>
+</picture><figcaption>One masked visual measurement, two counterfactual verdicts. The microscopy frame is illustrative.</figcaption></figure><div class="case-technologies">Qwen3-VL · Counterfactual probes · Deterministic decisions</div></div>
+<div class="case-copy"><div class="case-kicker"><span>Multimodal AI</span><span>Frozen held-out evaluation</span></div>
+<p class="case-name">ClaimLens</p><h3>Separate what the model sees from what it decides.</h3><p>An auditable VLM system for scientific figures: mask the counterfactual difference, share a visual measurement, and compute the verdict in deterministic code.</p>
+<p class="decision"><strong>Engineering decision</strong>Make each decision traceable. Evaluate paired claims symmetrically and preserve both capability tradeoffs and discovered bugs.</p>
+<div class="case-result"><div class="result-value">300 <small>claims</small></div><p class="result-label">Frozen held-out examples with complete audit traces</p><p class="result-scope">59% versus 57% accuracy is inconclusive (paired 95% CI: −6.3 to +10.0 points). NEUTRAL recall rises from 46% to 71%; SUPPORT falls from 69% to 48%.</p></div>
+<div class="link-row"><a class="text-link" href="projects/claimlens.html">Case study</a>
+<a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/claimlens" rel="noopener noreferrer" target="_blank">Code &amp; results</a>
+<a class="text-link" href="downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">Download release</a></div>
+</div></article>
+</section>
+<section aria-labelledby="library-title" class="section project-index" id="project-library"><div class="shell">
+<div class="section-heading"><div><p class="eyebrow">Project library</p><h2 id="library-title">More ways to look at the problem.</h2></div><p>Framework integration, deployment prototypes, and controlled experiments across perception and learning.</p></div>
+<div class="filter-bar" hidden=""><div aria-label="Filter projects by focus" class="filters" role="group">
+<button aria-pressed="true" data-filter="all" type="button">All work</button><button aria-pressed="false" data-filter="perception" type="button">Perception &amp; tools</button><button aria-pressed="false" data-filter="geometry" type="button">3D &amp; geometry</button><button aria-pressed="false" data-filter="learning" type="button">Learning &amp; control</button>
+</div><p aria-live="polite" id="filter-status" role="status">10 projects</p></div>
+<div class="project-library-grid" id="project-results">
+<article class="library-card" data-category="perception" id="yolov8-plus"><p class="card-label">Framework integration</p><h3>YOLOv8+</h3><p>One model for detection, instance masks, and keypoints. Coordinated changes across the head, data pipeline, losses, validation, and export.</p><p class="evidence-note">Qualitative prototype; no controlled speed or accuracy comparison is claimed.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
                   YOLOv8+ extends the Ultralytics framework with a new <strong>pose-segment</strong> task that jointly performs
                   object detection, instance segmentation, and pose estimation in a single forward pass. Instead of maintaining
                   separate models or multi-stage pipelines, I modified the training and inference stack to support a unified
                   multitask perception workflow.
                 </p>
-
-                <p class="project-lead">
+<p>
                   The project required coordinated changes across the model head, dataset handling, collate logic, loss design,
                   metrics, and export pipeline. I also extended the workflow to support deployment-oriented export formats
                   including ONNX, TorchScript, and TensorRT, making the project both a modeling contribution and a practical
                   systems integration effort.
-                </p>
-
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation">Code</a>
-                </div>
-              </div>
-
-              <div>
-                <div class="media-card">
-                  <video autoplay muted loop playsinline preload="metadata" poster="img/pose_segment_poster_v2.png">
-                    <source src="img/pose_segment_homepage_demo_v2.mp4" type="video/mp4">
+                </p><figure><video aria-label="YOLOv8+: Unified Detection, Segmentation, and Pose Estimation demonstration" controls="" muted="" playsinline="" poster="img/pose_segment_poster_v2.png" preload="none">
+<source src="img/pose_segment_homepage_demo_v2.mp4" type="video/mp4"/>
                     Your browser does not support the video tag.
-                  </video>
-                  <div class="media-caption">
-                    YOLOv8+ pose-segment demo. A unified multitask perception model that jointly predicts
+                  </video><figcaption>YOLOv8+ pose-segment demo. A unified multitask perception model that jointly predicts
                     detection, instance masks, and human keypoints, with export-ready workflows for ONNX,
-                    TorchScript, and TensorRT.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" id="maskrcnn-tensorrt">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">TensorRT Conversion for Joint Segmentation and Pose Estimation in Mask R-CNN</h2>
-                <div class="project-meta">
-                  Detectron2 · Mask R-CNN · Instance Segmentation / Pose Estimation · ONNX · TensorRT · NVIDIA GPUs
-                </div>
-
-                <p class="project-lead">
+                    TorchScript, and TensorRT.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="perception" id="maskrcnn-tensorrt"><p class="card-label">Deployment prototype</p><h3>Joint perception in TensorRT</h3><p>Preserve boxes, masks, and keypoints across Detectron2 export, ONNX graph conversion, and TensorRT inference.</p><p class="evidence-note">Historical TensorRT 8.x workflow; GPU parity and latency are not established.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/detectron2-tensorrt-pose-segmentation" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
                   This project addressed a practical deployment gap in multi-task perception systems. While
                   TensorRT conversion for Detectron2 instance segmentation is more commonly available, support
                   for <strong>joint instance segmentation and keypoint pose estimation</strong> is far less documented.
                   I built a deployment workflow that preserved boxes, masks, and keypoints together in a
                   TensorRT-based inference pipeline.
                 </p>
-
-                <p class="project-lead">
+<p>
                   The work required coordinated changes across model export, ONNX graph generation, keypoint-aware
                   output handling, tensor I/O binding, inference, and visualization. The result was a practical
                   conversion path for deploying a Mask R-CNN model that jointly performs segmentation and pose
                   estimation instead of dropping keypoints during optimization.
-                </p>
-
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/detectron2-tensorrt-pose-segmentation">Code</a>
-                      </div>
-              </div>
-
-              <div>
-                <div class="media-card">
-                  <video autoplay muted loop playsinline preload="metadata" poster="img/maskrcnn_tensorrt_poster_v2.png">
-                    <source src="img/maskrcnn_tensorrt_homepage_demo_v2.mp4" type="video/mp4">
+                </p><figure><video aria-label="TensorRT Conversion for Joint Segmentation and Pose Estimation in Mask R-CNN demonstration" controls="" muted="" playsinline="" poster="img/maskrcnn_tensorrt_poster_v2.png" preload="none">
+<source src="img/maskrcnn_tensorrt_homepage_demo_v2.mp4" type="video/mp4"/>
                     Your browser does not support the video tag.
-                  </video>
-                  <div class="media-caption">
-                    Mask R-CNN TensorRT demo. Joint segmentation and keypoint pose estimation preserved through a custom export and deployment workflow for TensorRT-based inference.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" id="face-modeling-3d">
-          <div class="project-grid">
-            <div>
-              <h2 class="project-title">Controllable 3D Face Modeling with Identity–Expression Decoupling</h2>
-              <div class="project-meta">
-                3D Face Modeling · Generative Modeling · Supervised Autoencoder · GAN · Expression Control · Synthetic Faces
-              </div>
-          
-              <p class="project-lead">
-                This project focuses on controllable 3D face generation for applications such as virtual avatars,
-                facial expression transfer, and synthetic data generation. While existing 3D generative models
-                can produce compact representations of facial shape and appearance, they often lack fine control
-                over subtle expressions.
-              </p>
-          
-              <p class="project-lead">
-                I developed a 3D face generative framework that decouples identity and expression, enabling
-                granular expression control while preserving identity. The model combines a supervised
-                autoencoder with adversarial training to generate high-quality 3D faces in both shape and
-                texture, and supports learning from either holistic expression labels or Action Unit labels.
-              </p>
-          
-              <div class="btn-row">
-                <a class="btn btn-primary btn-outline" href="https://aashishrai3799.github.io/3DFaceCAM/">Code</a>
-              </div>
-            </div>
-          <div>
-            <div class="media-card">
-              <img src="img/3dfacecam.gif" alt="3D face modeling demo">
-              <div class="media-caption">
-                3D face generation demo showing identity-preserving expression control through a disentangled
-                generative model for shape and appearance.
-              </div>
-            </div>
-          </div>
-        </div>
-        </div> 
-
-          <div class="project-card" id="safe-o2o-robotics">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">Safe Offline-to-Online RL for Vision-Based Robotic Manipulation</h2>
-                <div class="project-meta">
-                  RoboMimic · Vision-Based Manipulation · Actor-Critic · BC Prior · Critic Ensemble · Safety-Gated Online Adaptation
-                </div>
-          
-                <p class="project-lead">
-                  This project explores a practical framework for <strong>safe offline-to-online reinforcement learning</strong>
-                  in vision-based robotic manipulation. The policy starts from offline demonstrations with image observations
-                  and robot proprioception, then adapts online under strict safety constraints instead of relying on unrestricted exploration.
+                  </video><figcaption>Mask R-CNN TensorRT demo. Joint segmentation and keypoint pose estimation preserved through a custom export and deployment workflow for TensorRT-based inference.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="geometry" id="exterior-hybrid-reconstruction"><p class="card-label">12-view ETH3D study</p><h3>Hybrid exterior reconstruction</h3><p>Combine learned camera and depth predictions with bundle adjustment and occlusion-aware multiview filtering.</p><p class="evidence-note">Camera-center RMSE: 3.87 to 1.27 cm on one scene. Dense precision improves at a completeness cost.</p><div class="link-row"><a class="text-link" href="projects/exterior-hybrid-reconstruction.html">Case study</a>
+<a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/exterior-hybrid-reconstruction" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
+                  I built a hybrid outdoor 3D reconstruction pipeline that combines feed-forward
+                  camera and depth prediction with classical geometric refinement and adaptive
+                  multiview fusion. On a 12-view ETH3D Courtyard subset, bundle adjustment reduced
+                  VGGT camera translation RMSE from 3.87 cm to 1.27 cm.
                 </p>
-          
-                <p class="project-lead">
-                  The method combines visual scene encoding, actor-critic learning, a behavioral-cloning prior, and
-                  uncertainty-aware action filtering. A critic ensemble estimates both value and uncertainty, while a safety
-                  module regularizes the actor toward dataset-supported behavior offline and filters risky actions during deployment.
-                  Online adaptation then gradually relaxes these constraints, enabling cautious improvement under distribution shift.
-                </p>
-          
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/safe-o2o-robomimic">Code</a>
-                </div>
-              </div>
-          
-              <div>
-                <div class="media-card">
-                  <video autoplay muted loop playsinline preload="metadata" poster="img/safe_o2o_robotics_poster.png">
-                    <source src="img/rollout_v3_actor_20.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                  <div class="media-caption">
-                    Safe offline-to-online manipulation rollout. An offline-trained visual policy adapts online through
-                    uncertainty-aware action filtering and conservative policy updates, improving behavior while keeping exploration bounded by a safety prior.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-<div class="project-card" id="annotation-tool">
-  <div class="project-grid">
-    <div>
-      <h2 class="project-title">Interactive Annotation and Segmentation Tool with Segment Anything </h2>
-      <div class="project-meta">
-         Interactive Annotation · Segmentation Tooling · Point / Box / Manual Prompts · COCO Export · Detectron2 Visualization
-      </div>
-
-      <p class="project-lead">
-        Built an interactive annotation and segmentation tool around Segment Anything to support
-        fast mask creation through point prompts, bounding-box prompts, and manual polygon annotation.
+<p>
+                  The dense fusion stage uses cross-view support, conflict, occlusion, and confidence
+                  to remove unsupported geometry. It reduced median point-to-scan error from
+                  10.26 cm to 6.96 cm and improved precision within 5 cm from 29.1% to 38.7%,
+                  while retaining 99.1% of the raw 20 cm F1 score.
+                </p><figure><img alt="Adaptive multiview exterior reconstruction" decoding="async" height="1889" loading="lazy" src="media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png" width="2444"/><figcaption>Final adaptive reconstruction shown from multiple viewpoints after
+                    bundle-adjusted camera refinement and occlusion-aware multiview consistency filtering.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="geometry" id="rendering-surface-gap"><p class="card-label">Controlled negative results</p><h3>The rendering–surface gap</h3><p>Audit why convincing Gaussian-splatting renders can still produce inaccurate surfaces, using separate image and geometry gates.</p><p class="evidence-note">DTU Scan 24 study. None of the trained interventions passed both acceptance gates.</p><div class="link-row"><a class="text-link" href="projects/rendering-surface-gap.html">Case study</a>
+<a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap" rel="noopener noreferrer" target="_blank">Code &amp; results</a>
+<a class="text-link" href="media/rendering-surface-gap/rendering_surface_gap_dtu_scan24.pdf">Technical Report</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
+        I audited a recurring failure mode in geometry-aware Gaussian splatting: strong held-out
+        renders do not necessarily imply accurate extracted surfaces. The study evaluates published
+        PGSR, MILo, and TSGS baselines together with controlled RayOT, GaugeSplat, TraceSplat, VP0,
+        and first-surface diagnostics under separate image and geometry acceptance gates.
       </p>
-
-      <p class="project-lead">
-        The system includes undo, clear, brush, and save functionality, supports iterative visual feedback during annotation,
-        and exports results in COCO format for downstream training pipelines. I also added Detectron2-based visualization
-        to validate the resulting masks and annotations directly on top of the source images.
-      </p>
-
-      <div class="btn-row">
-        <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/interactive-sam-annotation-tool" target="_blank" rel="noopener noreferrer">Code</a>
-      </div>
-    </div>
-
-    <div>
-      <div class="media-card">
-        <video autoplay muted loop playsinline preload="metadata" poster="img/annotation_tool_poster.png">
-          <source src="img/annotation_tool_demo.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="media-caption">
-          Interactive annotation demo. This workflow supporting point prompts, box prompts, manual segmentation,
-          selective brush erasing, undo/clear actions, and COCO-format export for dataset creation.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-card" id="bevfusion-refine">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">Reliable Camera–LiDAR BEV Fusion with Proposal-Level 3D Box Refinement</h2>
-                <div class="project-meta">
-                  MMDetection3D · BEVFusion · nuScenes mini · Multimodal 3D Detection · Reliability-Aware Fusion · Object Refinement
-                </div>
-          
-                <p class="project-lead">
+<p>
+        On DTU Scan 24, a local TSGS reproduction produced the strongest rendering metrics
+        (<strong>23.480 dB PSNR</strong>, <strong>0.0987 LPIPS</strong>), while published MILo had the
+        best measured control geometry (<strong>2.431 mm Chamfer</strong>). The TSGS run did not
+        reproduce its authors' reported geometry target, and none of the trained project interventions
+        passed both gates; these negative results are preserved as an auditable artifact.
+      </p><figure><img alt="Ground truth, PGSR, and GaugeSplat held-out render comparison" decoding="async" height="634" loading="lazy" src="media/rendering-surface-gap/gaugesplat_comparison_000024.png" width="3200"/><figcaption>Held-out DTU view 24. GaugeSplat preserves the parent render almost exactly,
+          but its 0.17% Chamfer change is too small to pass the geometry gate.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="perception" id="bevfusion-refine"><p class="card-label">Research prototype</p><h3>Reliable camera–LiDAR fusion</h3><p>Reliability-aware BEV fusion and proposal-level refinement for 3D box geometry and motion on nuScenes mini.</p><p class="evidence-note">Architecture and qualitative integration evidence; no full nuScenes benchmark claim.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/bevfusion-reliable-refinement" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
                   Built a custom multimodal 3D detection research branch on top of <strong>MMDetection3D / BEVFusion</strong> for
                   <strong>nuScenes mini</strong>. I replaced the stock BEV fusion block with a <strong>reliability-aware fusion module</strong>
                   and added an <strong>object-level refinement head</strong> that samples local fused-BEV context around coarse proposals
                   to predict residual corrections for 3D box geometry and motion.
                 </p>
-          
-                <p class="project-lead">
+<p>
                   The project involved architecture design, framework-level integration, training/debugging, and qualitative
                   3D visualization of predicted boxes and point clouds. It was framed as a targeted systems improvement:
                   diagnose where fusion helps semantics more than localization, then modify the model to address that gap directly.
-                </p>
-          
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/bevfusion-reliable-refinement">Code</a>
-                </div>
-              </div>
-          
-              <div>
-                <div class="media-card">
-                  <video autoplay muted loop playsinline preload="metadata" poster="img/bevfusion_poster.png">
-                    <source src="img/cam_front_web_720h.mp4" type="video/mp4">
+                </p><figure><video aria-label="Reliable Camera–LiDAR BEV Fusion with Proposal-Level 3D Box Refinement demonstration" controls="" muted="" playsinline="" preload="none">
+<source src="img/cam_front_web_720h.mp4" type="video/mp4"/>
                     Your browser does not support the video tag.
-                  </video>
-                  <div class="media-caption">
-                    BEVFusion research prototype with reliability-aware fusion and proposal-level 3D box refinement on nuScenes mini.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-card" id="hybrid-gs-sdf">
-            <div class="project-grid">
-              <div>
-                <h2 class="project-title">Hybrid Geometry-Aware Gaussian Splatting for Novel View Synthesis</h2>
-                <div class="project-meta">
-                  Gaussian Splatting · SDF · Novel View Synthesis · 3D Generative Modeling · CO3D · Unified 3D World Models
-                </div>
-          
-                <p class="project-lead">
+                  </video><figcaption>BEVFusion research prototype with reliability-aware fusion and proposal-level 3D box refinement on nuScenes mini.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="perception" id="annotation-tool"><p class="card-label">Dataset tooling</p><h3>Interactive SAM annotation</h3><p>Point, box, and manual prompts; iterative mask editing; COCO export; and visualization to inspect training annotations.</p><p class="evidence-note">An end-to-end annotation workflow with a recorded demonstration.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/interactive-sam-annotation-tool" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
+        Built an interactive annotation and segmentation tool around Segment Anything to support
+        fast mask creation through point prompts, bounding-box prompts, and manual polygon annotation.
+      </p>
+<p>
+        The system includes undo, clear, brush, and save functionality, supports iterative visual feedback during annotation,
+        and exports results in COCO format for downstream training pipelines. I also added Detectron2-based visualization
+        to validate the resulting masks and annotations directly on top of the source images.
+      </p><figure><video aria-label="Interactive Annotation and Segmentation Tool with Segment Anything demonstration" controls="" muted="" playsinline="" preload="none">
+<source src="img/annotation_tool_demo.mp4" type="video/mp4"/>
+          Your browser does not support the video tag.
+        </video><figcaption>Interactive annotation demo. This workflow supporting point prompts, box prompts, manual segmentation,
+          selective brush erasing, undo/clear actions, and COCO-format export for dataset creation.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="learning" id="offline-rl"><p class="card-label">Offline RL benchmark</p><h3>Beyond stable training losses</h3><p>Compare BC, IQL, and CQL through closed-loop rollouts to expose the gap between smooth optimization and useful control.</p><p class="evidence-note">Evaluation covers MuJoCo locomotion and manipulation; inspect the recorded rollout and repository.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/offline-rl-cql" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
+                  I built an offline reinforcement learning benchmark to study a practical failure mode in
+                  sequential decision systems: stable or smooth offline training does not necessarily translate
+                  to strong closed-loop behavior at rollout time. The project compares Behavior Cloning (BC),
+                  Implicit Q-Learning (IQL), and Conservative Q-Learning (CQL) on MuJoCo locomotion and
+                  manipulation tasks.
+                </p><figure><video aria-label="Stable Training Losses Do Not Guarantee Good Closed-Loop Control in Offline RL demonstration" controls="" muted="" playsinline="" preload="none">
+<source src="media/walker_video.mp4" type="video/mp4"/>
+                    Your browser does not support HTML5 video.
+                  </video><figcaption>Walker2d rollout from the best CQL checkpoint, selected through periodic evaluation—showing that stable training loss alone does not guarantee strong closed-loop offline RL performance.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="learning" id="safe-o2o-robotics"><p class="card-label">Research prototype</p><h3>Conservative policy adaptation</h3><p>Vision-based manipulation with a behavioral-cloning prior, critic ensembles, and uncertainty-aware action filtering.</p><p class="evidence-note">Explores bounded online adaptation in simulation; no physical-robot safety guarantee.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/safe-o2o-robomimic" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
+                  This project explores a practical framework for <strong>safe offline-to-online reinforcement learning</strong>
+                  in vision-based robotic manipulation. The policy starts from offline demonstrations with image observations
+                  and robot proprioception, then adapts online under strict safety constraints instead of relying on unrestricted exploration.
+                </p>
+<p>
+                  The method combines visual scene encoding, actor-critic learning, a behavioral-cloning prior, and
+                  uncertainty-aware action filtering. A critic ensemble estimates both value and uncertainty, while a safety
+                  module regularizes the actor toward dataset-supported behavior offline and filters risky actions during deployment.
+                  Online adaptation then gradually relaxes these constraints, enabling cautious improvement under distribution shift.
+                </p><figure><video aria-label="Safe Offline-to-Online RL for Vision-Based Robotic Manipulation demonstration" controls="" muted="" playsinline="" preload="none">
+<source src="img/rollout_v3_actor_20.mp4" type="video/mp4"/>
+                    Your browser does not support the video tag.
+                  </video><figcaption>Safe offline-to-online manipulation rollout. An offline-trained visual policy adapts online through
+                    uncertainty-aware action filtering and conservative policy updates, improving behavior while keeping exploration bounded by a safety prior.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="geometry" id="hybrid-gs-sdf"><p class="card-label">Research prototype</p><h3>Gaussian splatting meets implicit geometry</h3><p>Joint training with a shared encoder, a Gaussian rendering branch, and an SDF branch used as a geometry prior.</p><p class="evidence-note">Qualitative novel-view synthesis evidence on CO3D-style data.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/hybrid-gs-sdf" rel="noopener noreferrer" target="_blank">View code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
                   Built a custom unified training framework that combines <strong>Gaussian Splatting (GS)</strong> with an
                   image-conditioned <strong>Signed Distance Function (SDF)</strong> branch for novel view synthesis. The system
                   uses a shared trainable encoder, a GS rendering branch, and a geometry-aware SDF branch trained jointly in a
                   single optimization loop.
                 </p>
-          
-                <p class="project-lead">
+<p>
                   A key insight from the project was that, for CO3D-style data, <strong>GS should remain the primary rendering backbone</strong>,
                   while the SDF branch is more effective as a <strong>geometry prior / regularizer</strong> than as a standalone vanilla DeepSDF
                   pipeline. The result was a working hybrid research prototype with promising novel-view rendering behavior and a practical
                   step toward more unified 3D world models.
-                </p>
-          
-                <div class="btn-row">
-                  <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/hybrid-gs-sdf">Code</a>
-                </div>
-              </div>
-          
-              <div>
-                <div class="media-card">
-                  <video autoplay muted loop playsinline preload="metadata" poster="img/gs_sdf_poster.png">
-                    <source src="img/path.mp4" type="video/mp4">
+                </p><figure><video aria-label="Hybrid Geometry-Aware Gaussian Splatting for Novel View Synthesis demonstration" controls="" muted="" playsinline="" preload="none">
+<source src="img/path.mp4" type="video/mp4"/>
                     Your browser does not support the video tag.
-                  </video>
-                  <div class="media-caption">
-                    Hybrid GS + SDF research prototype for novel view synthesis, using Gaussian Splatting as the rendering backbone
-                    and an implicit SDF branch as a geometry-aware regularizer.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="home-section" id="research-case-studies">
-  <div class="container">
-    <div class="row">
-      <div class="col-xs-12 col-md-12 section-heading">
-        <h1 class="section-title-left">Research Case Studies</h1>
-      </div>
-
-      <div class="col-xs-12 col-md-12">
-        <div class="project-stack">
-        <div class="project-card" id="graph-structured-learning">
-          <div class="project-grid">
-            <div>
-              <h2 class="project-title">When More Expressive Graph Models Do Not Win</h2>
-              <div class="project-meta">
-                PyTorch Geometric · Cora · ESOL · GCN · GATv2 · TransformerConv · Scaffold Splits · Multi-Seed Evaluation
-              </div>
-
-              <p class="project-lead">
+                  </video><figcaption>Hybrid GS + SDF research prototype for novel view synthesis, using Gaussian Splatting as the rendering backbone
+                    and an implicit SDF branch as a geometry-aware regularizer.</figcaption></figure></div></details></article>
+<article class="library-card" data-category="geometry" id="face-modeling-3d"><p class="card-label">Generative 3D modeling</p><h3>Controllable 3D faces</h3><p>Decouple identity and expression to control facial shape and appearance through supervised and adversarial learning.</p><p class="evidence-note">Expression and Action Unit conditioning, with a linked project demonstration.</p><div class="link-row"><a class="text-link" href="https://aashishrai3799.github.io/3DFaceCAM/" rel="noopener noreferrer" target="_blank">Project &amp; code</a></div>
+<details><summary>Engineering notes &amp; demo</summary><div class="details-content"><p>
+                This project focuses on controllable 3D face generation for applications such as virtual avatars,
+                facial expression transfer, and synthetic data generation. While existing 3D generative models
+                can produce compact representations of facial shape and appearance, they often lack fine control
+                over subtle expressions.
+              </p>
+<p>
+                I developed a 3D face generative framework that decouples identity and expression, enabling
+                granular expression control while preserving identity. The model combines a supervised
+                autoencoder with adversarial training to generate high-quality 3D faces in both shape and
+                texture, and supports learning from either holistic expression labels or Action Unit labels.
+              </p><figure><img alt="3D face modeling demo" decoding="async" height="400" loading="lazy" src="img/3dfacecam.gif" width="600"/><figcaption>3D face generation demo showing identity-preserving expression control through a disentangled
+                generative model for shape and appearance.</figcaption></figure></div></details></article>
+</div></div></section>
+<section aria-labelledby="about-title" class="about-section section" id="bio"><div class="shell about-grid">
+<div class="about-person"><img alt="Fariborz Taherkhani outdoors in front of red rock mountains" decoding="async" height="822" loading="lazy" src="img/profile.png" width="991"/><div><h2>Fariborz Taherkhani, PhD</h2><p>Senior AI / Computer Vision Engineer</p><div class="link-row"><a href="https://www.linkedin.com/in/fariborz-taherkhani-89515370/" rel="noopener noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/Ulteraa" rel="noopener noreferrer" target="_blank">GitHub</a></div></div></div>
+<div class="about-copy"><p class="eyebrow">Engineering approach</p><h2 id="about-title">Own the system.<br/>Understand the failure.</h2>
+<p class="about-lead">My work connects model development with the geometry, data, and runtime constraints that determine whether a system is useful.</p>
+<p>I have led end-to-end perception development for robotic pick-and-place systems deployed in UPS and Australia Post operations, spanning dataset strategy, synthetic RGB-D generation, model architecture, 3D geometric verification, distributed training, evaluation, and TensorRT-optimized inference.</p>
+<p>Across more than eight years of research and production machine learning, my focus has been robotics perception, 3D vision, and multimodal AI—including RAG and tool-calling systems for grounded engineering support.</p>
+<div class="principles">
+<div><h3>Start with the operating conditions</h3><p>Connect sensing, data quality, and model assumptions to the task the system needs to perform.</p></div>
+<div><h3>Evaluate the whole pipeline</h3><p>Measure task-space error, closed-loop behavior, and deployment constraints alongside model metrics.</p></div>
+<div><h3>Make the evidence inspectable</h3><p>Keep baselines, failure cases, and evaluation limits visible. A negative result can still guide a better design.</p></div>
+</div>
+</div>
+</div></section>
+<section aria-labelledby="research-title" class="section shell research-section" id="research-case-studies">
+<div class="section-heading"><div><p class="eyebrow">Research &amp; foundations</p><h2 id="research-title">Better questions. Stronger evidence.</h2></div><p>Research histories revisited through reproducible evaluations, artifact audits, and honest tradeoffs.</p></div>
+<div class="publication-strip"><p>Published research at <strong>CVPR · ECCV · ICCV · NeurIPS · AAAI · WACV · ACCV</strong></p><a class="text-link" href="https://scholar.google.com/citations?user=Lk8MgHIAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Publications on Google Scholar</a></div>
+<div class="research-list">
+<article class="research-row" id="graph-structured-learning"><div class="research-label">Graph &amp; structured learning</div><div><h3>When more expressive models do not win.</h3><p>On Cora, GCN matched GAT’s 0.802 mean accuracy with about half the parameters. Three-seed evaluation and scaffold splits expose the tradeoff between complexity and generalization.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/graph-and-structured-learning" rel="noopener noreferrer" target="_blank">Code &amp; Benchmark</a></div><details><summary>Evidence &amp; research history</summary><div class="details-content"><p>
                 I revisited a set of graph-learning prototypes as a controlled benchmark spanning
                 transductive node classification and molecular regression. Instead of presenting a
                 single favorable checkpoint, I standardized GCN, graph-attention, and transformer-style
                 models under validation-selected early stopping and repeated every experiment across
                 three deterministic seeds.
               </p>
-
-              <p class="project-lead">
+<p>
                 On Cora, GCN and GAT reached the same <strong>0.802 mean test accuracy</strong>, while GCN
                 used approximately half the trainable parameters and showed lower seed variance. On ESOL,
                 GCN produced the strongest mean out-of-scaffold result at <strong>1.450 RMSE</strong>, but its
                 run-to-run variance exposed a real generalization risk. The practical lesson is that model
                 selection should follow graph structure, data regime, and uncertainty—not architectural
                 complexity alone.
-              </p>
-
-              <div class="btn-row">
-                <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/graph-and-structured-learning" target="_blank" rel="noopener noreferrer">Code &amp; Benchmark</a>
-              </div>
-            </div>
-
-            <div>
-              <div class="media-card">
-                <img src="img/structured_learning_results.png"
-                     alt="Cora node-embedding visualization and ESOL measured-versus-predicted solubility results"
-                     loading="lazy" decoding="async">
-                <div class="media-caption">
-                  Real benchmark outputs from validation-selected checkpoints: learned Cora node embeddings
+              </p><figure><img alt="Cora node-embedding visualization and ESOL measured-versus-predicted solubility results" decoding="async" height="1710" loading="lazy" src="img/structured_learning_results.png" width="2280"/><figcaption>Real benchmark outputs from validation-selected checkpoints: learned Cora node embeddings
                   and held-out ESOL scaffold-split predictions. Summary values report mean ± standard deviation
-                  across three deterministic seeds.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card" id="human-recognition-systems">
-          <div class="project-grid">
-            <div>
-              <h2 class="project-title">Reliable Human Recognition Is a Systems Problem</h2>
-              <div class="project-meta">
-                Facial Landmarks · Attribute Interpretation · Recognition-Aware Quality · Multispectral Sensing · Dense 3D Reconstruction · Pose Tracking
-              </div>
-
-              <p class="project-lead">
+                  across three deterministic seeds.</figcaption></figure></div></details></div></article>
+<article class="research-row" id="human-recognition-systems"><div class="research-label">Human recognition</div><div><h3>Reliability is a systems problem.</h3><p>Connect facial geometry, recognition-aware quality, multispectral sensing, and dense reconstruction. Historical results are distinguished from maintained, smoke-tested paths.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/human-recognition-systems" rel="noopener noreferrer" target="_blank">Research History &amp; Code</a></div><details><summary>Evidence &amp; research history</summary><div class="details-content"><p>
                 I organized a set of human-analysis prototypes into an artifact-backed research history
                 spanning representation learning, sparse facial geometry, semantic interpretation,
                 input-quality gating, domain alignment, dense 3D reconstruction.
                 The central question is how recognition systems remain useful when observation quality,
                 pose, sensor modality, and execution constraints change.
               </p>
-
-              <p class="project-lead">
+<p>
                 One archived face-quality experiment reports patch-wise attention producing the lowest
                 divergence from verifier-derived score distributions: <strong>KL 466.01 versus 772.32</strong>
                 without attention, a <strong>39.7% reduction</strong>. The repository also preserves seven
                 dense meshes with <strong>43,867 vertices and 86,906 faces each</strong>, plus a bounded,
                 smoke-tested pose CLI. Historical results are labeled separately from current validation
                 so the evidence remains useful without overstating reproducibility.
-              </p>
-
-              <div class="btn-row">
-                <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/human-recognition-systems" target="_blank" rel="noopener noreferrer">Research History &amp; Code</a>
-              </div>
-            </div>
-
-            <div>
-              <div class="media-card">
-                <img src="img/human_recognition_research_history.jpg"
-                     alt="Artifact-backed human recognition research history spanning landmarks, attributes, face quality, multispectral sensing, dense 3D reconstruction, and pose tracking"
-                     loading="lazy" decoding="async">
-                <div class="media-caption">
-                  Versioned evidence from repository artifacts across structure, semantics, reliability,
+              </p><figure><img alt="Artifact-backed human recognition research history spanning landmarks, attributes, face quality, multispectral sensing, dense 3D reconstruction, and pose tracking" decoding="async" height="1245" loading="lazy" src="img/human_recognition_research_history.jpg" width="1800"/><figcaption>Versioned evidence from repository artifacts across structure, semantics, reliability,
                   sensing, geometry, and deployment. Quality values are archived historical results;
-                  the maintained pose path was smoke-tested on bundled video.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card" id="weak-supervision-representation-learning">
-          <div class="project-grid">
-            <div>
-              <h2 class="project-title">When Optimal Transport Helps—and When It Does Not</h2>
-              <div class="project-meta">
-                Weak Supervision · Optimal Transport · Domain Alignment · Negative Results · Multi-Seed Evaluation · Reliability Diagnostics
-              </div>
-
-              <p class="project-lead">
+                  the maintained pose path was smoke-tested on bundled video.</figcaption></figure></div></details></div></article>
+<article class="research-row" id="weak-supervision-representation-learning"><div class="research-label">Weak supervision &amp; optimal transport</div><div><h3>When alignment helps—and what it changes.</h3><p>Simple baselines beat Sinkhorn OT on archived document groups. Palette transfer improves distribution fit while weakening edge preservation: the operating point matters.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/weak-supervision-representation-learning" rel="noopener noreferrer" target="_blank">Benchmark &amp; Research History</a></div><details><summary>Evidence &amp; research history</summary><div class="details-content"><p>
                 I reframed a collection of weakly supervised prototypes around one systems question:
                 when should indirect supervision be solved with distribution alignment, and when is a
                 simpler representation safer? A benchmark now separates rerunnable evidence
                 from historical dataset-dependent work and evaluates document geometry and unpaired
                 color transfer with explicit baselines, deterministic seeds, and numerical residuals.
               </p>
-
-              <p class="project-lead">
+<p>
                 On seven archived scripts, a weighted-centroid baseline outperformed compressed Sinkhorn
                 OT: <strong>100% versus 71.4% nearest-neighbor group agreement</strong> and
                 <strong>1.55× versus 1.07× group separation</strong>. For unpaired palette transfer,
@@ -912,45 +341,17 @@
                 <strong>31.8% reduction</strong> versus mean/std matching—but edge correlation fell from
                 <strong>0.996 to 0.854</strong>. The engineering outcome is an operating-point decision:
                 add alignment capacity only when its fit benefit justifies the structure it changes.
-              </p>
-
-              <div class="btn-row">
-                <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/weak-supervision-representation-learning" target="_blank" rel="noopener noreferrer">Benchmark &amp; Research History</a>
-              </div>
-            </div>
-
-            <div>
-              <div class="media-card">
-                <img src="img/weak_supervision_portfolio_summary.jpg"
-                     alt="A benchmark comparing a centroid baseline with Sinkhorn optimal transport and showing the fit-structure tradeoff in unpaired palette transfer"
-                     loading="lazy" decoding="async">
-                <div class="media-caption">
-                  Current validation from bundled artifacts. Document groups are archive-defined and
+              </p><figure><img alt="A benchmark comparing a centroid baseline with Sinkhorn optimal transport and showing the fit-structure tradeoff in unpaired palette transfer" decoding="async" height="987" loading="lazy" src="img/weak_supervision_portfolio_summary.jpg" width="1800"/><figcaption>Current validation from bundled artifacts. Document groups are archive-defined and
                   interpretive; palette metrics measure distribution fit rather than human preference.
-                  Dataset-dependent point-cloud, action, and captioning threads remain labeled historical.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card" id="representation-learning-generative-models">
-          <div class="project-grid">
-            <div>
-              <h2 class="project-title">Good Samples Are Not Enough for Reliable Generative Systems</h2>
-              <div class="project-meta">
-                GAN Objectives · Conditional Control · Image Translation · Diffusion · Failure Analysis · Temporal Stability
-              </div>
-
-              <p class="project-lead">
+                  Dataset-dependent point-cloud, action, and captioning threads remain labeled historical.</figcaption></figure></div></details></div></article>
+<article class="research-row" id="representation-learning-generative-models"><div class="research-label">Generative systems</div><div><h3>Good samples are only part of the story.</h3><p>Evaluate conditional consistency, image-translation failures, and temporal control using versioned artifacts. Keep missing-data training claims explicitly historical.</p><div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/representation-learning-generative-models" rel="noopener noreferrer" target="_blank">Artifact Benchmark &amp; Research History</a></div><details><summary>Evidence &amp; research history</summary><div class="details-content"><p>
                 I reorganized a broad generative-model archive around a systems contract: fidelity,
                 coverage, controllability, conditional adherence, and temporal stability can fail
                 independently. A deterministic method now measures versioned outputs, exposes
                 failure cases, and labels training-dependent claims historical when datasets or
                 checkpoints are missing.
               </p>
-
-              <p class="project-lead">
+<p>
                 Conditional WGAN-GP outputs reached <strong>97.5% ± 4.5% leave-one-checkpoint
                 consistency</strong>. Across 24 Pix2Pix pairs, median condition-edge recall was
                 <strong>94.9%</strong>, but background color spill reached <strong>31.4%</strong> in
@@ -958,51 +359,13 @@
                 were smoother than pose: roughness <strong>0.424 versus 0.929</strong> and consecutive
                 edge continuity <strong>0.994 versus 0.930</strong>. The result is not an architecture
                 leaderboard; it is an evaluation framework aligned to the generative-system contract.
-              </p>
-
-              <div class="btn-row">
-                <a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/representation-learning-generative-models" target="_blank" rel="noopener noreferrer">Artifact Benchmark &amp; Research History</a>
-              </div>
-            </div>
-
-            <div>
-              <div class="media-card">
-                <img src="img/generative_systems_portfolio_summary.jpg"
-                     alt="Artifact-backed generative-systems evaluation across condition consistency, image-translation failures, and temporal control stability"
-                     loading="lazy" decoding="async">
-                <div class="media-caption">
-                  Current versioned artifacts across condition consistency, conditional
+              </p><figure><img alt="Artifact-backed generative-systems evaluation across condition consistency, image-translation failures, and temporal control stability" decoding="async" height="1053" loading="lazy" src="img/generative_systems_portfolio_summary.jpg" width="1800"/><figcaption>Current versioned artifacts across condition consistency, conditional
                   adherence, failure containment, and control stability. Diffusion fidelity and
                   dataset-dependent training remain historical until reference data and checkpoints
-                  are restored.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <p class="powered-by">
-      <span class="pull-right">
-        <a href="#top" id="back_to_top"><span class="button_icon"><i class="fa fa-chevron-up fa-2x" aria-hidden="true"></i></span></a>
-      </span>
-    </p>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.4/TweenMax.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/latest/plugins/ScrollToPlugin.min.js"></script>
-<script src="js/jquery-1.12.3.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/hugo-academic.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.3.0/highlight.min.js"></script>
-<script>if (window.hljs) { hljs.initHighlightingOnLoad(); }</script>
-
+                  are restored.</figcaption></figure></div></details></div></article>
+</div></section>
+<section aria-labelledby="contact-title" class="contact-section" id="contact"><div class="shell contact-inner"><div><p class="eyebrow">Let’s connect</p><h2 id="contact-title">A good conversation<br/>starts with a hard problem.</h2><p>Robotics perception, 3D vision, multimodal systems, or a research idea worth exploring.</p></div><div class="contact-links"><a class="contact-email" href="mailto:fariborztaherkhani@gmail.com">fariborztaherkhani@gmail.com</a><div class="link-row"><a href="https://www.linkedin.com/in/fariborz-taherkhani-89515370/" rel="noopener noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/Ulteraa" rel="noopener noreferrer" target="_blank">GitHub</a><a href="https://scholar.google.com/citations?user=Lk8MgHIAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Google Scholar</a></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><p>Fariborz Taherkhani <span>AI · Computer Vision · Robotics</span></p><a href="#top">Back to top</a></div></footer>
 </body>
 </html>

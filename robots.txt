@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ulteraa.github.io/sitemap.xml
