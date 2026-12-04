@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="en-us">
+
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Fariborz Taherkhani">
-  <meta name="description" content="Learning-guided dense SLAM with RGB-D metric scale anchoring, TSDF fusion, uncertainty-aware structural reconstruction, visibility-validated openings, and selective abstention.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Learning-Guided Dense SLAM for Structured Interior Reconstruction | Fariborz Taherkhani</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900|Merriweather:400,700|Roboto+Mono:400,500" rel="stylesheet">
-  <script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Fariborz Taherkhani" name="author"/>
+<meta content="Learning-guided dense SLAM with RGB-D metric scale anchoring, TSDF fusion, uncertainty-aware structural reconstruction, visibility-validated openings, and selective abstention." name="description"/>
+<meta content="#ffffff" name="theme-color"/>
+<title>Learning-Guided Dense SLAM for Structured Interior Reconstruction | Fariborz Taherkhani</title>
+<script src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js" type="module"></script>
+<style>
     :root {
       --ink: #202a33;
       --muted: #637181;
@@ -297,8 +293,7 @@
       .model-card model-viewer { height: 360px; }
     }
   </style>
-
-  <script type="application/ld+json">
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -308,380 +303,349 @@
     "description": "A dense interior reconstruction system with ground-truth-free RGB-D scale anchoring, uncertainty-aware room structure recovery, visibility-validated openings, and selective abstention."
   }
   </script>
-</head>
-<body>
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="../index.html">Fariborz Taherkhani</a>
-      <div class="nav-links">
-        <a href="../index.html#featured-projects">Projects</a>
-        <a href="#results">Results</a>
-        <a href="#limitations">Limitations</a>
-        <a href="../downloads/interior-slam-v1.tar.gz">Release</a>
-      </div>
-    </div>
-  </nav>
-
-  <main class="project-page">
-    <section class="hero">
-      <div>
-        <div class="kicker">3D Vision · Dense SLAM · Structured Reconstruction</div>
-        <h1>Learning-Guided Dense SLAM for Structured Interior Reconstruction</h1>
-        <p class="subtitle">
+<link href="../css/case-study.css?v=20261203" rel="stylesheet"/><link href="https://ulteraa.github.io/projects/learning-guided-interior-slam.html" rel="canonical"/><link href="../img/portfolio-mark.svg" rel="icon" type="image/svg+xml"/><meta content="article" property="og:type"/><meta content="Interior SLAM | Fariborz Taherkhani" property="og:title"/><meta content="https://ulteraa.github.io/projects/learning-guided-interior-slam.html" property="og:url"/><meta content="https://ulteraa.github.io/media/interior-slam/interior_slam_turntable_poster.png" property="og:image"/><meta content="Learning-guided dense SLAM with RGB-D metric scale anchoring, TSDF fusion, uncertainty-aware structural reconstruction, visibility-validated openings, and selective abstention." property="og:description"/><meta content="summary_large_image" name="twitter:card"/></head>
+<body class="case-study">
+<a class="case-skip" href="#main">Skip to case study</a><header class="case-site-header"><div class="case-nav-inner"><a class="case-brand" href="../index.html"><span aria-hidden="true">ft.</span>Fariborz Taherkhani</a><nav aria-label="Case study navigation" class="case-nav-links"><a href="../index.html#featured-projects">All work</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="https://github.com/Ulteraa/research-projects/tree/main/learning-guided-interior-slam" rel="noopener noreferrer" target="_blank">Code</a></nav></div></header><div class="case-breadcrumb"><a href="../index.html#featured-projects">Selected work</a><span aria-hidden="true">/</span><span>Interior SLAM</span></div>
+<main class="project-page" id="main">
+<section class="hero">
+<div>
+<div class="kicker">3D Vision · Dense SLAM · Structured Reconstruction</div>
+<h1>Learning-Guided Dense SLAM for Structured Interior Reconstruction</h1>
+<p class="subtitle">
           A metric, uncertainty-aware RGB-D mapping system that extends a learned dense-SLAM backend
           with deployable scale anchoring, TSDF fusion, Manhattan structure recovery, visibility-based
           opening validation, and selective abstention when room-level evidence is insufficient.
         </p>
-        <div class="thesis">
-          <strong>System thesis:</strong> a senior-level reconstruction pipeline should do more than produce a visually
+<div class="thesis">
+<strong>System thesis:</strong> a senior-level reconstruction pipeline should do more than produce a visually
           plausible point cloud. It should diagnose scale failure, quantify geometry, distinguish strong from weak
           structural evidence, reject unsupported openings, and refuse to hallucinate a room when coverage is incomplete.
         </div>
-        <div class="tag-row">
-          <span class="tag">MASt3R-SLAM</span>
-          <span class="tag">TUM RGB-D</span>
-          <span class="tag">SE(3) / Sim(3)</span>
-          <span class="tag">RGB-D Odometry</span>
-          <span class="tag">TSDF Fusion</span>
-          <span class="tag">Open3D</span>
-          <span class="tag">Manhattan Geometry</span>
-          <span class="tag">Selective Prediction</span>
-        </div>
-        <div class="button-row">
-          <a class="button primary" href="https://github.com/Ulteraa/research-projects/tree/main/learning-guided-interior-slam" target="_blank" rel="noopener noreferrer">Browse code on GitHub</a>
-          <a class="button primary" href="../downloads/interior-slam-v1.tar.gz">Download reproducible release</a>
-          <a class="button secondary" href="../media/interior-slam/dense_reconstruction_200k.glb">Open dense GLB</a>
-          <a class="button secondary" href="https://github.com/rmurai0610/MASt3R-SLAM" target="_blank" rel="noopener noreferrer">MASt3R-SLAM upstream</a>
-        </div>
-      </div>
-
-      <div class="hero-media">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="../media/interior-slam/interior_slam_turntable_poster.png">
-          <source src="../media/interior-slam/interior_slam_turntable.mp4" type="video/mp4">
+<div class="tag-row">
+<span class="tag">MASt3R-SLAM</span>
+<span class="tag">TUM RGB-D</span>
+<span class="tag">SE(3) / Sim(3)</span>
+<span class="tag">RGB-D Odometry</span>
+<span class="tag">TSDF Fusion</span>
+<span class="tag">Open3D</span>
+<span class="tag">Manhattan Geometry</span>
+<span class="tag">Selective Prediction</span>
+</div>
+<div class="button-row">
+<a class="button primary" href="https://github.com/Ulteraa/research-projects/tree/main/learning-guided-interior-slam" rel="noopener noreferrer" target="_blank">Browse code on GitHub</a>
+<a class="button primary" href="../downloads/interior-slam-v1.tar.gz">Download reproducible release</a>
+<a class="button secondary" href="../media/interior-slam/dense_reconstruction_200k.glb">Open dense GLB</a>
+<a class="button secondary" href="https://github.com/rmurai0610/MASt3R-SLAM" rel="noopener noreferrer" target="_blank">MASt3R-SLAM upstream</a>
+</div>
+</div>
+<div class="hero-media">
+<video aria-label="Interior SLAM demonstration" controls="" muted="" playsinline="" poster="../media/interior-slam/interior_slam_turntable_poster.png" preload="none">
+<source src="../media/interior-slam/interior_slam_turntable.mp4" type="video/mp4"/>
           Your browser does not support embedded video.
         </video>
-        <div class="caption">
+<div class="caption">
           Cleaned RGB-D TSDF reconstruction of TUM Freiburg1 Room using aligned estimated poses.
           The dense model is retained separately from the later structured abstraction.
         </div>
-      </div>
-    </section>
-
-    <section class="content-card" id="results">
-      <h2>Headline results</h2>
-      <p class="section-intro">
+</div>
+</section>
+<section class="content-card" id="results">
+<h2>Headline results</h2>
+<p class="section-intro">
         The project uses Freiburg1 Room as the positive structural reconstruction case and Freiburg1 Desk as a
         scale-stress and partial-coverage negative control. The same evidence policy accepts the room and abstains on Desk.
       </p>
-      <div class="metric-grid">
-        <div class="metric"><div class="metric-value">52.2%</div><div class="metric-label">Reduction in repeated TSDF surface RMSE using ground-truth-free RGB-D scale anchoring</div></div>
-        <div class="metric"><div class="metric-value">2.106 ± 0.008 cm</div><div class="metric-label">RGB-D-scale TSDF RMSE across five fixed surface-sampling seeds</div></div>
-        <div class="metric"><div class="metric-value">5.599 × 4.347 × 2.898 m</div><div class="metric-label">Refined room dimensions with 24.34 m² floor area</div></div>
-        <div class="metric"><div class="metric-value">Accept / Abstain</div><div class="metric-label">Room envelope supported; Desk rejected for insufficient enclosure evidence</div></div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>System architecture</h2>
-      <p class="section-intro">
+<div class="metric-grid">
+<div class="metric"><div class="metric-value">52.2%</div><div class="metric-label">Reduction in repeated TSDF surface RMSE using ground-truth-free RGB-D scale anchoring</div></div>
+<div class="metric"><div class="metric-value">2.106 ± 0.008 cm</div><div class="metric-label">RGB-D-scale TSDF RMSE across five fixed surface-sampling seeds</div></div>
+<div class="metric"><div class="metric-value">5.599 × 4.347 × 2.898 m</div><div class="metric-label">Refined room dimensions with 24.34 m² floor area</div></div>
+<div class="metric"><div class="metric-value">Accept / Abstain</div><div class="metric-label">Room envelope supported; Desk rejected for insufficient enclosure evidence</div></div>
+</div>
+</section>
+<section class="content-card">
+<h2>System architecture</h2>
+<p class="section-intro">
         The learned SLAM backend is treated as one subsystem inside a larger geometry and reliability stack.
         Each stage exports machine-readable diagnostics so later decisions can be audited rather than inferred from a final visualization.
       </p>
-      <div class="pipeline">
-        <div class="pipeline-step"><div class="number">1</div><strong>Learned dense SLAM</strong><span>Track camera motion, build loop-closure graph, and export dense geometry and keyframe poses.</span></div>
-        <div class="pipeline-step"><div class="number">2</div><strong>Metric anchoring</strong><span>Diagnose SE(3) versus Sim(3) behavior and recover translation scale from nearby RGB-D motion pairs.</span></div>
-        <div class="pipeline-step"><div class="number">3</div><strong>TSDF reconstruction</strong><span>Fuse synchronized color and depth into metric meshes under uncorrected, diagnostic, and deployable pose variants.</span></div>
-        <div class="pipeline-step"><div class="number">4</div><strong>Structure and openings</strong><span>Estimate floor, ceiling, Manhattan walls, perimeter planes, and visibility-supported free-space regions.</span></div>
-        <div class="pipeline-step"><div class="number">5</div><strong>Uncertainty-aware export</strong><span>Emit conservative and hypothesis models, preserve rejected regions, and abstain when enclosure evidence is incomplete.</span></div>
-      </div>
-      <div class="note">
-        <strong>Backend attribution.</strong> The tracking and dense-SLAM foundation uses the official MASt3R-SLAM implementation
+<div class="pipeline">
+<div class="pipeline-step"><div class="number">1</div><strong>Learned dense SLAM</strong><span>Track camera motion, build loop-closure graph, and export dense geometry and keyframe poses.</span></div>
+<div class="pipeline-step"><div class="number">2</div><strong>Metric anchoring</strong><span>Diagnose SE(3) versus Sim(3) behavior and recover translation scale from nearby RGB-D motion pairs.</span></div>
+<div class="pipeline-step"><div class="number">3</div><strong>TSDF reconstruction</strong><span>Fuse synchronized color and depth into metric meshes under uncorrected, diagnostic, and deployable pose variants.</span></div>
+<div class="pipeline-step"><div class="number">4</div><strong>Structure and openings</strong><span>Estimate floor, ceiling, Manhattan walls, perimeter planes, and visibility-supported free-space regions.</span></div>
+<div class="pipeline-step"><div class="number">5</div><strong>Uncertainty-aware export</strong><span>Emit conservative and hypothesis models, preserve rejected regions, and abstain when enclosure evidence is incomplete.</span></div>
+</div>
+<div class="note">
+<strong>Backend attribution.</strong> The tracking and dense-SLAM foundation uses the official MASt3R-SLAM implementation
         at commit <span class="mono">e6f4e3d474fad0e11f561482012be864ba8c3f17</span>. The scale anchoring, RGB-D fusion,
         structural extraction, opening reasoning, confidence policy, evaluation, model export, and release packaging are project extensions.
       </div>
-    </section>
-
-    <section class="content-card">
-      <h2>1 · Trajectory evaluation exposed a scene-dependent scale failure</h2>
-      <p>
+</section>
+<section class="content-card">
+<h2>1 · Trajectory evaluation exposed a scene-dependent scale failure</h2>
+<p>
         Freiburg1 Room showed similar SE(3) and Sim(3) trajectory error, but Freiburg1 Desk produced a very different pattern:
         the path shape was accurate after Sim(3) alignment while the metric translations were compressed. A matched path-length
         ratio of 1.121 and an Umeyama scale of 1.113 independently indicated approximately 11% scale error.
       </p>
-      <table>
-        <thead><tr><th>Sequence / metric</th><th>SE(3) ATE RMSE</th><th>Sim(3) ATE RMSE</th><th>Translational RPE RMSE</th></tr></thead>
-        <tbody>
-          <tr><td>Freiburg1 Room</td><td>6.28 cm</td><td>6.07 cm</td><td>6.93 cm</td></tr>
-          <tr><td>Freiburg1 Desk</td><td>9.25 cm</td><td>1.64 cm</td><td>11.07 cm</td></tr>
-        </tbody>
-      </table>
-      <div class="two-col" style="margin-top:22px;">
-        <div class="figure-card">
-          <img src="../media/interior-slam/ape_se3.png" alt="Desk absolute pose error after SE3 alignment">
-          <div class="caption">Desk translation APE after rigid SE(3) alignment. The residual is dominated by systematic scale compression.</div>
-        </div>
-        <div class="figure-card">
-          <img src="../media/interior-slam/ape_sim3.png" alt="Desk absolute pose error after Sim3 alignment">
-          <div class="caption">Desk APE after Sim(3) alignment. Correcting global scale reduces RMSE from 9.25 cm to 1.64 cm.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>2 · Ground-truth-free RGB-D metric scale anchoring</h2>
-      <p>
+<div aria-label="Interior SLAM data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Sequence / metric</th><th>SE(3) ATE RMSE</th><th>Sim(3) ATE RMSE</th><th>Translational RPE RMSE</th></tr></thead>
+<tbody>
+<tr><td>Freiburg1 Room</td><td>6.28 cm</td><td>6.07 cm</td><td>6.93 cm</td></tr>
+<tr><td>Freiburg1 Desk</td><td>9.25 cm</td><td>1.64 cm</td><td>11.07 cm</td></tr>
+</tbody>
+</table></div>
+<div class="two-col" style="margin-top:22px;">
+<div class="figure-card">
+<img alt="Desk absolute pose error after SE3 alignment" decoding="async" height="1619" loading="lazy" src="../media/interior-slam/ape_se3.png" width="1619"/>
+<div class="caption">Desk translation APE after rigid SE(3) alignment. The residual is dominated by systematic scale compression.</div>
+</div>
+<div class="figure-card">
+<img alt="Desk absolute pose error after Sim3 alignment" decoding="async" height="1619" loading="lazy" src="../media/interior-slam/ape_sim3.png" width="1619"/>
+<div class="caption">Desk APE after Sim(3) alignment. Correcting global scale reduces RMSE from 9.25 cm to 1.64 cm.</div>
+</div>
+</div>
+</section>
+<section class="content-card">
+<h2>2 · Ground-truth-free RGB-D metric scale anchoring</h2>
+<p>
         The diagnostic Sim(3) correction uses ground-truth poses and cannot be deployed. I therefore estimated a single metric
         translation scale from RGB-D odometry between nearby MASt3R keyframes. Candidate pairs were filtered using baseline range,
         rotation disagreement, translation-direction consistency, and scale bounds; a robust median with MAD filtering produced the final anchor.
       </p>
-      <pre class="code-block">T_i→j^SLAM = T_Wj^-1 · T_Wi
+<pre class="code-block">T_i→j^SLAM = T_Wj^-1 · T_Wi
 scale_ij   = (t_SLAM · t_RGB-D) / (t_SLAM · t_SLAM)
 s*         = robust_median({scale_ij})</pre>
-      <div class="metric-grid">
-        <div class="metric"><div class="metric-value">1.09905</div><div class="metric-label">Ground-truth-free RGB-D scale estimate</div></div>
-        <div class="metric"><div class="metric-value">1.11323</div><div class="metric-label">Ground-truth-derived diagnostic reference</div></div>
-        <div class="metric"><div class="metric-value">21 / 23</div><div class="metric-label">Robust inlier motion pairs after geometric filtering</div></div>
-        <div class="metric"><div class="metric-value">[1.080, 1.121]</div><div class="metric-label">Bootstrap 95% interval for the robust median</div></div>
-      </div>
-      <div class="figure-card" style="margin-top:23px;">
-        <img src="../media/interior-slam/rgbd_scale_anchor.png" alt="RGB-D pairwise translation scale estimates and robust median">
-        <div class="caption">
+<div class="metric-grid">
+<div class="metric"><div class="metric-value">1.09905</div><div class="metric-label">Ground-truth-free RGB-D scale estimate</div></div>
+<div class="metric"><div class="metric-value">1.11323</div><div class="metric-label">Ground-truth-derived diagnostic reference</div></div>
+<div class="metric"><div class="metric-value">21 / 23</div><div class="metric-label">Robust inlier motion pairs after geometric filtering</div></div>
+<div class="metric"><div class="metric-value">[1.080, 1.121]</div><div class="metric-label">Bootstrap 95% interval for the robust median</div></div>
+</div>
+<div class="figure-card" style="margin-top:23px;">
+<img alt="RGB-D pairwise translation scale estimates and robust median" decoding="async" height="917" loading="lazy" src="../media/interior-slam/rgbd_scale_anchor.png" width="2501"/>
+<div class="caption">
           Pairwise scale evidence. A severe pair with 38.6° rotation disagreement and scale 0.416 was rejected;
           one additional low-scale pair was removed by robust filtering. Overlapping pairs are not statistically independent,
           so the interval is treated as a stability diagnostic rather than a formal population confidence interval.
         </div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>3 · Dense-fusion ablation</h2>
-      <p>
+</div>
+</section>
+<section class="content-card">
+<h2>3 · Dense-fusion ablation</h2>
+<p>
         I fused the same synchronized RGB-D observations under three estimated-pose variants and compared each result with a
         ground-truth-pose TSDF fusion: uncorrected SE(3), ground-truth-derived Sim(3), and the deployable RGB-D metric scale.
         Surface distances were recomputed over five fixed sampling seeds to separate geometry differences from random sampling variation.
       </p>
-      <table>
-        <thead><tr><th>Pose variant</th><th>Surface RMSE</th><th>Within 2 cm</th><th>Role</th></tr></thead>
-        <tbody>
-          <tr><td>Uncorrected SE(3)</td><td>4.405 ± 0.015 cm</td><td>33.37 ± 0.19%</td><td>Deployable baseline</td></tr>
-          <tr><td>GT-derived Sim(3)</td><td>2.267 ± 0.074 cm</td><td>69.83 ± 0.17%</td><td>Diagnostic upper-bound alignment</td></tr>
-          <tr class="highlight"><td><strong>RGB-D metric scale</strong></td><td><strong>2.106 ± 0.008 cm</strong></td><td><strong>71.04 ± 0.20%</strong></td><td><strong>Ground-truth-free correction</strong></td></tr>
-        </tbody>
-      </table>
-      <div class="figure-card" style="margin-top:23px;">
-        <img src="../media/interior-slam/tsdf_ablation_summary.png" alt="TSDF ablation comparing SE3, Sim3 and RGB-D metric scale">
-        <div class="caption">
+<div aria-label="Interior SLAM data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Pose variant</th><th>Surface RMSE</th><th>Within 2 cm</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td>Uncorrected SE(3)</td><td>4.405 ± 0.015 cm</td><td>33.37 ± 0.19%</td><td>Deployable baseline</td></tr>
+<tr><td>GT-derived Sim(3)</td><td>2.267 ± 0.074 cm</td><td>69.83 ± 0.17%</td><td>Diagnostic upper-bound alignment</td></tr>
+<tr class="highlight"><td><strong>RGB-D metric scale</strong></td><td><strong>2.106 ± 0.008 cm</strong></td><td><strong>71.04 ± 0.20%</strong></td><td><strong>Ground-truth-free correction</strong></td></tr>
+</tbody>
+</table></div>
+<div class="figure-card" style="margin-top:23px;">
+<img alt="TSDF ablation comparing SE3, Sim3 and RGB-D metric scale" decoding="async" height="963" loading="lazy" src="../media/interior-slam/tsdf_ablation_summary.png" width="2501"/>
+<div class="caption">
           RGB-D metric anchoring reduced repeated surface RMSE by 52.2%. Its slight advantage over the GT-derived Sim(3)
           under this surface objective does not imply a more accurate camera trajectory; TSDF discretization, depth bias,
           and the difference between camera-center and surface objectives can change the ordering.
         </div>
-      </div>
-      <div class="warning">
-        <strong>Evaluation scope.</strong> All variants fuse the same RGB-D observations. This ablation isolates camera-pose and
+</div>
+<div class="warning">
+<strong>Evaluation scope.</strong> All variants fuse the same RGB-D observations. This ablation isolates camera-pose and
         scale effects; it is not an absolute surface benchmark against an independent laser scan.
       </div>
-    </section>
-
-    <section class="content-card">
-      <h2>4 · Metric room structure rather than only a dense map</h2>
-      <p>
+</section>
+<section class="content-card">
+<h2>4 · Metric room structure rather than only a dense map</h2>
+<p>
         The Room sequence was converted from a colored TSDF mesh into a structured representation. The pipeline estimates floor and ceiling,
         recovers a Manhattan frame, separates outer perimeter planes from internal persistent planes, and exports both a conservative closed
         model and a hypothesis model containing only visibility-supported architectural openings.
       </p>
-      <div class="metric-grid">
-        <div class="metric"><div class="metric-value">24.34 m²</div><div class="metric-label">Refined floor area</div></div>
-        <div class="metric"><div class="metric-value">70.54 m³</div><div class="metric-label">Watertight conservative-envelope volume</div></div>
-        <div class="metric"><div class="metric-value">3 strong + 1 weak</div><div class="metric-label">Envelope-level wall support classification</div></div>
-        <div class="metric"><div class="metric-value">1 internal plane</div><div class="metric-label">Persistent internal structure retained as diagnostic evidence</div></div>
-      </div>
-      <div class="two-col" style="margin-top:22px;">
-        <div class="figure-card">
-          <img src="../media/interior-slam/structured_floorplan.png" alt="Uncertainty-aware structured room floor plan">
-          <div class="caption">
+<div class="metric-grid">
+<div class="metric"><div class="metric-value">24.34 m²</div><div class="metric-label">Refined floor area</div></div>
+<div class="metric"><div class="metric-value">70.54 m³</div><div class="metric-label">Watertight conservative-envelope volume</div></div>
+<div class="metric"><div class="metric-value">3 strong + 1 weak</div><div class="metric-label">Envelope-level wall support classification</div></div>
+<div class="metric"><div class="metric-value">1 internal plane</div><div class="metric-label">Persistent internal structure retained as diagnostic evidence</div></div>
+</div>
+<div class="two-col" style="margin-top:22px;">
+<div class="figure-card">
+<img alt="Uncertainty-aware structured room floor plan" decoding="async" height="1620" loading="lazy" src="../media/interior-slam/structured_floorplan.png" width="1800"/>
+<div class="caption">
             Refined outer envelope, persistent internal plane, reconstruction evidence, and probable window hypothesis in the Manhattan frame.
           </div>
-        </div>
-        <div class="model-card">
-          <model-viewer
-            src="../media/interior-slam/dense_reconstruction_200k.glb"
-            poster="../media/interior-slam/interior_slam_turntable_poster.png"
-            camera-controls
-            auto-rotate
-            rotation-per-second="18deg"
-            shadow-intensity="0.7"
-            exposure="1.0"
-            alt="Interactive dense interior reconstruction">
-          </model-viewer>
-          <div class="caption">Interactive 200k-triangle dense reconstruction. Drag to rotate and scroll to zoom.</div>
-        </div>
-      </div>
-      <div class="three-col" style="margin-top:20px;">
-        <div class="model-card">
-          <model-viewer src="../media/interior-slam/room_envelope_conservative.glb" camera-controls auto-rotate shadow-intensity="0.8" alt="Conservative closed room envelope"></model-viewer>
-          <div class="caption">Conservative model: closed, watertight, 8 vertices and 12 triangles.</div>
-        </div>
-        <div class="model-card">
-          <model-viewer src="../media/interior-slam/room_envelope_probable_openings.glb" camera-controls auto-rotate shadow-intensity="0.8" alt="Room envelope with probable opening"></model-viewer>
-          <div class="caption">Hypothesis model: one probable window opening, intentionally non-watertight.</div>
-        </div>
-        <div class="figure-card">
-          <img src="../media/interior-slam/room_structure_coverage.png" alt="Room structural coverage acceptance diagnostic">
-          <div class="caption">Positive-control coverage gate: three strong walls, one weak-but-supported wall, floor, and ceiling.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>5 · Visibility-aware opening validation</h2>
-      <p>
+</div>
+<div class="model-card">
+<model-viewer alt="Interactive dense interior reconstruction" camera-controls="" exposure="1.0" loading="lazy" poster="../media/interior-slam/interior_slam_turntable_poster.png" rotation-per-second="18deg" shadow-intensity="0.7" src="../media/interior-slam/dense_reconstruction_200k.glb">
+</model-viewer>
+<div class="caption">Interactive 200k-triangle dense reconstruction. Drag to rotate and scroll to zoom.</div>
+</div>
+</div>
+<div class="three-col" style="margin-top:20px;">
+<div class="model-card">
+<model-viewer alt="Conservative closed room envelope" camera-controls="" loading="lazy" shadow-intensity="0.8" src="../media/interior-slam/room_envelope_conservative.glb"></model-viewer>
+<div class="caption">Conservative model: closed, watertight, 8 vertices and 12 triangles.</div>
+</div>
+<div class="model-card">
+<model-viewer alt="Room envelope with probable opening" camera-controls="" loading="lazy" shadow-intensity="0.8" src="../media/interior-slam/room_envelope_probable_openings.glb"></model-viewer>
+<div class="caption">Hypothesis model: one probable window opening, intentionally non-watertight.</div>
+</div>
+<div class="figure-card">
+<img alt="Room structural coverage acceptance diagnostic" decoding="async" height="1620" loading="lazy" src="../media/interior-slam/room_structure_coverage.png" width="1800"/>
+<div class="caption">Positive-control coverage gate: three strong walls, one weak-but-supported wall, floor, and ceiling.</div>
+</div>
+</div>
+</section>
+<section class="content-card">
+<h2>5 · Visibility-aware opening validation</h2>
+<p>
         A wall-occupancy detector initially produced several gaps, including a narrow doorway-like hypothesis. Occupancy alone cannot
         distinguish a true opening from missing coverage or foreground occlusion, so each wall cell was projected into aligned RGB-D frames.
         Measured depth was compared with the expected wall depth and aggregated across views:
       </p>
-      <div class="three-col">
-        <div class="decision accept"><h3>Wall observed</h3><p>Measured depth agrees with the expected wall depth within tolerance.</p></div>
-        <div class="decision abstain"><h3>Occluded</h3><p>Measured depth is closer than the wall; foreground geometry blocks the test cell.</p></div>
-        <div class="decision"><h3>Free-space evidence</h3><p>Repeated valid depth is farther than the expected wall, supporting an opening hypothesis.</p></div>
-      </div>
-      <table>
-        <thead><tr><th>Region</th><th>Dimensions</th><th>Confidence</th><th>Architectural decision</th></tr></thead>
-        <tbody>
-          <tr class="highlight"><td>y-min region</td><td>0.80 × 0.75 m</td><td>0.816</td><td>Probable window in hypothesis model only</td></tr>
-          <tr><td>x-max anomaly 1</td><td>0.15 × 0.50 m</td><td>0.740</td><td>Rejected: size and placement inconsistent with accepted opening rules</td></tr>
-          <tr><td>x-max anomaly 2</td><td>0.50 × 0.40 m</td><td>0.701</td><td>Rejected: size and placement inconsistent with accepted opening rules</td></tr>
-        </tbody>
-      </table>
-      <div class="two-col" style="margin-top:22px;">
-        <div class="figure-card">
-          <img src="../media/interior-slam/validated_openings_floorplan.png" alt="Visibility-validated free-space regions on room perimeter">
-          <div class="caption">Visibility-supported regions projected onto the refined perimeter. Small high-wall anomalies are retained as rejected diagnostics.</div>
-        </div>
-        <div class="figure-card">
-          <img src="../media/interior-slam/probable_window_visibility.png" alt="RGB-D visibility classification for probable window">
-          <div class="caption">The window-sized region contains repeated farther-depth evidence, but its semantic class is not confirmed from RGB imagery.</div>
-        </div>
-      </div>
-      <div class="warning">
-        <strong>Honest label:</strong> the opening is geometry-supported and exported only in the hypothesis model.
+<div class="three-col">
+<div class="decision accept"><h3>Wall observed</h3><p>Measured depth agrees with the expected wall depth within tolerance.</p></div>
+<div class="decision abstain"><h3>Occluded</h3><p>Measured depth is closer than the wall; foreground geometry blocks the test cell.</p></div>
+<div class="decision"><h3>Free-space evidence</h3><p>Repeated valid depth is farther than the expected wall, supporting an opening hypothesis.</p></div>
+</div>
+<div aria-label="Interior SLAM data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Region</th><th>Dimensions</th><th>Confidence</th><th>Architectural decision</th></tr></thead>
+<tbody>
+<tr class="highlight"><td>y-min region</td><td>0.80 × 0.75 m</td><td>0.816</td><td>Probable window in hypothesis model only</td></tr>
+<tr><td>x-max anomaly 1</td><td>0.15 × 0.50 m</td><td>0.740</td><td>Rejected: size and placement inconsistent with accepted opening rules</td></tr>
+<tr><td>x-max anomaly 2</td><td>0.50 × 0.40 m</td><td>0.701</td><td>Rejected: size and placement inconsistent with accepted opening rules</td></tr>
+</tbody>
+</table></div>
+<div class="two-col" style="margin-top:22px;">
+<div class="figure-card">
+<img alt="Visibility-validated free-space regions on room perimeter" decoding="async" height="1620" loading="lazy" src="../media/interior-slam/validated_openings_floorplan.png" width="1800"/>
+<div class="caption">Visibility-supported regions projected onto the refined perimeter. Small high-wall anomalies are retained as rejected diagnostics.</div>
+</div>
+<div class="figure-card">
+<img alt="RGB-D visibility classification for probable window" decoding="async" height="1020" loading="lazy" src="../media/interior-slam/probable_window_visibility.png" width="2040"/>
+<div class="caption">The window-sized region contains repeated farther-depth evidence, but its semantic class is not confirmed from RGB imagery.</div>
+</div>
+</div>
+<div class="warning">
+<strong>Honest label:</strong> the opening is geometry-supported and exported only in the hypothesis model.
         The project does not claim a semantically confirmed window or door.
       </div>
-    </section>
-
-    <section class="content-card">
-      <h2>6 · Selective structural inference and abstention</h2>
-      <p>
+</section>
+<section class="content-card">
+<h2>6 · Selective structural inference and abstention</h2>
+<p>
         A production-quality system should not always return a room. I introduced an envelope-level confidence policy that requires
         opposing persistent plane pairs, sufficient floor support, at least three strongly observed walls, and weak-but-supported evidence
         for any remaining perimeter wall. The exact same policy was evaluated on a positive and negative control.
       </p>
-      <div class="figure-card">
-        <img src="../media/interior-slam/selective_structure_summary.png" alt="Selective structural decision summary for Room and Desk sequences">
-      </div>
-      <div class="decision-grid">
-        <div class="decision accept">
-          <div class="status">FULL_3D_ROOM_ENVELOPE_SUPPORTED</div>
-          <h3>Freiburg1 Room</h3>
-          <ul class="check-list">
-            <li>Reliable floor and ceiling evidence</li>
-            <li>Opposing persistent wall-plane pairs</li>
-            <li>Three strong walls</li>
-            <li>One weak-but-supported wall</li>
-          </ul>
-        </div>
-        <div class="decision abstain">
-          <div class="status">ABSTAIN_INSUFFICIENT_ROOM_COVERAGE</div>
-          <h3>Freiburg1 Desk</h3>
-          <ul class="check-list">
-            <li>Furniture-dominated partial vertical geometry</li>
-            <li>No persistent opposing X-wall pair</li>
-            <li>No persistent opposing Y-wall pair</li>
-            <li>No reliable ceiling plane</li>
-          </ul>
-        </div>
-      </div>
-      <div class="two-col" style="margin-top:22px;">
-        <div class="figure-card">
-          <img src="../media/interior-slam/room_plane_histograms.png" alt="Room persistent plane histograms">
-          <div class="caption">Room: multiple persistent vertical planes permit an enclosure hypothesis, followed by wall-level confidence scoring.</div>
-        </div>
-        <div class="figure-card">
-          <img src="../media/interior-slam/desk_structure_coverage.png" alt="Desk structural coverage abstention diagnostic">
-          <div class="caption">Desk: fragmented desks and cabinets are not promoted into enclosing walls. The pipeline returns an explicit abstention.</div>
-        </div>
-      </div>
-      <div class="success">
-        <strong>Senior engineering decision:</strong> the system preserves uncertainty as a first-class output. It exports a room only when
+<div class="figure-card">
+<img alt="Selective structural decision summary for Room and Desk sequences" decoding="async" height="673" loading="lazy" src="../media/interior-slam/selective_structure_summary.png" width="1886"/>
+</div>
+<div class="decision-grid">
+<div class="decision accept">
+<div class="status">FULL_3D_ROOM_ENVELOPE_SUPPORTED</div>
+<h3>Freiburg1 Room</h3>
+<ul class="check-list">
+<li>Reliable floor and ceiling evidence</li>
+<li>Opposing persistent wall-plane pairs</li>
+<li>Three strong walls</li>
+<li>One weak-but-supported wall</li>
+</ul>
+</div>
+<div class="decision abstain">
+<div class="status">ABSTAIN_INSUFFICIENT_ROOM_COVERAGE</div>
+<h3>Freiburg1 Desk</h3>
+<ul class="check-list">
+<li>Furniture-dominated partial vertical geometry</li>
+<li>No persistent opposing X-wall pair</li>
+<li>No persistent opposing Y-wall pair</li>
+<li>No reliable ceiling plane</li>
+</ul>
+</div>
+</div>
+<div class="two-col" style="margin-top:22px;">
+<div class="figure-card">
+<img alt="Room persistent plane histograms" decoding="async" height="1440" loading="lazy" src="../media/interior-slam/room_plane_histograms.png" width="1800"/>
+<div class="caption">Room: multiple persistent vertical planes permit an enclosure hypothesis, followed by wall-level confidence scoring.</div>
+</div>
+<div class="figure-card">
+<img alt="Desk structural coverage abstention diagnostic" decoding="async" height="1620" loading="lazy" src="../media/interior-slam/desk_structure_coverage.png" width="1800"/>
+<div class="caption">Desk: fragmented desks and cabinets are not promoted into enclosing walls. The pipeline returns an explicit abstention.</div>
+</div>
+</div>
+<div class="success">
+<strong>Senior engineering decision:</strong> the system preserves uncertainty as a first-class output. It exports a room only when
         enclosure evidence is sufficient and records why it abstained otherwise.
       </div>
-    </section>
-
-    <section class="content-card">
-      <h2>Engineering contributions</h2>
-      <div class="two-col">
-        <div>
-          <h3>Geometry and estimation</h3>
-          <ul class="contribution-list">
-            <li>SE(3), Sim(3), ATE, RPE, and matched-path diagnostics</li>
-            <li>Robust RGB-D pairwise metric-scale estimator</li>
-            <li>Estimated-pose, scale-corrected, and GT-pose TSDF ablations</li>
-            <li>Floor, ceiling, Manhattan wall, perimeter, and internal-plane extraction</li>
-            <li>Multi-view expected-depth versus measured-depth opening tests</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Reliability and systems</h3>
-          <ul class="contribution-list">
-            <li>Conservative versus hypothesis model variants</li>
-            <li>Strong, weak-but-supported, and unsupported wall states</li>
-            <li>Explicit structural abstention on partial scene coverage</li>
-            <li>Repeated deterministic evaluation over fixed sampling seeds</li>
-            <li>GLB/PLY/JSON exports, source release, checksums, and manifest validation</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note">
+</section>
+<section class="content-card">
+<h2>Engineering contributions</h2>
+<div class="two-col">
+<div>
+<h3>Geometry and estimation</h3>
+<ul class="contribution-list">
+<li>SE(3), Sim(3), ATE, RPE, and matched-path diagnostics</li>
+<li>Robust RGB-D pairwise metric-scale estimator</li>
+<li>Estimated-pose, scale-corrected, and GT-pose TSDF ablations</li>
+<li>Floor, ceiling, Manhattan wall, perimeter, and internal-plane extraction</li>
+<li>Multi-view expected-depth versus measured-depth opening tests</li>
+</ul>
+</div>
+<div>
+<h3>Reliability and systems</h3>
+<ul class="contribution-list">
+<li>Conservative versus hypothesis model variants</li>
+<li>Strong, weak-but-supported, and unsupported wall states</li>
+<li>Explicit structural abstention on partial scene coverage</li>
+<li>Repeated deterministic evaluation over fixed sampling seeds</li>
+<li>GLB/PLY/JSON exports, source release, checksums, and manifest validation</li>
+</ul>
+</div>
+</div>
+<div class="note">
         The release contains 16 project scripts, configuration and backend provenance, 10 metric files, 10 figures,
         selected logs, three GLB models, a SHA-256 manifest, and consolidated headline metrics.
       </div>
-    </section>
-
-    <section class="content-card" id="limitations">
-      <h2>Evaluation scope and limitations</h2>
-      <ul class="contribution-list">
-        <li>The quantitative study currently covers two TUM RGB-D sequences, not a broad multi-dataset benchmark.</li>
-        <li>The RGB-D scale estimator assumes synchronized metric depth and known camera intrinsics.</li>
-        <li>TSDF comparisons reuse the same RGB-D data and do not replace evaluation against an independent high-accuracy scan.</li>
-        <li>The probable window has geometric free-space support but no RGB semantic confirmation.</li>
-        <li>The generic structural coverage gate is an acceptance mechanism; the refined Room pipeline provides the final dimensions.</li>
-        <li>Furniture, reflective surfaces, thin geometry, missing depth, and motion blur can reduce wall and opening evidence.</li>
-      </ul>
-      <h3 style="margin-top:26px;">Next technical extensions</h3>
-      <div class="three-col">
-        <div class="decision"><strong>Online scale state</strong><p>Move from one global scale anchor to a robust temporal scale state with uncertainty and change detection.</p></div>
-        <div class="decision"><strong>Semantic structure</strong><p>Add RGB/VLM evidence for doors, windows, walls, materials, and functional room components.</p></div>
-        <div class="decision"><strong>Broader evaluation</strong><p>Test complete and partial scans across TUM, Replica, ScanNet, and self-captured mobile RGB-D sequences.</p></div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>Summary</h2>
-      <p class="summary-quote">
+</section>
+<section class="content-card" id="limitations">
+<h2>Evaluation scope and limitations</h2>
+<ul class="contribution-list">
+<li>The quantitative study currently covers two TUM RGB-D sequences, not a broad multi-dataset benchmark.</li>
+<li>The RGB-D scale estimator assumes synchronized metric depth and known camera intrinsics.</li>
+<li>TSDF comparisons reuse the same RGB-D data and do not replace evaluation against an independent high-accuracy scan.</li>
+<li>The probable window has geometric free-space support but no RGB semantic confirmation.</li>
+<li>The generic structural coverage gate is an acceptance mechanism; the refined Room pipeline provides the final dimensions.</li>
+<li>Furniture, reflective surfaces, thin geometry, missing depth, and motion blur can reduce wall and opening evidence.</li>
+</ul>
+<h3 style="margin-top:26px;">Next technical extensions</h3>
+<div class="three-col">
+<div class="decision"><strong>Online scale state</strong><p>Move from one global scale anchor to a robust temporal scale state with uncertainty and change detection.</p></div>
+<div class="decision"><strong>Semantic structure</strong><p>Add RGB/VLM evidence for doors, windows, walls, materials, and functional room components.</p></div>
+<div class="decision"><strong>Broader evaluation</strong><p>Test complete and partial scans across TUM, Replica, ScanNet, and self-captured mobile RGB-D sequences.</p></div>
+</div>
+</section>
+<section class="content-card">
+<h2>Summary</h2>
+<p class="summary-quote">
         I extended learned dense SLAM into an auditable interior-reconstruction system. On Freiburg1 Desk, a robust
         ground-truth-free RGB-D scale anchor estimated 1.099 versus a 1.113 diagnostic reference and reduced repeated
         TSDF surface RMSE from 4.405 cm to 2.106 cm. On Freiburg1 Room, the pipeline recovered a 5.599 × 4.347 × 2.898 m
         structured envelope, retained one geometry-supported window hypothesis, and exported conservative and hypothesis models.
         The same structural confidence policy accepted Room and abstained on the partial Desk sequence rather than inventing unsupported geometry.
       </p>
-      <div class="button-row footer-links">
-        <a class="button primary" href="../downloads/interior-slam-v1.tar.gz">Download release bundle</a>
-        <a class="button secondary" href="../downloads/interior-slam-v1.tar.gz.sha256">SHA-256 checksum</a>
-        <a class="button secondary" href="../index.html#featured-projects">Back to featured projects</a>
-      </div>
-      <p class="small" style="margin-top:18px;">
+<div class="button-row footer-links">
+<a class="button primary" href="../downloads/interior-slam-v1.tar.gz">Download release bundle</a>
+<a class="button secondary" href="../downloads/interior-slam-v1.tar.gz.sha256">SHA-256 checksum</a>
+<a class="button secondary" href="../index.html#featured-projects">Back to featured projects</a>
+</div>
+<p class="small" style="margin-top:18px;">
         Dense-SLAM backend: MASt3R-SLAM by Riku Murai, Eric Dexheimer, and Andrew J. Davison. This page describes an independent engineering and evaluation extension built on the public implementation.
       </p>
-    </section>
-  </main>
-</body>
+</section>
+</main>
+<footer class="case-footer"><div><p>Fariborz Taherkhani · AI, Computer Vision &amp; Robotics</p><a href="../index.html#featured-projects">Explore more work</a></div></footer></body>
 </html>
