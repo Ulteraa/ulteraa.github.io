@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-<html lang="en-us">
+
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Fariborz Taherkhani">
-  <meta name="description" content="ClaimLens: pair-blinded, auditable VLM verification for scientific figures, evaluated on 300 frozen held-out MuSciClaims examples.">
-  <meta name="theme-color" content="#07111b">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ClaimLens — Auditable Scientific-Figure Verification">
-  <meta property="og:description" content="Pair-blinded visual probes, deterministic verdicts, and a frozen 300-example held-out VLM evaluation.">
-  <meta property="og:url" content="https://ulteraa.github.io/projects/claimlens.html">
-  <meta property="og:image" content="https://ulteraa.github.io/media/claimlens/claimlens_homepage_demo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>ClaimLens | Fariborz Taherkhani</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900|Merriweather:400,700|Roboto+Mono:400,500" rel="stylesheet">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Fariborz Taherkhani" name="author"/>
+<meta content="ClaimLens: pair-blinded, auditable VLM verification for scientific figures, evaluated on 300 frozen held-out MuSciClaims examples." name="description"/>
+<meta content="#07111b" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="ClaimLens — Auditable Scientific-Figure Verification" property="og:title"/>
+<meta content="Pair-blinded visual probes, deterministic verdicts, and a frozen 300-example held-out VLM evaluation." property="og:description"/>
+<meta content="https://ulteraa.github.io/projects/claimlens.html" property="og:url"/>
+<meta content="https://ulteraa.github.io/media/claimlens/claimlens_homepage_demo.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>ClaimLens | Fariborz Taherkhani</title>
+<style>
     :root {
       --ink: #202a33;
       --muted: #637181;
@@ -269,240 +267,214 @@
       footer { flex-direction: column; }
     }
   </style>
-</head>
-<body>
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="../index.html">Fariborz Taherkhani</a>
-      <div class="nav-links">
-        <a href="../index.html#featured-projects">Projects</a>
-        <a href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
-           target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">Download</a>
-      </div>
-    </div>
-  </nav>
-
-  <main class="project-page">
-    <section class="hero">
-      <div>
-        <div class="kicker">Tool-Augmented Vision-Language Systems</div>
-        <h1>ClaimLens</h1>
-        <p class="subtitle">
+<link href="../css/case-study.css?v=20261203" rel="stylesheet"/><link href="https://ulteraa.github.io/projects/claimlens.html" rel="canonical"/><link href="../img/portfolio-mark.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="case-study">
+<a class="case-skip" href="#main">Skip to case study</a><header class="case-site-header"><div class="case-nav-inner"><a class="case-brand" href="../index.html"><span aria-hidden="true">ft.</span>Fariborz Taherkhani</a><nav aria-label="Case study navigation" class="case-nav-links"><a href="../index.html#featured-projects">All work</a><a href="#limitations">Limitations</a><a href="https://github.com/Ulteraa/research-projects/tree/main/claimlens" rel="noopener noreferrer" target="_blank">Code</a></nav></div></header><div class="case-breadcrumb"><a href="../index.html#featured-projects">Selected work</a><span aria-hidden="true">/</span><span>ClaimLens</span></div>
+<main class="project-page" id="main">
+<section class="hero">
+<div>
+<div class="kicker">Tool-Augmented Vision-Language Systems</div>
+<h1>ClaimLens</h1>
+<p class="subtitle">
           Pair-blinded visual probes and deterministic host decisions for auditable
           scientific-figure claim verification.
         </p>
-        <div class="thesis">
+<div class="thesis">
           A VLM should not describe the same pixels differently because a claim swaps
           “higher” for “lower.” ClaimLens turns the pair into one symmetric measurement
           and makes that invariance machine-checkable.
         </div>
-        <div class="tag-row">
-          <span class="tag">Qwen3-VL-8B</span>
-          <span class="tag">Counterfactual Probes</span>
-          <span class="tag">OCR-Ranked Crops</span>
-          <span class="tag">Strict JSON</span>
-          <span class="tag">Paired Bootstrap</span>
-          <span class="tag">Zero-Shot</span>
-        </div>
-        <div class="button-row">
-          <a class="button primary"
-             href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
-             target="_blank" rel="noopener noreferrer">Code &amp; Results</a>
-          <a class="button" href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">
+<div class="tag-row">
+<span class="tag">Qwen3-VL-8B</span>
+<span class="tag">Counterfactual Probes</span>
+<span class="tag">OCR-Ranked Crops</span>
+<span class="tag">Strict JSON</span>
+<span class="tag">Paired Bootstrap</span>
+<span class="tag">Zero-Shot</span>
+</div>
+<div class="button-row">
+<a class="button primary" href="https://github.com/Ulteraa/research-projects/tree/main/claimlens" rel="noopener noreferrer" target="_blank">Code &amp; Results</a>
+<a class="button" href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">
             Frozen Release
           </a>
-        </div>
-      </div>
-      <div>
-        <div class="hero-media">
-          <picture>
-            <source srcset="../media/claimlens/claimlens_homepage_demo.webp" type="image/webp">
-            <img src="../media/claimlens/claimlens_homepage_demo.png"
-                 alt="ClaimLens pair-blinded scientific figure verification interface">
-          </picture>
-        </div>
-        <p class="media-note">
+</div>
+</div>
+<div>
+<div class="hero-media">
+<picture>
+<source srcset="../media/claimlens/claimlens_homepage_demo.webp" type="image/webp"/>
+<img alt="ClaimLens pair-blinded scientific figure verification interface" decoding="async" height="1125" loading="lazy" src="../media/claimlens/claimlens_homepage_demo.png" width="1800"/>
+</picture>
+</div>
+<p class="media-note">
           The microscopy frame is a copyright-safe illustration. The masked-probe behavior,
           deterministic verdict mapping, and aggregate metrics come from the executed frozen
           v0.4.3 experiment.
         </p>
-      </div>
-    </section>
-
-    <section class="section" id="result">
-      <h2>The held-out result</h2>
-      <p class="lead">
+</div>
+</section>
+<section class="section" id="result">
+<h2>The held-out result</h2>
+<p class="lead">
         ClaimLens and the direct baseline were statistically tied on overall accuracy. The
         interesting result is the changed failure profile—not a fabricated benchmark win.
       </p>
-      <div class="metric-grid">
-        <div class="metric">
-          <strong>300</strong>
-          <span>held-out claims</span>
-          <small>100 complete triplets</small>
-        </div>
-        <div class="metric">
-          <strong>59% vs 57%</strong>
-          <span>overall accuracy</span>
-          <small>paired CI −6.3 to +10.0 pp</small>
-        </div>
-        <div class="metric">
-          <strong>71% vs 46%</strong>
-          <span>NEUTRAL recall</span>
-          <small>ClaimLens vs baseline</small>
-        </div>
-        <div class="metric">
-          <strong>29% vs 17%</strong>
-          <span>exact triplets</span>
-          <small>ClaimLens vs baseline</small>
-        </div>
-      </div>
-      <div class="result-callout">
-        <strong>Primary endpoint:</strong> agent-minus-baseline accuracy was +2.0 percentage
+<div class="metric-grid">
+<div class="metric">
+<strong>300</strong>
+<span>held-out claims</span>
+<small>100 complete triplets</small>
+</div>
+<div class="metric">
+<strong>59% vs 57%</strong>
+<span>overall accuracy</span>
+<small>paired CI −6.3 to +10.0 pp</small>
+</div>
+<div class="metric">
+<strong>71% vs 46%</strong>
+<span>NEUTRAL recall</span>
+<small>ClaimLens vs baseline</small>
+</div>
+<div class="metric">
+<strong>29% vs 17%</strong>
+<span>exact triplets</span>
+<small>ClaimLens vs baseline</small>
+</div>
+</div>
+<div class="result-callout">
+<strong>Primary endpoint:</strong> agent-minus-baseline accuracy was +2.0 percentage
         points with a paired base-claim cluster-bootstrap 95% interval from −6.3 to +10.0
         points. Because the interval crosses zero, the experiment does not establish an
         overall accuracy improvement.
       </div>
-    </section>
-
-    <section class="section" id="design">
-      <h2>Separate visual measurement from judgment</h2>
-      <p class="lead">
+</section>
+<section class="section" id="design">
+<h2>Separate visual measurement from judgment</h2>
+<p class="lead">
         The direct baseline sees one claim and writes a verdict. ClaimLens instead measures the
         changed concept once, validates the transaction, and lets deterministic code map that
         evidence to both counterfactual claims.
       </p>
-      <div class="flow">
-        <div class="step">
-          <b>1 · Audit</b>
-          <span>Remove complete clusters containing impossible cross-label duplicate inputs.</span>
-        </div>
-        <div class="step">
-          <b>2 · Mask</b>
-          <span>Diff paired claims without labels and replace changed values with symmetric options.</span>
-        </div>
-        <div class="step">
-          <b>3 · Inspect</b>
-          <span>Send the full figure and OCR-ranked crops to one bounded visual probe.</span>
-        </div>
-        <div class="step">
-          <b>4 · Validate</b>
-          <span>Enforce schema, retain every attempt, and cache the shared pair transaction.</span>
-        </div>
-        <div class="step">
-          <b>5 · Decide</b>
-          <span>Map the observed option to SUPPORT or CONTRADICT in deterministic host code.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="metrics">
-      <h2>Capability tradeoffs</h2>
-      <table aria-label="ClaimLens frozen held-out results">
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>ClaimLens</th>
-            <th>Direct baseline</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Accuracy</td><td><strong>59.0%</strong></td><td>57.0%</td></tr>
-          <tr><td>Macro-F1</td><td><strong>58.6%</strong></td><td>58.4%</td></tr>
-          <tr><td>SUPPORT recall</td><td>48.0%</td><td><strong>69.0%</strong></td></tr>
-          <tr><td>CONTRADICT recall</td><td><strong>58.0%</strong></td><td>56.0%</td></tr>
-          <tr><td>NEUTRAL recall</td><td><strong>71.0%</strong></td><td>46.0%</td></tr>
-          <tr><td>S/C pair separation</td><td><strong>65.0%</strong></td><td>60.0%</td></tr>
-          <tr><td>Exact triplets</td><td><strong>29.0%</strong></td><td>17.0%</td></tr>
-          <tr><td>Schema validity</td><td><strong>100.0%</strong></td><td>99.3%</td></tr>
-        </tbody>
-      </table>
-      <picture>
-        <source srcset="../media/claimlens/claimlens_scorecard.webp" type="image/webp">
-        <img class="scorecard"
-             src="../media/claimlens/claimlens_scorecard.png"
-             alt="Grouped bar chart of ClaimLens and baseline held-out metrics"
-             loading="lazy">
-      </picture>
-      <p class="fine-print">
+<div class="flow">
+<div class="step">
+<b>1 · Audit</b>
+<span>Remove complete clusters containing impossible cross-label duplicate inputs.</span>
+</div>
+<div class="step">
+<b>2 · Mask</b>
+<span>Diff paired claims without labels and replace changed values with symmetric options.</span>
+</div>
+<div class="step">
+<b>3 · Inspect</b>
+<span>Send the full figure and OCR-ranked crops to one bounded visual probe.</span>
+</div>
+<div class="step">
+<b>4 · Validate</b>
+<span>Enforce schema, retain every attempt, and cache the shared pair transaction.</span>
+</div>
+<div class="step">
+<b>5 · Decide</b>
+<span>Map the observed option to SUPPORT or CONTRADICT in deterministic host code.</span>
+</div>
+</div>
+</section>
+<section class="section" id="metrics">
+<h2>Capability tradeoffs</h2>
+<div aria-label="ClaimLens data table" class="table-scroll" role="region" tabindex="0"><table aria-label="ClaimLens frozen held-out results">
+<thead>
+<tr>
+<th>Metric</th>
+<th>ClaimLens</th>
+<th>Direct baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Accuracy</td><td><strong>59.0%</strong></td><td>57.0%</td></tr>
+<tr><td>Macro-F1</td><td><strong>58.6%</strong></td><td>58.4%</td></tr>
+<tr><td>SUPPORT recall</td><td>48.0%</td><td><strong>69.0%</strong></td></tr>
+<tr><td>CONTRADICT recall</td><td><strong>58.0%</strong></td><td>56.0%</td></tr>
+<tr><td>NEUTRAL recall</td><td><strong>71.0%</strong></td><td>46.0%</td></tr>
+<tr><td>S/C pair separation</td><td><strong>65.0%</strong></td><td>60.0%</td></tr>
+<tr><td>Exact triplets</td><td><strong>29.0%</strong></td><td>17.0%</td></tr>
+<tr><td>Schema validity</td><td><strong>100.0%</strong></td><td>99.3%</td></tr>
+</tbody>
+</table></div>
+<picture>
+<source srcset="../media/claimlens/claimlens_scorecard.webp" type="image/webp"/>
+<img alt="Grouped bar chart of ClaimLens and baseline held-out metrics" class="scorecard" decoding="async" height="1285" loading="lazy" src="../media/claimlens/claimlens_scorecard.png" width="2408"/>
+</picture>
+<p class="fine-print">
         Accuracy was prespecified as the primary endpoint. Recall, pair separation, and exact
         triplets are secondary diagnostics.
       </p>
-    </section>
-
-    <section class="section" id="audit">
-      <h2>The audit is part of the result</h2>
-      <div class="grid-2">
-        <div class="card audit">
-          <h3>What the system verified</h3>
-          <ul>
-            <li>100/100 SUPPORT–CONTRADICT pairs used identical prompt bytes and source order.</li>
-            <li>300/300 agent outputs had complete traces and valid schemas.</li>
-            <li>Metrics and the generated report reproduced byte-for-byte from raw predictions.</li>
-            <li>The held-out set contained zero development clusters and zero exact label conflicts.</li>
-            <li>110 benchmark base claims touching impossible cross-label duplicates were excluded before sampling.</li>
-          </ul>
-        </div>
-        <div class="card limit">
-          <h3>What the audit found</h3>
-          <ul>
-            <li>SUPPORT recall fell by 21 points because the agent over-predicted NEUTRAL.</li>
-            <li>All agent certainty values were HIGH, so confidence was not calibrated.</li>
-            <li>Only 26/300 decisions cited a crop; no crop-benefit claim is justified.</li>
-            <li>A lexical normalization ignored comparator scope in one paired transaction.</li>
-            <li>Removing that normalization changed one answer and left the statistical conclusion unchanged.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="engineering">
-      <h2>Engineering contributions</h2>
-      <div class="grid-2">
-        <div class="card good">
-          <h3>VLM orchestration</h3>
-          <p>
+</section>
+<section class="section" id="audit">
+<h2>The audit is part of the result</h2>
+<div class="grid-2">
+<div class="card audit">
+<h3>What the system verified</h3>
+<ul>
+<li>100/100 SUPPORT–CONTRADICT pairs used identical prompt bytes and source order.</li>
+<li>300/300 agent outputs had complete traces and valid schemas.</li>
+<li>Metrics and the generated report reproduced byte-for-byte from raw predictions.</li>
+<li>The held-out set contained zero development clusters and zero exact label conflicts.</li>
+<li>110 benchmark base claims touching impossible cross-label duplicates were excluded before sampling.</li>
+</ul>
+</div>
+<div class="card limit">
+<h3>What the audit found</h3>
+<ul>
+<li>SUPPORT recall fell by 21 points because the agent over-predicted NEUTRAL.</li>
+<li>All agent certainty values were HIGH, so confidence was not calibrated.</li>
+<li>Only 26/300 decisions cited a crop; no crop-benefit claim is justified.</li>
+<li>A lexical normalization ignored comparator scope in one paired transaction.</li>
+<li>Removing that normalization changed one answer and left the statistical conclusion unchanged.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section" id="engineering">
+<h2>Engineering contributions</h2>
+<div class="grid-2">
+<div class="card good">
+<h3>VLM orchestration</h3>
+<p>
             Label-free counterfactual differencing, masked option construction, OCR-ranked
             multiscale sources, strict structured outputs, one logged repair attempt, and
             persisted pair-level cache reuse.
           </p>
-        </div>
-        <div class="card good">
-          <h3>Evaluation infrastructure</h3>
-          <p>
+</div>
+<div class="card good">
+<h3>Evaluation infrastructure</h3>
+<p>
             Cluster-preserving selection, split and plan fingerprints, conflict auditing,
             resumable inference, complete raw traces, deterministic rescoring, per-label
             failure analysis, and paired cluster-bootstrap uncertainty.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="limitations">
-      <h2>Scope and limitations</h2>
-      <ul>
-        <li>ClaimLens is explicitly pair-aware and is not presented as a general single-claim classifier.</li>
-        <li>MuSciClaims contradictions are controlled perturbations rather than natural scientific disputes.</li>
-        <li>Deterministic host logic prevents label inconsistency; it cannot prevent visual perception errors.</li>
-        <li>Exact-triplet accuracy is 29%, so substantial headroom remains.</li>
-        <li>The frozen primary result is inconclusive and should not be described as “beating” the baseline.</li>
-      </ul>
-      <div class="button-row">
-        <a class="button primary"
-           href="https://github.com/Ulteraa/research-projects/tree/main/claimlens"
-           target="_blank" rel="noopener noreferrer">Inspect Code &amp; Traces</a>
-        <a class="button" href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">
+</div>
+</div>
+</section>
+<section class="section" id="limitations">
+<h2>Scope and limitations</h2>
+<ul>
+<li>ClaimLens is explicitly pair-aware and is not presented as a general single-claim classifier.</li>
+<li>MuSciClaims contradictions are controlled perturbations rather than natural scientific disputes.</li>
+<li>Deterministic host logic prevents label inconsistency; it cannot prevent visual perception errors.</li>
+<li>Exact-triplet accuracy is 29%, so substantial headroom remains.</li>
+<li>The frozen primary result is inconclusive and should not be described as “beating” the baseline.</li>
+</ul>
+<div class="button-row">
+<a class="button primary" href="https://github.com/Ulteraa/research-projects/tree/main/claimlens" rel="noopener noreferrer" target="_blank">Inspect Code &amp; Traces</a>
+<a class="button" href="../downloads/ClaimLens_Portfolio_Frozen_v4.3.zip">
           Download Reproducible Bundle
         </a>
-        <a class="button" href="../index.html#featured-projects">Back to Projects</a>
-      </div>
-    </section>
-
-    <footer>
-      <span>ClaimLens v0.4.3 · Zero-shot frozen evaluation · No model weights updated</span>
-      <span>Fariborz Taherkhani</span>
-    </footer>
-  </main>
-</body>
+<a class="button" href="../index.html#featured-projects">Back to Projects</a>
+</div>
+</section>
+<footer>
+<span>ClaimLens v0.4.3 · Zero-shot frozen evaluation · No model weights updated</span>
+<span>Fariborz Taherkhani</span>
+</footer>
+</main>
+<footer class="case-footer"><div><p>Fariborz Taherkhani · AI, Computer Vision &amp; Robotics</p><a href="../index.html#featured-projects">Explore more work</a></div></footer></body>
 </html>

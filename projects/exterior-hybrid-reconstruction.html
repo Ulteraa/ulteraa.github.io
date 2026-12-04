@@ -1,19 +1,13 @@
 <!DOCTYPE html>
-<html lang="en-us">
+
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Fariborz Taherkhani">
-  <meta name="description" content="Hybrid exterior reconstruction using VGGT, bundle adjustment, and occlusion-aware multiview fusion.">
-  <title>Hybrid Exterior Reconstruction | Fariborz Taherkhani</title>
-
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../css/font-awesome.min.css">
-  <link rel="stylesheet" href="../css/academicons.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700|Merriweather|Roboto+Mono">
-  <link rel="stylesheet" href="../css/hugo-academic.css">
-
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Fariborz Taherkhani" name="author"/>
+<meta content="Hybrid exterior reconstruction using VGGT, bundle adjustment, and occlusion-aware multiview fusion." name="description"/>
+<title>Hybrid Exterior Reconstruction | Fariborz Taherkhani</title>
+<style>
     body { padding-top: 72px; }
     .project-page { max-width: 1120px; margin: 0 auto; padding: 38px 20px 80px; }
     .project-kicker { color: #60758a; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
@@ -51,228 +45,185 @@
       .content-card { padding: 22px; }
     }
   </style>
-</head>
-
-<body>
-  <nav class="navbar navbar-default navbar-fixed-top">
-    <div class="container">
-      <div class="navbar-header">
-        <a class="navbar-brand" href="../index.html">Fariborz Taherkhani</a>
-      </div>
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="../index.html#featured-projects">Projects</a></li>
-        <li><a href="https://github.com/Ulteraa/research-projects/tree/main/exterior-hybrid-reconstruction" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main class="project-page">
-    <div class="project-kicker">3D Vision · Exterior Reconstruction</div>
-    <h1>Hybrid Exterior Reconstruction</h1>
-    <p class="project-subtitle">
+<link href="../css/case-study.css?v=20261203" rel="stylesheet"/><link href="https://ulteraa.github.io/projects/exterior-hybrid-reconstruction.html" rel="canonical"/><link href="../img/portfolio-mark.svg" rel="icon" type="image/svg+xml"/><meta content="article" property="og:type"/><meta content="Exterior reconstruction | Fariborz Taherkhani" property="og:title"/><meta content="https://ulteraa.github.io/projects/exterior-hybrid-reconstruction.html" property="og:url"/><meta content="https://ulteraa.github.io/media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png" property="og:image"/><meta content="Hybrid exterior reconstruction using VGGT, bundle adjustment, and occlusion-aware multiview fusion." property="og:description"/><meta content="summary_large_image" name="twitter:card"/></head>
+<body class="case-study">
+<a class="case-skip" href="#main">Skip to case study</a><header class="case-site-header"><div class="case-nav-inner"><a class="case-brand" href="../index.html"><span aria-hidden="true">ft.</span>Fariborz Taherkhani</a><nav aria-label="Case study navigation" class="case-nav-links"><a href="../index.html#featured-projects">All work</a><a href="https://github.com/Ulteraa/research-projects/tree/main/exterior-hybrid-reconstruction" rel="noopener noreferrer" target="_blank">Code</a></nav></div></header><div class="case-breadcrumb"><a href="../index.html#featured-projects">Selected work</a><span aria-hidden="true">/</span><span>Exterior reconstruction</span></div>
+<main class="project-page" id="main">
+<div class="project-kicker">3D Vision · Exterior Reconstruction</div>
+<h1>Hybrid Exterior Reconstruction</h1>
+<p class="project-subtitle">
       Learning-guided camera and depth prediction, classical bundle adjustment, and
       occlusion-aware multiview fusion for quantitatively evaluated outdoor reconstruction.
     </p>
-
-    <div class="tag-row">
-      <span class="tag">VGGT</span>
-      <span class="tag">COLMAP / PyCOLMAP</span>
-      <span class="tag">Bundle Adjustment</span>
-      <span class="tag">Sim(3) Alignment</span>
-      <span class="tag">Dense Depth</span>
-      <span class="tag">Multiview Fusion</span>
-      <span class="tag">ETH3D</span>
-    </div>
-
-    <div class="hero-media">
-      <img src="../media/exterior-hybrid-reconstruction/input_views_contact_sheet.jpg"
-           alt="Three representative ETH3D Courtyard input views">
-      <div class="caption">
+<div class="tag-row">
+<span class="tag">VGGT</span>
+<span class="tag">COLMAP / PyCOLMAP</span>
+<span class="tag">Bundle Adjustment</span>
+<span class="tag">Sim(3) Alignment</span>
+<span class="tag">Dense Depth</span>
+<span class="tag">Multiview Fusion</span>
+<span class="tag">ETH3D</span>
+</div>
+<div class="hero-media">
+<img alt="Three representative ETH3D Courtyard input views" decoding="async" height="567" loading="lazy" src="../media/exterior-hybrid-reconstruction/input_views_contact_sheet.jpg" width="2256"/>
+<div class="caption">
         Representative views from the 12-image ETH3D Courtyard subset used for the reconstruction study.
       </div>
-    </div>
-
-    <section class="content-card">
-      <h2>Project overview</h2>
-      <p>
+</div>
+<section class="content-card">
+<h2>Project overview</h2>
+<p>
         Feed-forward 3D models can recover cameras and dense geometry directly from sparse imagery,
         but their outputs may contain scale drift, pose inconsistencies, and unsupported depth.
         Classical structure-from-motion and bundle adjustment offer stronger geometric constraints,
         but are slower and depend on reliable feature matching.
       </p>
-      <p>
+<p>
         This project combines both strengths: VGGT produces a learned scene initialization,
         bundle adjustment refines the camera geometry, and an adaptive multiview filter removes
         dense points that are inconsistent with overlapping views while preserving high-confidence
         geometry that cannot be fairly judged because of occlusion or limited overlap.
       </p>
-
-      <div class="pipeline">
-        <div class="pipeline-step"><strong>1 · Learned initialization</strong>VGGT predicts cameras, depth, and point maps.</div>
-        <div class="pipeline-step"><strong>2 · Geometric refinement</strong>Bundle adjustment improves pose and scene consistency.</div>
-        <div class="pipeline-step"><strong>3 · Dense reprojection</strong>Depth is rescaled and unprojected with refined cameras.</div>
-        <div class="pipeline-step"><strong>4 · Adaptive fusion</strong>Support, conflict, occlusion, and confidence control filtering.</div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>Milestone 1 — Camera reconstruction and refinement</h2>
-      <p>
+<div class="pipeline">
+<div class="pipeline-step"><strong>1 · Learned initialization</strong>VGGT predicts cameras, depth, and point maps.</div>
+<div class="pipeline-step"><strong>2 · Geometric refinement</strong>Bundle adjustment improves pose and scene consistency.</div>
+<div class="pipeline-step"><strong>3 · Dense reprojection</strong>Depth is rescaled and unprojected with refined cameras.</div>
+<div class="pipeline-step"><strong>4 · Adaptive fusion</strong>Support, conflict, occlusion, and confidence control filtering.</div>
+</div>
+</section>
+<section class="content-card">
+<h2>Milestone 1 — Camera reconstruction and refinement</h2>
+<p>
         I compared three reconstruction paths on the same 12 views: VGGT feed-forward,
         VGGT initialized bundle adjustment, and classical COLMAP. All methods registered
         all selected images. Pose estimates were aligned to the calibrated ETH3D camera
         model with a least-squares Sim(3) transformation before evaluation.
       </p>
-
-      <table>
-        <thead>
-          <tr><th>Method</th><th>Translation RMSE</th><th>Mean rotation error</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>VGGT feed-forward</td><td>3.87 cm</td><td>1.19°</td></tr>
-          <tr><td>VGGT + bundle adjustment</td><td>1.27 cm</td><td>0.45°</td></tr>
-          <tr><td>Classical COLMAP</td><td>0.85 cm</td><td>0.33°</td></tr>
-        </tbody>
-      </table>
-
-      <div class="figure-card" style="margin-top:24px;">
-        <img src="../media/exterior-hybrid-reconstruction/milestone1_aligned_comparison.png"
-             alt="Aligned reconstruction comparison for VGGT, VGGT plus bundle adjustment, and COLMAP">
-        <div class="caption">
+<div aria-label="Exterior reconstruction data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr><th>Method</th><th>Translation RMSE</th><th>Mean rotation error</th></tr>
+</thead>
+<tbody>
+<tr><td>VGGT feed-forward</td><td>3.87 cm</td><td>1.19°</td></tr>
+<tr><td>VGGT + bundle adjustment</td><td>1.27 cm</td><td>0.45°</td></tr>
+<tr><td>Classical COLMAP</td><td>0.85 cm</td><td>0.33°</td></tr>
+</tbody>
+</table></div>
+<div class="figure-card" style="margin-top:24px;">
+<img alt="Aligned reconstruction comparison for VGGT, VGGT plus bundle adjustment, and COLMAP" decoding="async" height="759" loading="lazy" src="../media/exterior-hybrid-reconstruction/milestone1_aligned_comparison.png" width="2055"/>
+<div class="caption">
           Sparse reconstructions and camera trajectories aligned into a shared frame for qualitative comparison.
         </div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>Milestone 2 — Dense hybrid reconstruction</h2>
-      <p>
+</div>
+</section>
+<section class="content-card">
+<h2>Milestone 2 — Dense hybrid reconstruction</h2>
+<p>
         VGGT depth predictions were mapped into the bundle-adjusted coordinate system and
         unprojected using the refined cameras. Each observation was then tested in other views.
         Compatible depth provided support; visible disagreement counted as conflict; and points
         behind observed surfaces were treated as occluded rather than incorrectly rejected.
       </p>
-
-      <div class="metric-grid">
-        <div class="metric"><div class="metric-value">32.2%</div><div class="metric-label">Reduction in median point-to-scan error</div></div>
-        <div class="metric"><div class="metric-value">6.96 cm</div><div class="metric-label">Final median point-to-scan error</div></div>
-        <div class="metric"><div class="metric-value">38.7%</div><div class="metric-label">Precision within 5 cm</div></div>
-        <div class="metric"><div class="metric-value">99.1%</div><div class="metric-label">Retention of raw 20 cm F1</div></div>
-      </div>
-
-      <table>
-        <thead>
-          <tr><th>Metric</th><th>Raw dense</th><th>Adaptive fusion</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Voxelized points</td><td>135,300</td><td>67,388</td></tr>
-          <tr><td>Median point-to-scan error</td><td>10.26 cm</td><td>6.96 cm</td></tr>
-          <tr><td>Mean point-to-scan error</td><td>14.02 cm</td><td>9.66 cm</td></tr>
-          <tr><td>Precision within 5 cm</td><td>29.1%</td><td>38.7%</td></tr>
-          <tr><td>Precision within 10 cm</td><td>49.1%</td><td>61.5%</td></tr>
-          <tr><td>F1 within 20 cm</td><td>73.1%</td><td>72.4%</td></tr>
-        </tbody>
-      </table>
-
-      <div class="figure-card" style="margin-top:24px;">
-        <img src="../media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png"
-             alt="Multiple views of the final adaptive exterior reconstruction">
-        <div class="caption">
+<div class="metric-grid">
+<div class="metric"><div class="metric-value">32.2%</div><div class="metric-label">Reduction in median point-to-scan error</div></div>
+<div class="metric"><div class="metric-value">6.96 cm</div><div class="metric-label">Final median point-to-scan error</div></div>
+<div class="metric"><div class="metric-value">38.7%</div><div class="metric-label">Precision within 5 cm</div></div>
+<div class="metric"><div class="metric-value">99.1%</div><div class="metric-label">Retention of raw 20 cm F1</div></div>
+</div>
+<div aria-label="Exterior reconstruction data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr><th>Metric</th><th>Raw dense</th><th>Adaptive fusion</th></tr>
+</thead>
+<tbody>
+<tr><td>Voxelized points</td><td>135,300</td><td>67,388</td></tr>
+<tr><td>Median point-to-scan error</td><td>10.26 cm</td><td>6.96 cm</td></tr>
+<tr><td>Mean point-to-scan error</td><td>14.02 cm</td><td>9.66 cm</td></tr>
+<tr><td>Precision within 5 cm</td><td>29.1%</td><td>38.7%</td></tr>
+<tr><td>Precision within 10 cm</td><td>49.1%</td><td>61.5%</td></tr>
+<tr><td>F1 within 20 cm</td><td>73.1%</td><td>72.4%</td></tr>
+</tbody>
+</table></div>
+<div class="figure-card" style="margin-top:24px;">
+<img alt="Multiple views of the final adaptive exterior reconstruction" decoding="async" height="1889" loading="lazy" src="../media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png" width="2444"/>
+<div class="caption">
           Final adaptive reconstruction shown from multiple viewpoints. The selected filter favors
           cleaner local geometry while preserving most of the coarse-scale reconstruction coverage.
         </div>
-      </div>
-
-      <div class="figure-card reconstruction-video-card" style="margin-top:24px;">
-        <video
-          controls
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="../media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png"
-          style="display:block; width:100%; max-width:820px; margin:0 auto; border-radius:10px; background:#20252b;">
-          <source
-            src="../media/exterior-hybrid-reconstruction/adaptive_reconstruction_turntable.mp4"
-            type="video/mp4">
+</div>
+<div class="figure-card reconstruction-video-card" style="margin-top:24px;">
+<video aria-label="Exterior reconstruction demonstration" controls="" muted="" playsinline="" poster="../media/exterior-hybrid-reconstruction/adaptive_view_contact_sheet.png" preload="none" style="display:block; width:100%; max-width:820px; margin:0 auto; border-radius:10px; background:#20252b;">
+<source src="../media/exterior-hybrid-reconstruction/adaptive_reconstruction_turntable.mp4" type="video/mp4"/>
           Your browser does not support embedded video.
         </video>
-        <div class="caption">
+<div class="caption">
           Turntable visualization of the adaptive fused point cloud. This is a geometric
           reconstruction diagnostic rather than a watertight or textured surface result.
         </div>
-      </div>
-
-    </section>
-
-    <section class="content-card">
-      <h2>Engineering contributions</h2>
-      <div class="two-col">
-        <div>
-          <ul>
-            <li>VGGT inference and COLMAP-compatible export</li>
-            <li>Classical COLMAP sparse/dense baseline</li>
-            <li>Camera correspondence and Sim(3) alignment</li>
-            <li>Pose and sparse-geometry evaluation</li>
-            <li>Depth-scale correction and dense re-unprojection</li>
-          </ul>
-        </div>
-        <div>
-          <ul>
-            <li>Cross-view support, conflict, and occlusion reasoning</li>
-            <li>Confidence-aware adaptive filtering</li>
-            <li>Metric voxel fusion and PLY export</li>
-            <li>ETH3D scan sampling and shared-crop evaluation</li>
-            <li>JSON/CSV result packaging, checksums, and visualizations</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-card">
-      <h2>Evaluation scope and limitations</h2>
-      <p>
+</div>
+</section>
+<section class="content-card">
+<h2>Engineering contributions</h2>
+<div class="two-col">
+<div>
+<ul>
+<li>VGGT inference and COLMAP-compatible export</li>
+<li>Classical COLMAP sparse/dense baseline</li>
+<li>Camera correspondence and Sim(3) alignment</li>
+<li>Pose and sparse-geometry evaluation</li>
+<li>Depth-scale correction and dense re-unprojection</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>Cross-view support, conflict, and occlusion reasoning</li>
+<li>Confidence-aware adaptive filtering</li>
+<li>Metric voxel fusion and PLY export</li>
+<li>ETH3D scan sampling and shared-crop evaluation</li>
+<li>JSON/CSV result packaging, checksums, and visualizations</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="content-card">
+<h2>Evaluation scope and limitations</h2>
+<p>
         The study uses one outdoor scene and a 12-view subset. Dense evaluation is performed
         against a sampled ETH3D laser scan inside a common visible-region crop. The results are
         controlled diagnostic measurements for this project, not official ETH3D leaderboard scores.
       </p>
-      <ul>
-        <li>Reflective surfaces, vegetation, thin structures, and low-overlap regions remain difficult.</li>
-        <li>Adaptive filtering improves precision by removing uncertain observations and can reduce completeness.</li>
-        <li>The current result is geometric; semantic façade decomposition and CAD-style primitives are future work.</li>
-        <li>Scaling to larger image collections requires additional runtime and memory evaluation.</li>
-      </ul>
-    </section>
-
-    <section class="content-card">
-      <h2>Next extension — structured property models</h2>
-      <p>
+<ul>
+<li>Reflective surfaces, vegetation, thin structures, and low-overlap regions remain difficult.</li>
+<li>Adaptive filtering improves precision by removing uncertain observations and can reduce completeness.</li>
+<li>The current result is geometric; semantic façade decomposition and CAD-style primitives are future work.</li>
+<li>Scaling to larger image collections requires additional runtime and memory evaluation.</li>
+</ul>
+</section>
+<section class="content-card">
+<h2>Next extension — structured property models</h2>
+<p>
         The next stage will add open-vocabulary façade segmentation, multiview semantic fusion,
         finite wall and roof plane extraction, structural edge validation, approximate measurements,
         and exterior material/design visualization.
       </p>
-    </section>
-
-    <section class="content-card">
-      <h2>Summary</h2>
-      <p class="summary-quote">
+</section>
+<section class="content-card">
+<h2>Summary</h2>
+<p class="summary-quote">
         On a 12-view ETH3D Courtyard subset, I combined VGGT dense depth with
         bundle-adjusted cameras and occlusion-aware multiview consistency filtering.
         The hybrid pipeline reduced median point-to-scan error from 10.26 cm to 6.96 cm
         and improved precision within 5 cm from 29.1% to 38.7%, while maintaining nearly
         the same 20 cm F1 score.
       </p>
-      <div class="note">
+<div class="note">
         The complete repository includes the reconstruction scripts, evaluation code,
         result summaries, PLY outputs, checksums, and visualization utilities.
       </div>
-      <div class="footer-links">
-        <a class="btn btn-primary btn-outline"
-           href="https://github.com/Ulteraa/research-projects/tree/main/exterior-hybrid-reconstruction"
-           target="_blank" rel="noopener noreferrer">View GitHub</a>
-        <a class="btn btn-primary btn-outline" href="../index.html#featured-projects">Back to Projects</a>
-      </div>
-    </section>
-  </main>
-</body>
+<div class="footer-links">
+<a class="btn btn-primary btn-outline" href="https://github.com/Ulteraa/research-projects/tree/main/exterior-hybrid-reconstruction" rel="noopener noreferrer" target="_blank">View GitHub</a>
+<a class="btn btn-primary btn-outline" href="../index.html#featured-projects">Back to Projects</a>
+</div>
+</section>
+</main>
+<footer class="case-footer"><div><p>Fariborz Taherkhani · AI, Computer Vision &amp; Robotics</p><a href="../index.html#featured-projects">Explore more work</a></div></footer></body>
 </html>
