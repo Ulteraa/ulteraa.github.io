@@ -14,8 +14,8 @@ Open `http://127.0.0.1:4173/`.
 
 ## Content and presentation
 
-- `index.html`: introduction, three featured case studies, the complete project library, research histories, and contact links.
-- `css/portfolio.css` and `js/portfolio.js`: responsive presentation, mobile navigation, project previews, and category filters. Core content and links work without JavaScript.
+- `index.html`: introduction with career highlights, three featured case studies, areas of expertise linked to project evidence, the complete project library, experience and engineering approach, publications and research histories, and contact links.
+- `css/portfolio.css` and `js/portfolio.js`: responsive presentation, mobile navigation, active-section highlighting, project previews, and category filters. Core content and links work without JavaScript.
 - `projects/*.html` and `css/case-study.css`: five detailed project pages and their shared presentation layer.
 - `img/`, `media/`, and `downloads/`: original research visuals, controlled-playback demonstrations, and release artifacts.
 

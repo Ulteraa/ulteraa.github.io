@@ -77,6 +77,25 @@
   window.addEventListener('hashchange', revealHash);
   revealHash();
 
+  // Highlight the navigation link for the section currently in view.
+  if (navigation && 'IntersectionObserver' in window) {
+    const links = new Map();
+    navigation.querySelectorAll('a[href^="#"]:not(.nav-contact)').forEach((link) => {
+      const section = document.getElementById(link.getAttribute('href').slice(1));
+      if (section) links.set(section, link);
+    });
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      const current = Array.from(links.keys()).find((section) => visible.has(section));
+      links.forEach((link, section) => link.classList.toggle('is-active', section === current));
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    links.forEach((_, section) => observer.observe(section));
+  }
+
   // No autoplay: demos are visitor-controlled, and hidden media stops playing.
   document.querySelectorAll('details').forEach((details) => {
     details.addEventListener('toggle', () => {
