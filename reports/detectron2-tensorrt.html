@@ -12,9 +12,7 @@
   <meta name="citation_title" content="TensorRT Conversion for Joint Segmentation and Pose Estimation in Mask R-CNN with Detectron2"/>
   <meta name="citation_author" content="Fariborz Taherkhani"/>
   <meta name="citation_publication_date" content="2025/10/01"/>
-  <meta name="citation_publisher" content="Zenodo"/>
-  <meta name="citation_technical_report_institution" content="Zenodo"/>
-  <meta name="citation_doi" content="10.5281/zenodo.14629778"/>
+  <meta name="citation_online_date" content="2026/12/29"/>
   <meta name="citation_abstract_html_url" content="https://ulteraa.github.io/reports/detectron2-tensorrt.html"/>
   <meta name="citation_pdf_url" content="https://ulteraa.github.io/reports/detectron2-tensorrt.pdf"/>
   <meta property="og:type" content="article"/>
@@ -38,20 +36,8 @@
   },
   "datePublished": "2025-10-01",
   "inLanguage": "en",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Zenodo",
-    "url": "https://zenodo.org/"
-  },
   "url": "https://ulteraa.github.io/reports/detectron2-tensorrt.html",
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "DOI",
-    "value": "10.5281/zenodo.14629778",
-    "url": "https://doi.org/10.5281/zenodo.14629778"
-  },
-  "sameAs": "https://doi.org/10.5281/zenodo.14629778",
-  "abstract": "A standard Mask R-CNN conversion for instance segmentation can leave out the keypoint branch needed for human pose estimation. This report walks through the conversion of a joint Detectron2 model to TensorRT. It covers export to ONNX, changes to the computation graph, and the region features used by the mask and keypoint heads. The final steps show how to decode keypoint heatmaps and display poses alongside boxes and masks on the same image.",
+  "abstract": "A TensorRT conversion of Mask R-CNN can preserve detections and masks while losing the keypoint branch. The challenge is to keep the final detection order consistent across all outputs. This report describes how the Detectron2 export is rewritten to pool features from the final boxes, reconnect a trained keypoint head, and expose a heatmap for every landmark. It derives the coordinate transforms and tests the decoder on all 784 cells of a 28 × 28 grid. On identical synthetic heatmaps, the deployment and native decoders differed by up to 3.5 pixels in the three cases tested. The discrepancy arises from the choice of decoding grid.",
   "keywords": "Computer vision, TensorRT, Detectron2, Mask R-CNN, pose estimation",
   "encoding": {
     "@type": "MediaObject",
@@ -62,7 +48,10 @@
     "@type": "SoftwareSourceCode",
     "name": "Detectron2 and TensorRT",
     "codeRepository": "https://github.com/Ulteraa/research-projects/tree/main/detectron2-tensorrt-pose-segmentation"
-  }
+  },
+  "dateModified": "2026-12-29",
+  "version": "Revised edition, December 2026",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.14629778"
 }
   </script>
 </head>
@@ -79,12 +68,12 @@
     <header class="report-hero">
       <div class="shell report-grid">
         <div>
-          <p class="eyebrow">Technical report <span aria-hidden="true">·</span> 6 pages</p>
+          <p class="eyebrow">Revised report <span aria-hidden="true">·</span> 9 pages</p>
           <h1>TensorRT Conversion for Joint Segmentation and Pose Estimation in Mask R-CNN with Detectron2</h1>
-          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-10-01">October 1, 2025</time></p>
+          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-10-01">First published October 1, 2025</time><span>Revised December 2026</span></p>
           <div class="report-actions">
-            <a class="button button-light" href="detectron2-tensorrt.pdf" type="application/pdf">Read PDF <span>(3.3 MB)</span></a>
-            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14629778" rel="noopener noreferrer" target="_blank">Zenodo DOI</a>
+            <a class="button button-light" href="detectron2-tensorrt.pdf" type="application/pdf">Read PDF <span>(0.7 MB)</span></a>
+            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14629778" rel="noopener noreferrer" target="_blank">Zenodo original</a>
             <a class="button button-ghost" href="https://github.com/Ulteraa/research-projects/tree/main/detectron2-tensorrt-pose-segmentation" rel="noopener noreferrer" target="_blank">View code</a>
           </div>
         </div>
@@ -96,15 +85,16 @@
     <div class="shell report-grid report-content">
       <section aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
-        <p>A standard Mask R-CNN conversion for instance segmentation can leave out the keypoint branch needed for human pose estimation. This report walks through the conversion of a joint Detectron2 model to TensorRT. It covers export to ONNX, changes to the computation graph, and the region features used by the mask and keypoint heads. The final steps show how to decode keypoint heatmaps and display poses alongside boxes and masks on the same image.</p>
+        <p>A TensorRT conversion of Mask R-CNN can preserve detections and masks while losing the keypoint branch. The challenge is to keep the final detection order consistent across all outputs. This report describes how the Detectron2 export is rewritten to pool features from the final boxes, reconnect a trained keypoint head, and expose a heatmap for every landmark. It derives the coordinate transforms and tests the decoder on all 784 cells of a 28 × 28 grid. On identical synthetic heatmaps, the deployment and native decoders differed by up to 3.5 pixels in the three cases tested. The discrepancy arises from the choice of decoding grid.</p>
         <div class="link-row">
           <a href="../#maskrcnn-tensorrt">Project overview and demo</a>
           <a href="https://github.com/Ulteraa/research-projects/tree/main/detectron2-tensorrt-pose-segmentation" rel="noopener noreferrer" target="_blank">Current GitHub repository</a>
         </div>
       </section>
       <aside aria-labelledby="cite">
-        <h2 id="cite">Cite this report</h2>
-        <p>Taherkhani, F. (2025). <cite>TensorRT Conversion for Joint Segmentation and Pose Estimation in Mask R-CNN with Detectron2</cite>. Zenodo.</p>
+        <h2 id="cite">Cite the revised report</h2>
+        <p>Taherkhani, F. (2026). <cite>TensorRT Conversion for Joint Segmentation and Pose Estimation in Mask R-CNN with Detectron2</cite>. Revised technical report.</p>
+        <p>Original edition on Zenodo (2025)</p>
         <a class="text-link doi" aria-label="DOI 10.5281/zenodo.14629778 on Zenodo" href="https://doi.org/10.5281/zenodo.14629778" rel="noopener noreferrer" target="_blank">10.5281/zenodo.14629778</a>
         <div class="link-row"><a href="detectron2-tensorrt.bib" download="">Download BibTeX</a></div>
       </aside>

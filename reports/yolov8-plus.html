@@ -12,9 +12,7 @@
   <meta name="citation_title" content="YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation"/>
   <meta name="citation_author" content="Fariborz Taherkhani"/>
   <meta name="citation_publication_date" content="2025/01/10"/>
-  <meta name="citation_publisher" content="Zenodo"/>
-  <meta name="citation_technical_report_institution" content="Zenodo"/>
-  <meta name="citation_doi" content="10.5281/zenodo.14630612"/>
+  <meta name="citation_online_date" content="2026/12/29"/>
   <meta name="citation_abstract_html_url" content="https://ulteraa.github.io/reports/yolov8-plus.html"/>
   <meta name="citation_pdf_url" content="https://ulteraa.github.io/reports/yolov8-plus.pdf"/>
   <meta property="og:type" content="article"/>
@@ -38,20 +36,8 @@
   },
   "datePublished": "2025-01-10",
   "inLanguage": "en",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Zenodo",
-    "url": "https://zenodo.org/"
-  },
   "url": "https://ulteraa.github.io/reports/yolov8-plus.html",
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "DOI",
-    "value": "10.5281/zenodo.14630612",
-    "url": "https://doi.org/10.5281/zenodo.14630612"
-  },
-  "sameAs": "https://doi.org/10.5281/zenodo.14630612",
-  "abstract": "Human pose estimation and instance segmentation usually require separate YOLOv8 models. YOLOv8+ combines the two tasks in one network. A shared backbone feeds a joint prediction head that returns bounding boxes, class scores, instance masks, and keypoints in a single forward pass. The report describes how to pair masks with keypoints in the training data, optimize the tasks with a combined loss, and export the trained model. Qualitative examples show the predictions together on the same images.",
+  "abstract": "Two independent predictors can locate the same person yet disagree about which skeleton belongs to which mask. YOLOv8+ assigns both outputs to the same candidate in a shared feature pyramid. The implementation adds a joint prediction head, a label format that binds a polygon to a pose, and a six-term loss. For a 640 × 640 image, the example model produces 8,400 candidate locations and 32 shared mask prototypes. This report derives the output shapes and training objective, verifies the head on synthetic feature maps, tests the label converter, and explains how the choice of keypoint tolerances affects validation.",
   "keywords": "Computer vision, pose estimation, instance segmentation, YOLOv8",
   "encoding": {
     "@type": "MediaObject",
@@ -62,7 +48,10 @@
     "@type": "SoftwareSourceCode",
     "name": "YOLOv8+",
     "codeRepository": "https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation"
-  }
+  },
+  "dateModified": "2026-12-29",
+  "version": "Revised edition, December 2026",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.14630612"
 }
   </script>
 </head>
@@ -79,12 +68,12 @@
     <header class="report-hero">
       <div class="shell report-grid">
         <div>
-          <p class="eyebrow">Technical report <span aria-hidden="true">·</span> 10 pages</p>
+          <p class="eyebrow">Revised report <span aria-hidden="true">·</span> 9 pages</p>
           <h1>YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation</h1>
-          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-01-10">January 10, 2025</time></p>
+          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-01-10">First published January 10, 2025</time><span>Revised December 2026</span></p>
           <div class="report-actions">
-            <a class="button button-light" href="yolov8-plus.pdf" type="application/pdf">Read PDF <span>(4.8 MB)</span></a>
-            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14630612" rel="noopener noreferrer" target="_blank">Zenodo DOI</a>
+            <a class="button button-light" href="yolov8-plus.pdf" type="application/pdf">Read PDF <span>(0.6 MB)</span></a>
+            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14630612" rel="noopener noreferrer" target="_blank">Zenodo original</a>
             <a class="button button-ghost" href="https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation" rel="noopener noreferrer" target="_blank">View code</a>
           </div>
         </div>
@@ -96,15 +85,16 @@
     <div class="shell report-grid report-content">
       <section aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
-        <p>Human pose estimation and instance segmentation usually require separate YOLOv8 models. YOLOv8+ combines the two tasks in one network. A shared backbone feeds a joint prediction head that returns bounding boxes, class scores, instance masks, and keypoints in a single forward pass. The report describes how to pair masks with keypoints in the training data, optimize the tasks with a combined loss, and export the trained model. Qualitative examples show the predictions together on the same images.</p>
+        <p>Two independent predictors can locate the same person yet disagree about which skeleton belongs to which mask. YOLOv8+ assigns both outputs to the same candidate in a shared feature pyramid. The implementation adds a joint prediction head, a label format that binds a polygon to a pose, and a six-term loss. For a 640 × 640 image, the example model produces 8,400 candidate locations and 32 shared mask prototypes. This report derives the output shapes and training objective, verifies the head on synthetic feature maps, tests the label converter, and explains how the choice of keypoint tolerances affects validation.</p>
         <div class="link-row">
           <a href="../#yolov8-plus">Project overview and demo</a>
           <a href="https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation" rel="noopener noreferrer" target="_blank">Current GitHub repository</a>
         </div>
       </section>
       <aside aria-labelledby="cite">
-        <h2 id="cite">Cite this report</h2>
-        <p>Taherkhani, F. (2025). <cite>YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation</cite>. Zenodo.</p>
+        <h2 id="cite">Cite the revised report</h2>
+        <p>Taherkhani, F. (2026). <cite>YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation</cite>. Revised technical report.</p>
+        <p>Original edition on Zenodo (2025)</p>
         <a class="text-link doi" aria-label="DOI 10.5281/zenodo.14630612 on Zenodo" href="https://doi.org/10.5281/zenodo.14630612" rel="noopener noreferrer" target="_blank">10.5281/zenodo.14630612</a>
         <div class="link-row"><a href="yolov8-plus.bib" download="">Download BibTeX</a></div>
       </aside>

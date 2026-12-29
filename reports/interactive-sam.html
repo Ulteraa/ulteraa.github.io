@@ -12,9 +12,7 @@
   <meta name="citation_title" content="Interactive Annotation and Segmentation Tool Using Segment Anything Model"/>
   <meta name="citation_author" content="Fariborz Taherkhani"/>
   <meta name="citation_publication_date" content="2025/01/10"/>
-  <meta name="citation_publisher" content="Zenodo"/>
-  <meta name="citation_technical_report_institution" content="Zenodo"/>
-  <meta name="citation_doi" content="10.5281/zenodo.14630607"/>
+  <meta name="citation_online_date" content="2026/12/29"/>
   <meta name="citation_abstract_html_url" content="https://ulteraa.github.io/reports/interactive-sam.html"/>
   <meta name="citation_pdf_url" content="https://ulteraa.github.io/reports/interactive-sam.pdf"/>
   <meta property="og:type" content="article"/>
@@ -38,20 +36,8 @@
   },
   "datePublished": "2025-01-10",
   "inLanguage": "en",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Zenodo",
-    "url": "https://zenodo.org/"
-  },
   "url": "https://ulteraa.github.io/reports/interactive-sam.html",
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "DOI",
-    "value": "10.5281/zenodo.14630607",
-    "url": "https://doi.org/10.5281/zenodo.14630607"
-  },
-  "sameAs": "https://doi.org/10.5281/zenodo.14630607",
-  "abstract": "The Segment Anything Model (SAM) can propose an object mask from a point or bounding box, but annotators still need a way to correct the mask and save it for training. This report describes an interactive tool that combines SAM prompts with manual polygon drawing. Annotators can refine a selection, erase regions, undo changes, and inspect the mask over the source image. The tool saves the resulting annotations in COCO format for downstream training and review.",
+  "abstract": "An interactive mask is only useful for training if the saved annotation preserves the intended object. This report describes a desktop tool that uses the Segment Anything Model (SAM) to propose masks from boxes and labeled points, supports manual polygon drawing, and persists instances in COCO format. It traces the conversion from image coordinates to prompts, from binary masks to external contours, and from contours back to pixels. In a controlled test, a rectangular mask with an interior hole retained 87.5% intersection over union after a polygon round trip. The same loss occurred when an annotator erased the interior of a saved object.",
   "keywords": "Image annotation, image segmentation, Segment Anything Model, COCO",
   "encoding": {
     "@type": "MediaObject",
@@ -62,7 +48,10 @@
     "@type": "SoftwareSourceCode",
     "name": "Interactive SAM annotation",
     "codeRepository": "https://github.com/Ulteraa/research-projects/tree/main/interactive-sam-annotation-tool"
-  }
+  },
+  "dateModified": "2026-12-29",
+  "version": "Revised edition, December 2026",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.14630607"
 }
   </script>
 </head>
@@ -79,12 +68,12 @@
     <header class="report-hero">
       <div class="shell report-grid">
         <div>
-          <p class="eyebrow">Technical report <span aria-hidden="true">·</span> 7 pages</p>
+          <p class="eyebrow">Revised report <span aria-hidden="true">·</span> 8 pages</p>
           <h1>Interactive Annotation and Segmentation Tool Using Segment Anything Model</h1>
-          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-01-10">January 10, 2025</time></p>
+          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-01-10">First published January 10, 2025</time><span>Revised December 2026</span></p>
           <div class="report-actions">
-            <a class="button button-light" href="interactive-sam.pdf" type="application/pdf">Read PDF <span>(3.0 MB)</span></a>
-            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14630607" rel="noopener noreferrer" target="_blank">Zenodo DOI</a>
+            <a class="button button-light" href="interactive-sam.pdf" type="application/pdf">Read PDF <span>(0.7 MB)</span></a>
+            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14630607" rel="noopener noreferrer" target="_blank">Zenodo original</a>
             <a class="button button-ghost" href="https://github.com/Ulteraa/research-projects/tree/main/interactive-sam-annotation-tool" rel="noopener noreferrer" target="_blank">View code</a>
           </div>
         </div>
@@ -96,15 +85,16 @@
     <div class="shell report-grid report-content">
       <section aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
-        <p>The Segment Anything Model (SAM) can propose an object mask from a point or bounding box, but annotators still need a way to correct the mask and save it for training. This report describes an interactive tool that combines SAM prompts with manual polygon drawing. Annotators can refine a selection, erase regions, undo changes, and inspect the mask over the source image. The tool saves the resulting annotations in COCO format for downstream training and review.</p>
+        <p>An interactive mask is only useful for training if the saved annotation preserves the intended object. This report describes a desktop tool that uses the Segment Anything Model (SAM) to propose masks from boxes and labeled points, supports manual polygon drawing, and persists instances in COCO format. It traces the conversion from image coordinates to prompts, from binary masks to external contours, and from contours back to pixels. In a controlled test, a rectangular mask with an interior hole retained 87.5% intersection over union after a polygon round trip. The same loss occurred when an annotator erased the interior of a saved object.</p>
         <div class="link-row">
           <a href="../#annotation-tool">Project overview and demo</a>
           <a href="https://github.com/Ulteraa/research-projects/tree/main/interactive-sam-annotation-tool" rel="noopener noreferrer" target="_blank">Current GitHub repository</a>
         </div>
       </section>
       <aside aria-labelledby="cite">
-        <h2 id="cite">Cite this report</h2>
-        <p>Taherkhani, F. (2025). <cite>Interactive Annotation and Segmentation Tool Using Segment Anything Model</cite>. Zenodo.</p>
+        <h2 id="cite">Cite the revised report</h2>
+        <p>Taherkhani, F. (2026). <cite>Interactive Annotation and Segmentation Tool Using Segment Anything Model</cite>. Revised technical report.</p>
+        <p>Original edition on Zenodo (2025)</p>
         <a class="text-link doi" aria-label="DOI 10.5281/zenodo.14630607 on Zenodo" href="https://doi.org/10.5281/zenodo.14630607" rel="noopener noreferrer" target="_blank">10.5281/zenodo.14630607</a>
         <div class="link-row"><a href="interactive-sam.bib" download="">Download BibTeX</a></div>
       </aside>
