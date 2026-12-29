@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation | Fariborz Taherkhani</title>
+  <meta name="author" content="Fariborz Taherkhani"/>
+  <meta name="description" content="A single YOLOv8 model predicts human keypoints, instance masks, and bounding boxes in one forward pass."/>
+  <link rel="canonical" href="https://ulteraa.github.io/reports/yolov8-plus.html"/>
+  <link rel="alternate" type="application/pdf" href="https://ulteraa.github.io/reports/yolov8-plus.pdf"/>
+  <link rel="icon" type="image/svg+xml" href="../img/portfolio-mark.svg"/>
+  <meta name="citation_title" content="YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation"/>
+  <meta name="citation_author" content="Fariborz Taherkhani"/>
+  <meta name="citation_publication_date" content="2025/01/10"/>
+  <meta name="citation_publisher" content="Zenodo"/>
+  <meta name="citation_technical_report_institution" content="Zenodo"/>
+  <meta name="citation_doi" content="10.5281/zenodo.14630612"/>
+  <meta name="citation_abstract_html_url" content="https://ulteraa.github.io/reports/yolov8-plus.html"/>
+  <meta name="citation_pdf_url" content="https://ulteraa.github.io/reports/yolov8-plus.pdf"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation"/>
+  <meta property="og:url" content="https://ulteraa.github.io/reports/yolov8-plus.html"/>
+  <meta property="og:description" content="A single YOLOv8 model predicts human keypoints, instance masks, and bounding boxes in one forward pass."/>
+  <meta property="og:image" content="https://ulteraa.github.io/reports/yolov8-plus-preview.png"/>
+  <meta property="og:image:alt" content="First page of the YOLOv8+ report"/>
+  <link rel="stylesheet" href="../css/portfolio.css?v=20261229"/>
+  <link rel="stylesheet" href="../css/report.css"/>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Report",
+  "name": "YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation",
+  "headline": "YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation",
+  "author": {
+    "@type": "Person",
+    "name": "Fariborz Taherkhani",
+    "url": "https://ulteraa.github.io/"
+  },
+  "datePublished": "2025-01-10",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo",
+    "url": "https://zenodo.org/"
+  },
+  "url": "https://ulteraa.github.io/reports/yolov8-plus.html",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.14630612",
+    "url": "https://doi.org/10.5281/zenodo.14630612"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.14630612",
+  "abstract": "Human pose estimation and instance segmentation usually require separate YOLOv8 models. YOLOv8+ combines the two tasks in one network. A shared backbone feeds a joint prediction head that returns bounding boxes, class scores, instance masks, and keypoints in a single forward pass. The report describes how to pair masks with keypoints in the training data, optimize the tasks with a combined loss, and export the trained model. Qualitative examples show the predictions together on the same images.",
+  "keywords": "Computer vision, pose estimation, instance segmentation, YOLOv8",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://ulteraa.github.io/reports/yolov8-plus.pdf"
+  },
+  "mentions": {
+    "@type": "SoftwareSourceCode",
+    "name": "YOLOv8+",
+    "codeRepository": "https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation"
+  }
+}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to report</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">ft.</span><span>Fariborz Taherkhani<span class="brand-sub">AI · Computer Vision · Robotics</span></span></a>
+    <a class="text-link back-link" href="../#technical-reports"><span aria-hidden="true">← </span>All reports</a>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="report-hero">
+      <div class="shell report-grid">
+        <div>
+          <p class="eyebrow">Technical report <span aria-hidden="true">·</span> 10 pages</p>
+          <h1>YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation</h1>
+          <p class="byline"><span>Fariborz Taherkhani</span><time datetime="2025-01-10">January 10, 2025</time></p>
+          <div class="report-actions">
+            <a class="button button-light" href="yolov8-plus.pdf" type="application/pdf">Read PDF <span>(4.8 MB)</span></a>
+            <a class="button button-ghost" href="https://doi.org/10.5281/zenodo.14630612" rel="noopener noreferrer" target="_blank">Zenodo DOI</a>
+            <a class="button button-ghost" href="https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation" rel="noopener noreferrer" target="_blank">View code</a>
+          </div>
+        </div>
+        <a class="cover" href="yolov8-plus.pdf" aria-label="Open the full 10-page PDF">
+          <img src="yolov8-plus-preview.png" width="650" height="840" alt="First page of the YOLOv8+ report"/>
+        </a>
+      </div>
+    </header>
+    <div class="shell report-grid report-content">
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>Human pose estimation and instance segmentation usually require separate YOLOv8 models. YOLOv8+ combines the two tasks in one network. A shared backbone feeds a joint prediction head that returns bounding boxes, class scores, instance masks, and keypoints in a single forward pass. The report describes how to pair masks with keypoints in the training data, optimize the tasks with a combined loss, and export the trained model. Qualitative examples show the predictions together on the same images.</p>
+        <div class="link-row">
+          <a href="../#yolov8-plus">Project overview and demo</a>
+          <a href="https://github.com/Ulteraa/research-projects/tree/main/yolov8plus-joint-pose-segmentation" rel="noopener noreferrer" target="_blank">Current GitHub repository</a>
+        </div>
+      </section>
+      <aside aria-labelledby="cite">
+        <h2 id="cite">Cite this report</h2>
+        <p>Taherkhani, F. (2025). <cite>YOLOv8+: A Unified Framework for Joint Pose Estimation and Instance Segmentation</cite>. Zenodo.</p>
+        <a class="text-link doi" aria-label="DOI 10.5281/zenodo.14630612 on Zenodo" href="https://doi.org/10.5281/zenodo.14630612" rel="noopener noreferrer" target="_blank">10.5281/zenodo.14630612</a>
+        <div class="link-row"><a href="yolov8-plus.bib" download="">Download BibTeX</a></div>
+      </aside>
+    </div>
+  </article>
+</main>
+</body>
+</html>

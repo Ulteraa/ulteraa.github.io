@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline checks for the maintained homepage and case studies; stdlib only."""
+"""Offline checks for the maintained homepage, case studies, and reports; stdlib only."""
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -72,7 +72,8 @@ class Page(HTMLParser):
 
 
 def main():
-    paths = [ROOT / "index.html", *sorted((ROOT / "projects").glob("*.html"))]
+    paths = [ROOT / "index.html", *sorted((ROOT / "projects").glob("*.html")),
+             *sorted((ROOT / "reports").glob("*.html"))]
     pages = {path.resolve(): Page(path) for path in paths}
     errors = []
     reference_count = 0

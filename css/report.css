@@ -1,0 +1,57 @@
+/* Technical reports share the homepage typography, palette, and header. */
+.report-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:clamp(48px,6vw,96px)}
+.report-hero{background:var(--navy);color:#fff}
+.report-hero .report-grid{align-items:center;padding-block:64px}
+.report-hero .eyebrow{color:var(--mint);margin-bottom:20px}
+.report-hero h1{font-size:clamp(2rem,3.55vw,2.9rem);line-height:1.12;letter-spacing:-.038em;margin-bottom:24px;text-wrap:balance}
+.byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;font-size:1rem;font-weight:550;color:#e2edef;margin-bottom:0}
+.byline time{font-weight:400;color:#b8cdd4;font-size:.88rem}
+.report-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.report-actions .button-light span{font-size:.76rem;font-weight:500}
+.cover{display:block;width:min(100%,270px);justify-self:center;box-shadow:0 15px 40px #0005}
+.cover img{width:100%;background:#fff}
+.cover:hover{outline:3px solid var(--mint);outline-offset:6px}
+.report-content{padding-block:60px 80px}
+.report-content h2{font-size:1.36rem;line-height:1.25;letter-spacing:-.025em;margin-bottom:18px}
+.report-content p{line-height:1.8;color:#344d58;margin-bottom:0}
+.report-content aside{border-left:1px solid var(--line);padding-left:32px;min-width:0}
+.report-content aside p{font-size:.88rem;line-height:1.65;margin-bottom:10px}
+.doi{font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere}
+.report-content aside .link-row{margin-top:14px}
+@media(max-width:960px){
+  .report-grid{grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:40px}
+  .report-actions{gap:10px}
+  .report-actions .button{font-size:.8rem;padding-inline:14px}
+  .report-content aside{padding-left:22px}
+}
+@media(max-width:800px){
+  .report-grid{grid-template-columns:1fr}
+  .cover{display:none}
+  .report-hero .report-grid{padding-block:48px}
+  .report-hero h1{font-size:clamp(1.8rem,5.5vw,2.35rem)}
+  .report-content{padding-block:38px 60px;gap:32px}
+  .report-content aside{border-left:0;border-top:1px solid var(--line);padding:30px 0 0}
+  .report-content p{font-size:.95rem}
+}
+@media(max-width:520px){
+  .report-hero .report-grid{padding-block:38px}
+  .report-hero h1{font-size:clamp(1.65rem,7.4vw,1.98rem);line-height:1.16}
+  .report-actions .button{flex:1 1 auto}
+  .report-actions .button-light{flex-basis:100%}
+  .report-actions{margin-top:24px}
+  .byline{gap:3px 16px}
+  .back-link{white-space:nowrap}
+}
+@media(max-width:365px){
+  .header-inner{padding-inline:14px}
+  .brand{gap:6px;font-size:.78rem}
+  .back-link{font-size:.74rem}
+}
+@media print{
+  .report-hero{background:#fff;color:var(--ink)}
+  .report-hero .eyebrow,.byline,.byline time{color:var(--ink)}
+  .report-grid{display:block}
+  .cover,.report-actions,.link-row{display:none}
+  .report-hero .report-grid,.report-content,.report-content aside{padding-block:18px}
+  .report-content aside{border-left:none;padding-left:0}
+}
