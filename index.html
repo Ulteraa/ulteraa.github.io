@@ -352,17 +352,17 @@
       <article class="library-card" data-category="geometry" id="hybrid-gs-sdf">
         <p class="card-label">Research prototype</p>
         <h3>Gaussian splatting meets implicit geometry</h3>
-        <p>Joint training with a shared encoder, a Gaussian rendering branch, and an SDF branch used as a geometry prior.</p>
+        <p>Joint training with a shared encoder, a Gaussian rendering branch, and an SDF branch coupled to the Gaussian centers.</p>
         <ul class="stack" aria-label="Technologies"><li>Gaussian splatting</li><li>SDF</li><li>Novel view synthesis</li><li>CO3D</li></ul>
         <p class="evidence-note">Qualitative novel-view synthesis evidence on CO3D-style data.</p>
         <div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/hybrid-gs-sdf" rel="noopener noreferrer" target="_blank">View code</a></div>
         <details><summary>Engineering notes &amp; demo</summary><div class="details-content">
           <p>Built a custom unified training framework that combines <strong>Gaussian Splatting (GS)</strong> with an image-conditioned <strong>Signed Distance Function (SDF)</strong> branch for novel view synthesis. The system uses a shared trainable encoder, a GS rendering branch, and a geometry-aware SDF branch trained jointly in a single optimization loop.</p>
-          <p>A key insight from the project was that, for CO3D-style data, <strong>GS should remain the primary rendering backbone</strong>, while the SDF branch is more effective as a <strong>geometry prior / regularizer</strong> than as a standalone vanilla DeepSDF pipeline. The result was a working hybrid research prototype with promising novel-view rendering behavior and a practical step toward more unified 3D world models.</p>
+          <p>In this design, GS renders the views, and the SDF branch adds a distance field that is coupled to the Gaussian centers. The trainer runs end to end and gives plausible new views. What the SDF branch adds to the geometry has not been measured yet.</p>
           <figure><video aria-label="Hybrid Geometry-Aware Gaussian Splatting for Novel View Synthesis demonstration" controls="" muted="" playsinline="" preload="none">
             <source src="img/path.mp4" type="video/mp4"/>
             Your browser does not support the video tag.
-          </video><figcaption>Hybrid GS + SDF research prototype for novel view synthesis, using Gaussian Splatting as the rendering backbone and an implicit SDF branch as a geometry-aware regularizer.</figcaption></figure>
+          </video><figcaption>Hybrid GS + SDF research prototype for novel view synthesis. The Gaussian Splatting branch renders these views.</figcaption></figure>
         </div></details>
       </article>
 
