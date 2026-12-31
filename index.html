@@ -321,14 +321,14 @@
         <h3>Beyond stable training losses</h3>
         <p>Compare BC, IQL, and CQL through closed-loop rollouts to expose the gap between smooth optimization and useful control.</p>
         <ul class="stack" aria-label="Technologies"><li>d3rlpy</li><li>Minari</li><li>MuJoCo</li><li>BC · IQL · CQL</li></ul>
-        <p class="evidence-note">Evaluation covers MuJoCo locomotion and manipulation; inspect the recorded rollout and repository.</p>
+        <p class="evidence-note">Evaluation covers MuJoCo locomotion; inspect the recorded rollout and repository.</p>
         <div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/offline-rl-cql" rel="noopener noreferrer" target="_blank">View code</a></div>
         <details><summary>Engineering notes &amp; demo</summary><div class="details-content">
-          <p>I built an offline reinforcement learning benchmark to study a practical failure mode in sequential decision systems: stable or smooth offline training does not necessarily translate to strong closed-loop behavior at rollout time. The project compares Behavior Cloning (BC), Implicit Q-Learning (IQL), and Conservative Q-Learning (CQL) on MuJoCo locomotion and manipulation tasks.</p>
+          <p>I built an offline reinforcement learning benchmark to study a practical failure mode in sequential decision systems: stable or smooth offline training does not necessarily translate to strong closed-loop behavior at rollout time. The project compares Behavior Cloning (BC), Implicit Q-Learning (IQL), and Conservative Q-Learning (CQL) on MuJoCo locomotion tasks.</p>
           <figure><video aria-label="Stable Training Losses Do Not Guarantee Good Closed-Loop Control in Offline RL demonstration" controls="" muted="" playsinline="" preload="none">
             <source src="media/walker_video.mp4" type="video/mp4"/>
             Your browser does not support HTML5 video.
-          </video><figcaption>Walker2d rollout from the best CQL checkpoint, selected through periodic evaluation—showing that stable training loss alone does not guarantee strong closed-loop offline RL performance.</figcaption></figure>
+          </video><figcaption>Walker2d rollout of a trained policy from this benchmark; it walks for the full 1,000 steps. A stable training loss alone does not show whether a policy can do this.</figcaption></figure>
         </div></details>
       </article>
 
