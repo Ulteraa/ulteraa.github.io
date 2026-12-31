@@ -337,15 +337,15 @@
         <h3>Conservative policy adaptation</h3>
         <p>Vision-based manipulation with a behavioral-cloning prior, critic ensembles, and uncertainty-aware action filtering.</p>
         <ul class="stack" aria-label="Technologies"><li>RoboMimic</li><li>Actor–critic</li><li>Critic ensembles</li><li>BC prior</li></ul>
-        <p class="evidence-note">Explores bounded online adaptation in simulation; no physical-robot safety guarantee.</p>
+        <p class="evidence-note">Offline stage in simulation. Online adaptation is the next step and not part of the results. No physical-robot safety guarantee.</p>
         <div class="link-row"><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/safe-o2o-robomimic" rel="noopener noreferrer" target="_blank">View code</a></div>
         <details><summary>Engineering notes &amp; demo</summary><div class="details-content">
-          <p>This project explores a practical framework for <strong>safe offline-to-online reinforcement learning</strong> in vision-based robotic manipulation. The policy starts from offline demonstrations with image observations and robot proprioception, then adapts online under strict safety constraints instead of relying on unrestricted exploration.</p>
-          <p>The method combines visual scene encoding, actor-critic learning, a behavioral-cloning prior, and uncertainty-aware action filtering. A critic ensemble estimates both value and uncertainty, while a safety module regularizes the actor toward dataset-supported behavior offline and filters risky actions during deployment. Online adaptation then gradually relaxes these constraints, enabling cautious improvement under distribution shift.</p>
+          <p>This project explores a practical framework for <strong>conservative policy adaptation</strong> in vision-based robotic manipulation. A policy is first cloned from demonstrations with image observations and robot state. An actor then starts from the clone and follows a critic offline, but it pays for every step away from the clone. Safe adaptation online is the long-term goal; the code and the results cover the offline stage.</p>
+          <p>The method combines visual scene encoding, actor-critic learning, a behavioral-cloning prior, and uncertainty-aware action filtering. A critic ensemble estimates both value and uncertainty, while a safety module regularizes the actor toward dataset-supported behavior offline and can filter risky actions during deployment. A later online stage would relax these constraints step by step.</p>
           <figure><video aria-label="Safe Offline-to-Online RL for Vision-Based Robotic Manipulation demonstration" controls="" muted="" playsinline="" preload="none">
             <source src="img/rollout_v3_actor_20.mp4" type="video/mp4"/>
             Your browser does not support the video tag.
-          </video><figcaption>Safe offline-to-online manipulation rollout. An offline-trained visual policy adapts online through uncertainty-aware action filtering and conservative policy updates, improving behavior while keeping exploration bounded by a safety prior.</figcaption></figure>
+          </video><figcaption>Twenty simulated lifting episodes of an offline-trained actor; 18 of them succeed. The policy is fixed and does not learn during the video.</figcaption></figure>
         </div></details>
       </article>
 
