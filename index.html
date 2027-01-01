@@ -269,16 +269,16 @@
       </article>
 
       <article class="library-card" data-category="geometry" id="rendering-surface-gap">
-        <p class="card-label">Controlled negative results</p>
+        <p class="card-label">Theory, controlled tests &amp; program</p>
         <h3>The rendering–surface gap</h3>
-        <p>Audit why convincing Gaussian-splatting renders can still produce inaccurate surfaces, using separate image and geometry gates.</p>
-        <ul class="stack" aria-label="Technologies"><li>Gaussian splatting</li><li>PGSR</li><li>MILo</li><li>TSGS</li><li>DTU</li></ul>
-        <p class="evidence-note">DTU Scan 24 study. None of the trained interventions passed both acceptance gates.</p>
-        <div class="link-row"><a class="text-link link-primary" href="projects/rendering-surface-gap.html">Case study</a><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap" rel="noopener noreferrer" target="_blank">Code &amp; results</a><a class="text-link" href="media/rendering-surface-gap/rendering_surface_gap_dtu_scan24.pdf">Technical report</a></div>
+        <p>Measure how far the surface of a Gaussian-splatting model can move before the images notice, and read the true surface back from the model's own renderings.</p>
+        <ul class="stack" aria-label="Technologies"><li>Gaussian splatting</li><li>Multi-view geometry</li><li>Spherical harmonics</li><li>PyTorch</li><li>DTU</li></ul>
+        <p class="evidence-note">Reading the surface from the renderings lowers the error of the splat centres from 1.62 to 0.38 mm (median of 38 models with a known surface).</p>
+        <div class="link-row"><a class="text-link link-primary" href="projects/rendering-surface-gap.html">Case study</a><a class="text-link" href="https://github.com/Ulteraa/research-projects/tree/main/rendering-surface-gap" rel="noopener noreferrer" target="_blank">Code &amp; program</a><a class="text-link" href="media/rendering-surface-gap/rendering-surface-gap.pdf">Technical report</a></div>
         <details><summary>Engineering notes &amp; demo</summary><div class="details-content">
-          <p>I audited a recurring failure mode in geometry-aware Gaussian splatting: strong held-out renders do not necessarily imply accurate extracted surfaces. The study evaluates published PGSR, MILo, and TSGS baselines together with controlled RayOT, GaugeSplat, TraceSplat, VP0, and first-surface diagnostics under separate image and geometry acceptance gates.</p>
-          <p>On DTU Scan 24, a local TSGS reproduction produced the strongest rendering metrics (<strong>23.480 dB PSNR</strong>, <strong>0.0987 LPIPS</strong>), while published MILo had the best measured control geometry (<strong>2.431 mm Chamfer</strong>). The TSGS run did not reproduce its authors' reported geometry target, and none of the trained project interventions passed both gates; these negative results are preserved as an auditable artifact.</p>
-          <figure><img alt="Ground truth, PGSR, and GaugeSplat held-out render comparison" decoding="async" height="634" loading="lazy" src="media/rendering-surface-gap/gaugesplat_comparison_000024.png" width="3200"/><figcaption>Held-out DTU view 24. GaugeSplat preserves the parent render almost exactly, but its 0.17% Chamfer change is too small to pass the geometry gate.</figcaption></figure>
+          <p>A displaced surface changes the images by the change of disparity times the image gradient. View-dependent colours can hide most of this signal: for the cameras of DTU Scan 24, a surface can be <strong>0.43 mm</strong> (constant colours) to <strong>2.69 mm</strong> (degree 3) wrong before the added error is as large as the error of a trained model.</p>
+          <p>Splats that start on the true surface also sink by about one pixel while the images improve. In a recorded study of DTU Scan 24, no intervention met both its image limits and its geometry limit, and a probable cause of the large surface errors of two baselines was found: their programs expect the optical centre in the middle of the image.</p>
+          <figure><img alt="A painted jar with the true surface, and with a surface 4 mm outside in constant and in view-dependent colours" decoding="async" height="704" loading="lazy" src="media/rendering-surface-gap/moving_surface_poster.png" width="1280"/><figcaption>The surface lies 4 mm outside in both pictures on the right. Constant colours show it as blur, view-dependent colours hide most of it.</figcaption></figure>
         </div></details>
       </article>
 
